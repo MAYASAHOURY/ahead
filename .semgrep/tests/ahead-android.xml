@@ -1,0 +1,9 @@
+<!-- Test fixture for ahead-android-cleartext-traffic. Intentionally insecure. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ruleid: ahead-android-cleartext-traffic -->
+    <application android:usesCleartextTraffic="true" android:label="bad">
+    </application>
+    <!-- ok: ahead-android-cleartext-traffic -->
+    <application android:usesCleartextTraffic="false" android:label="good">
+    </application>
+</manifest>

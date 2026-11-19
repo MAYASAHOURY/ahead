@@ -1,0 +1,61 @@
+# ahead custom Semgrep rules: ahead-dart (Semgrep CE 1.185.x). Tests: .semgrep/tests/ahead-dart.*
+# Run tests (WSL): semgrep --test --config .semgrep/rules/ .semgrep/tests/
+rules:
+  - id: ahead-moodle-password-login
+    languages: [dart]
+    severity: ERROR
+    message: >-
+      ahead must never sign in to Moodle with the student's username/password
+      (login/token.php). Use the institution's SSO/launch flow or Moodle 5.3
+      OAuth 2 instead (see ahead-security skill).
+    pattern-regex: login/token\.php
+    metadata: {masvs: [MASVS-AUTH-1, MASVS-PRIVACY-1]}
+
+  - id: ahead-insecure-http-url
+    languages: [dart]
+    severity: ERROR
+    message: >-
+      Cleartext http:// URL. ahead uses HTTPS only (local emulator/loopback
+      addresses are allowed for development).
+    pattern-regex: >-
+      ['"]http://(?!localhost[:/'"]|127\.0\.0\.1[:/'"]|10\.0\.2\.2[:/'"])
+    metadata: {masvs: [MASVS-NETWORK-1]}
+
+  - id: ahead-certificate-check-override
+    languages: [dart]
+    severity: ERROR
+    message: >-
+      Overriding TLS certificate validation (badCertificateCallback) disables
+      HTTPS protection. Never ship this; use a proper CA or pinning instead.
+    pattern-regex: badCertificateCallback\s*=
+    metadata: {masvs: [MASVS-NETWORK-1]}
+
+  - id: ahead-secret-in-shared-preferences
+    languages: [dart]
+    severity: ERROR
+    message: >-
+      Tokens/secrets must not be stored in SharedPreferences (plain text on
+      disk). Use flutter_secure_storage (Keychain/Keystore).
+    pattern-regex: >-
+      \.set(String|StringList)\(\s*['"][^'"]*(?i:token|secret|password|passwd|api_?key|credential)[^'"]*['"]
+    metadata: {masvs: [MASVS-STORAGE-1]}
+
+  - id: ahead-sensitive-value-logged
+    languages: [dart]
+    severity: ERROR
+    message: >-
+      Possible token/password/secret written to logs. Never log credentials or
+      student personal data.
+    pattern-regex: >-
+      \b(print|debugPrint|log|developer\.log)\([^)\n]*(?i:token|password|passwd|secret|api_?key|credential)
+    metadata: {masvs: [MASVS-STORAGE-2]}
+
+  - id: ahead-oauth-in-webview
+    languages: [dart]
+    severity: ERROR
+    message: >-
+      Sign-in/OAuth pages must open in the system browser (PKCE, e.g.
+      flutter_appauth), never in an embedded WebView that can read the password.
+    pattern-regex: >-
+      (?i)(loadRequest|loadUrl|initialUrl|initialUrlRequest)[^\n]*(oauth|authorize|/login|signin|token\.php)
+    metadata: {masvs: [MASVS-PLATFORM-2, MASVS-AUTH-1]}

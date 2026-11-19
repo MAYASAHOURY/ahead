@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fixture for ahead-ios-ats-disabled. Intentionally insecure. -->
+<plist version="1.0">
+<dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- ruleid: ahead-ios-ats-disabled -->
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<!-- ok: ahead-ios-ats-disabled -->
+	<key>NSAllowsLocalNetworking</key>
+	<true/>
+</dict>
+</plist>

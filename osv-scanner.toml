@@ -1,0 +1,10 @@
+# OSV-Scanner configuration for ahead (OSV-Scanner 2.7.x).
+# Ignore a vulnerability ONLY when no fixed version exists or it is proven
+# unreachable, and always with a reason and an expiry (max 90 days).
+# Tell the user about every entry added here.
+#
+# Example:
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-02-01T00:00:00Z
+# reason = "No fixed version yet; vulnerable API not used by ahead (checked in PR #12)."

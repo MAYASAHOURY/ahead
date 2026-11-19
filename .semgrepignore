@@ -1,0 +1,10 @@
+# Paths Semgrep skips during normal scans of ahead.
+# (Rule tests run against .semgrep/tests/ explicitly with `semgrep --test`.)
+.semgrep/tests/
+build/
+.dart_tool/
+android/.gradle/
+ios/Pods/
+ios/.symlinks/
+docs/
+.semgrep/

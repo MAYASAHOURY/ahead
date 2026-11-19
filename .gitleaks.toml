@@ -1,0 +1,21 @@
+# Gitleaks configuration for ahead (Gitleaks 8.30.x).
+# Uses the full default rule set; only generated/third-party build output is skipped.
+# Every allowlist entry needs a comment saying why. Never allowlist a real secret:
+# rotate it instead (see .claude/skills/ahead-security).
+
+title = "ahead gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated build output and tool caches (not source, regenerated on build)"
+paths = [
+  '''(^|/)build/''',
+  '''(^|/)\.dart_tool/''',
+  '''(^|/)android/\.gradle/''',
+  '''(^|/)android/app/\.cxx/''',
+  '''(^|/)ios/Pods/''',
+  '''(^|/)ios/\.symlinks/''',
+  '''(^|/)\.git/''',
+]

@@ -1,0 +1,9 @@
+# ahead custom Semgrep rules: ahead-ios (Semgrep CE 1.185.x). Tests: .semgrep/tests/ahead-ios.*
+# Run tests (WSL): semgrep --test --config .semgrep/rules/ .semgrep/tests/
+rules:
+  - id: ahead-ios-ats-disabled
+    languages: [generic]
+    severity: ERROR
+    message: iOS App Transport Security must not allow arbitrary (HTTP) loads.
+    pattern-regex: <key>NSAllowsArbitraryLoads(InWebContent)?</key>\s*<true\s*/>
+    metadata: {masvs: [MASVS-NETWORK-1]}

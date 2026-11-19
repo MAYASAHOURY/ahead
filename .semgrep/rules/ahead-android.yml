@@ -1,0 +1,9 @@
+# ahead custom Semgrep rules: ahead-android (Semgrep CE 1.185.x). Tests: .semgrep/tests/ahead-android.*
+# Run tests (WSL): semgrep --test --config .semgrep/rules/ .semgrep/tests/
+rules:
+  - id: ahead-android-cleartext-traffic
+    languages: [generic]
+    severity: ERROR
+    message: Android cleartext (HTTP) traffic must stay disabled.
+    pattern-regex: (usesCleartextTraffic|cleartextTrafficPermitted)\s*=\s*"true"
+    metadata: {masvs: [MASVS-NETWORK-1]}
