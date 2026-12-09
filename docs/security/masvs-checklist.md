@@ -3,7 +3,7 @@
 - **Standard:** [OWASP MASVS v2.1.0](https://github.com/OWASP/masvs) (control statements quoted verbatim, CC BY-SA 4.0). Test procedures are in [OWASP MASTG](https://mas.owasp.org/MASTG/), weaknesses in MASWE.
 - **Target profile:**
   - **L1 baseline for every control.**
-  - **L2 for anything touching tokens or student data**, because ahead handles students' Moodle/Google/Microsoft access and academic records.
+  - **L2 for anything touching tokens or student data**, because ahead handles students' Moodle/Google Calendar access and academic records.
   - Resilience (R) controls are "consider", not required, for the first release.
 - **Status values:** `Not started` · `In progress` · `Done` (with evidence) · `N/A` (with reason).
 - **How to use:** update the status and evidence columns in the same pull request that implements a control. Review the whole list before each release.
@@ -18,7 +18,7 @@
 | MASVS-AUTH-2 | The app performs local authentication securely according to the platform best practices. | L1 | If biometrics/app lock is added: `local_auth` bound to keystore-protected keys, never a plain boolean gate | Review | N/A until app lock exists |
 | MASVS-AUTH-3 | The app secures sensitive operations with additional authentication. | L2 | Re-authentication before: connecting/disconnecting a system, exporting or deleting all data | UI flow test | Not started |
 | MASVS-NETWORK-1 | The app secures all network traffic according to the current best practices. | L1 | HTTPS only; no cleartext (Android `usesCleartextTraffic` off, iOS ATS on); never override certificate validation | Semgrep rules (http://, badCertificateCallback, cleartext) | Not started |
-| MASVS-NETWORK-2 | The app performs identity pinning for all remote endpoints under the developer's control. | L2 | Consider pinning for ahead's own backend only (not Moodle/Google/Microsoft); plan key rotation first | Decision record | Not started |
+| MASVS-NETWORK-2 | The app performs identity pinning for all remote endpoints under the developer's control. | L2 | Consider pinning for ahead's own backend only (not Moodle/Google); plan key rotation first | Decision record | Not started |
 | MASVS-PLATFORM-1 | The app uses IPC mechanisms securely. | L1 | No unnecessary exported Android components; deep links / OAuth redirects validated (state + PKCE); custom URL schemes not trusted alone | Manifest review; MobSF later | Not started |
 | MASVS-PLATFORM-2 | The app uses WebViews securely. | L1 | **No login inside WebViews.** If WebViews are used for content: JS off unless needed, no file access, allow-listed origins | Semgrep/review | Not started |
 | MASVS-PLATFORM-3 | The app uses the user interface securely. | L1 | Mask sensitive values; consider preventing screenshots on token/consent screens; no sensitive data in notifications' lock-screen text | Manual test | Not started |
@@ -35,4 +35,4 @@
 | MASVS-PRIVACY-3 | The app is transparent about data collection and usage. | L2 | Plain-Hebrew privacy notice; explicit consent before sending course content to AI and before lecture recording; store-listing data-safety forms accurate | Consent UI test | Not started |
 | MASVS-PRIVACY-4 | The app offers user control over their data. | L2 | Disconnect per system (revoke + delete); export + "delete my data"; nothing shared with the institution or other students without consent | Feature tests | Not started |
 
-**Backend:** server-side controls are verified against [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the web/API counterpart of MASVS, once the backend exists.
+**Backend:** server-side controls are verified against [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), the web/API counterpart of MASVS, for the Firebase backend (rules, Cloud Functions).

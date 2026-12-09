@@ -1,0 +1,503 @@
+{
+  "repo": "MAYASAHOURY/ahead",
+  "people": {
+    "maya": {
+      "name": "Maya Sahoury",
+      "login": "MAYASAHOURY",
+      "areas": "Security, authentication infrastructure, backend, database, API contracts, integrations, AI service infrastructure"
+    },
+    "dina": {
+      "name": "Dina Nash",
+      "login": "",
+      "areas": "Flutter UI, navigation and design system, dashboard (My Day), calendar UI, course screens, lecture-preparation UI"
+    }
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "friday": "2026-12-11"
+    },
+    {
+      "week": 2,
+      "friday": "2026-12-18"
+    },
+    {
+      "week": 3,
+      "friday": "2026-12-25"
+    },
+    {
+      "week": 4,
+      "friday": "2027-01-01"
+    },
+    {
+      "week": 5,
+      "friday": "2027-01-08"
+    },
+    {
+      "week": 6,
+      "friday": "2027-01-15"
+    },
+    {
+      "week": 7,
+      "friday": "2027-01-22"
+    },
+    {
+      "week": 8,
+      "friday": "2027-01-29"
+    },
+    {
+      "week": 9,
+      "friday": "2027-02-05"
+    },
+    {
+      "week": 10,
+      "friday": "2027-02-12"
+    },
+    {
+      "week": 11,
+      "friday": "2027-02-19"
+    }
+  ],
+  "labels": [
+    {
+      "name": "owner:maya",
+      "color": "0052cc",
+      "description": "Maya: security, auth, backend, DB, API contracts, integrations, AI infra"
+    },
+    {
+      "name": "owner:dina",
+      "color": "d93f0b",
+      "description": "Dina: Flutter UI, navigation, design system, dashboard, calendar, course and lecture UI"
+    },
+    {
+      "name": "area:frontend",
+      "color": "1d76db",
+      "description": "Flutter UI, screens, design system"
+    },
+    {
+      "name": "area:calendar-ui",
+      "color": "5319e7",
+      "description": "Calendar UI"
+    },
+    {
+      "name": "area:backend",
+      "color": "0e8a16",
+      "description": "Firebase backend, Cloud Functions, sync"
+    },
+    {
+      "name": "area:security",
+      "color": "b60205",
+      "description": "Auth, authorization, privacy, security tooling"
+    },
+    {
+      "name": "area:database",
+      "color": "006b75",
+      "description": "Firestore data model, rules, retention"
+    },
+    {
+      "name": "area:integrations",
+      "color": "fbca04",
+      "description": "Moodle, Google Calendar, AI provider"
+    },
+    {
+      "name": "area:contract",
+      "color": "e99695",
+      "description": "Domain interfaces / API contract (both review)"
+    },
+    {
+      "name": "priority:must",
+      "color": "b60205",
+      "description": "PRD MoSCoW: Must"
+    },
+    {
+      "name": "priority:should",
+      "color": "fbca04",
+      "description": "PRD MoSCoW: Should"
+    },
+    {
+      "name": "priority:could",
+      "color": "c5def5",
+      "description": "PRD MoSCoW: Could"
+    },
+    {
+      "name": "type:feature",
+      "color": "a2eeef",
+      "description": "Weekly feature deliverable"
+    },
+    {
+      "name": "type:bug",
+      "color": "d73a4a",
+      "description": "Something isn't working"
+    },
+    {
+      "name": "contract-change",
+      "color": "e99695",
+      "description": "Changes lib/domain or the API contract; both must review"
+    },
+    {
+      "name": "blocked",
+      "color": "000000",
+      "description": "Can't proceed; reason in a comment"
+    }
+  ],
+  "issues": [
+    {
+      "week": 1,
+      "owner": "maya",
+      "area": "contract",
+      "priority": "must",
+      "contract": true,
+      "branch": "feature/maya-domain-contract-v0",
+      "title": "Domain contract v0: models, repository interfaces and Noa-scenario fakes",
+      "prd": "§11 ERD (USER, CONNECTION, COURSE/ENROLLMENT, LECTURE, MATERIAL, ASSIGNMENT/SUBMISSION_STATUS, SUMMARY, CONFUSION_MARK, EXPLANATION, PRACTICE_QUESTION/ANSWER, NOTIFICATION); FR-1–FR-5; §9 US-1, US-2",
+      "goal": "Give Dina a stable, typed contract plus fake data so every UI feature can be built in parallel before the backend exists.",
+      "scope": "In: lib/domain/models (immutable, ERD fields), repository interfaces for Auth, Connections, MyDay (FR-4), Lectures/Summaries (read side); test/fakes with deterministic Noa-scenario fixtures (PRD §8 / US-2); docs/api/README.md updated with the Firebase contract approach. Out: Firebase, real data.",
+      "acceptance": "- Models match PRD §11 ERD fields\n- Interfaces return results with explicit loading/empty/error/offline states (US-2 error/edge cases)\n- Fakes reproduce US-2: lecture at 10:00 as 'next lecture', assignment in 3 days in 'upcoming', empty day, offline 'last updated HH:MM'\n- Dina reviewed and approved the interfaces (label contract-change)",
+      "deps": "None. Unblocks Dina W2 (My Day) and W3 (Sign-in UI).",
+      "security": "Models contain no secrets; token fields are never part of client-visible models; fake data only (no real names/emails beyond the Noa persona).",
+      "tests": "Unit tests for model equality/serialization and for each fake repository; flutter analyze clean.",
+      "deliverables": "lib/domain/**, test/fakes/**, unit tests, docs/api/README.md update, PR."
+    },
+    {
+      "week": 1,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-app-shell-design-system",
+      "title": "App shell: Hebrew RTL, Material 3 theme, navigation and core design-system widgets",
+      "prd": "NFR-8 (accessibility), NFR-12 (Hebrew RTL, ≤2 taps from My Day); §10 navigation (S-1…S-10), Wireframe bottom bar (בית · לוח · קורסים · מטלות · עוד)",
+      "goal": "A runnable app skeleton in Hebrew RTL with navigation to every screen, so later screens just plug in.",
+      "scope": "In: flutter_localizations + gen-l10n (he default), RTL; Material 3 theme from a seed in lib/core/theme; go_router with bottom navigation (Home, Calendar, Courses, Assignments, More) + routes for S-1…S-10 as placeholders; core widgets in lib/core/widgets (card, primary/secondary button, list tile, section header, empty/loading/error/offline states, 'AI-generated' label). Out: real screen content, data.",
+      "acceptance": "- App launches in Hebrew, RTL, on an Android emulator\n- All 10 screen routes reachable; each main action ≤2 taps from Home (NFR-12)\n- Widgets use theme tokens only; tap targets ≥48dp; Hebrew Semantics labels (NFR-8)\n- Text scale 200% without clipping on core widgets (NFR-8)",
+      "deps": "None.",
+      "security": "No network calls, no secrets; follows ahead-flutter-conventions.",
+      "tests": "Widget tests pumping the shell in `he` (direction, tabs, navigation); golden tests for core widgets in `he`; accessibility guideline checks (tap target, labeled tap target, text contrast).",
+      "deliverables": "lib/app/**, lib/core/theme/**, lib/core/widgets/**, lib/core/l10n/**, tests, screenshots in PR."
+    },
+    {
+      "week": 2,
+      "owner": "maya",
+      "area": "database",
+      "priority": "must",
+      "branch": "feature/maya-firebase-foundation",
+      "title": "Firebase foundation: Firestore data model, per-user security rules, emulators",
+      "prd": "§11 (Firebase Auth/Firestore/FCM/Functions, ERD); NFR-4, NFR-5; §14 budget (free tiers)",
+      "goal": "A secure backend skeleton where each user can only ever reach their own data.",
+      "scope": "In: Firebase project (created by Maya in the console, dev only), FlutterFire wiring, Firestore collections per ERD, security rules default-deny + per-user access (NFR-5), shared-per-course SUMMARY read rules, Firebase Emulator Suite for local dev/tests, rules tests in CI. Out: production project, real users.",
+      "acceptance": "- Rules deny all by default; user A cannot read/write user B's documents (tested)\n- Course-shared SUMMARY readable only by enrolled users\n- App starts against the emulator\n- No secrets committed (Firebase config handled per SECURITY.md)",
+      "deps": "W1 domain contract.",
+      "security": "Default-deny rules; no service-account keys in git; Gitleaks clean; App Check considered (decision recorded).",
+      "tests": "Firestore rules unit tests (allow/deny matrix incl. negative cross-user cases) running against the emulator in CI.",
+      "deliverables": "firebase.json, firestore.rules, firestore.indexes.json, rules tests, docs/architecture.md update, PR."
+    },
+    {
+      "week": 2,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-my-day-dashboard",
+      "title": "S-2 My Day dashboard on fake data",
+      "prd": "FR-4, FR-12 (upcoming list), FR-16 (change banner); US-2 (normal / offline / empty day); NFR-1, NFR-12, NFR-13 (offline bar); Wireframe S-2",
+      "goal": "One screen showing next lecture, today's lectures, assignments for the next 7 days and new notifications.",
+      "scope": "In: lib/features/my_day presentation + state using the MyDay repository interface with fakes; 'next lecture' card with 'read summary'; upcoming assignments; today list; change/notification banner; notifications-off banner (US-6 error case); offline bar 'no connection · last updated HH:MM'; pull-to-refresh hook. Out: real sync.",
+      "acceptance": "- US-2 normal: 10:00 lecture shown as 'next lecture', 3-day assignment in 'upcoming'\n- US-2 error: offline shows cached data + 'last updated HH:MM'\n- US-2 edge: empty day shows 'אין היום הרצאות. המטלה הבאה: …'\n- Navigates to S-3/S-4/S-5/S-6/S-7/S-9 routes",
+      "deps": "W1 shell (Dina), W1 domain contract + fakes (Maya).",
+      "security": "Displays only the signed-in user's data via the interface; no logging of personal data.",
+      "tests": "Widget tests for the three US-2 cases in `he`; golden test; accessibility checks; text scale 200%.",
+      "deliverables": "lib/features/my_day/**, tests, screenshots in PR."
+    },
+    {
+      "week": 3,
+      "owner": "maya",
+      "area": "security",
+      "priority": "must",
+      "branch": "feature/maya-auth-firebase",
+      "title": "Authentication: email/password and Google sign-in (Firebase Auth)",
+      "prd": "FR-1; NFR-4, NFR-5, NFR-11; §4 single user type",
+      "goal": "Real sign-up, sign-in and sign-out behind the AuthRepository interface.",
+      "scope": "In: Firebase Auth email/password + Google sign-in (system browser / native flow, no WebView), AuthRepository implementation in lib/data, user profile document creation, sign-out clears local secure storage; lecture-mode/marks interfaces added to the contract for W5. Out: Moodle/calendar connection.",
+      "acceptance": "- Sign up, sign in, sign out work against the emulator\n- Wrong password / existing account / network errors mapped to clear domain errors\n- New USER document created only for the signed-in uid (rules enforce)\n- Contract slice for lecture mode + confusion marks merged (contract-change, Dina approved)",
+      "deps": "W2 Firebase foundation.",
+      "security": "No credentials logged; tokens only in Firebase SDK / flutter_secure_storage; password rules per Firebase; negative tests for cross-user access; /security-review run.",
+      "tests": "Unit tests for AuthRepository error mapping; integration test against Auth emulator; rules tests for USER creation.",
+      "deliverables": "lib/data/auth/**, lib/services/**, contract additions, tests, PR."
+    },
+    {
+      "week": 3,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-signin-connect-ui",
+      "title": "S-1 Sign-in and connect-systems UI (email, Google, Moodle token, course selection, calendar)",
+      "prd": "FR-1, FR-2, FR-3; US-1 (valid / invalid token / no courses); NFR-11 (≤3 min to My Day); Wireframe S-1; §14 risk 'students fear giving access'",
+      "goal": "A clear onboarding flow from sign-in to My Day, explaining read-only access before asking for it.",
+      "scope": "In: sign-in/up form, 'continue with Google', Moodle token field with 'how do I get a token?' help, course multi-select, calendar connect (read-only), permission explanations; all US-1 states, using Auth/Connections interfaces with fakes. Out: real auth/Moodle calls.",
+      "acceptance": "- US-1 normal: valid token shows course list within the flow; selection leads to My Day\n- US-1 error: invalid/expired token shows 'הטוקן לא תקין' + help link, nothing saved\n- US-1 edge: no active courses shows message + refresh\n- No Moodle password field anywhere; token field obscured and never logged",
+      "deps": "W1 shell + contract; integrates with Maya W3 (auth) and W4 (Moodle) by provider switch later.",
+      "security": "Token input obscured, not persisted by UI, not in analytics/logs; read-only explanation shown before connect.",
+      "tests": "Widget tests for every US-1 case in `he`; form validation tests; accessibility checks.",
+      "deliverables": "lib/features/onboarding/**, tests, screenshots in PR."
+    },
+    {
+      "week": 4,
+      "owner": "maya",
+      "area": "integrations",
+      "priority": "must",
+      "branch": "feature/maya-moodle-connection",
+      "title": "Moodle connection: token validation, encrypted storage, course import (mock Moodle only)",
+      "prd": "FR-2; US-1 (all cases, ≤30 s); NFR-4 (token encrypted, never the password); §11 Moodle Web Services; §14 risk (college blocks tokens → iCal fallback); Open question 1",
+      "goal": "Connect a Moodle account with a personal token and import the chosen courses, without ever touching a password.",
+      "scope": "In: Cloud Function that validates a pasted token against a **mock Moodle Web Services server** (fixtures), stores tokenEncrypted server-side only, lists current-semester courses, saves ENROLLMENT for selected courses; ConnectionsRepository implementation. Out: real Moodle accounts (not allowed yet), writing to Moodle. Also: contract slice for Dina's Week 10 — Calendar view interface (lectures, assignments, exams by day/week) in lib/domain + fakes in test/fakes (label contract-change, Dina reviews).",
+      "acceptance": "- Valid token → course list in ≤30 s (mock); invalid/expired → error, nothing stored\n- Token never returned to the client after saving; stored encrypted\n- Only read-only WS functions are called\n- Fallback plan (iCal) documented for Open question 1\n- Contract slice for Dina's Week 10 merged early in the week (by Tuesday) with fakes",
+      "deps": "W3 auth.",
+      "security": "Token encrypted at rest (key not in repo), never logged, never in URLs; Semgrep rule ahead-moodle-password-login stays green; threat note added to docs/security.",
+      "tests": "Function unit tests with mock Moodle (valid, invalid, expired, no courses); rules tests for CONNECTION; negative cross-user tests.",
+      "deliverables": "functions/**, lib/data/connections/**, mock Moodle fixtures, tests, PR.",
+      "contract": true
+    },
+    {
+      "week": 4,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-pre-lecture-summary-ui",
+      "title": "S-7 Pre-lecture summary UI with rating",
+      "prd": "FR-6, FR-7, FR-18; US-3 (normal / AI unavailable / no materials); §11 AI component ('AI-generated, may contain errors' + link to source); Wireframe S-7",
+      "goal": "Students read the 3-part summary (previous · today · link) before the lecture.",
+      "scope": "In: lib/features/lecture_summary presentation: three sections, 'AI-generated' label, original-materials link, 👍/👎 rating, 'start lecture mode' button; states 'summary in preparation' (with materials list), 'summary unavailable' (+ link), 'no materials yet', partial summary. Uses Summaries interface with fakes. Out: generation.",
+      "acceptance": "- US-3 normal: three parts + rating buttons\n- US-3 error: 'הסיכום בהכנה' + original materials list\n- US-3 edge: 'אין עדיין חומרים להרצאה הזו', no invented content\n- Rating calls the repository once per summary",
+      "deps": "W1 shell + contract (Summaries read side).",
+      "security": "AI text rendered as plain text (no HTML/markdown injection); external links open in the system browser.",
+      "tests": "Widget tests for each US-3 state in `he`; golden test; accessibility checks.",
+      "deliverables": "lib/features/lecture_summary/**, tests, screenshots in PR."
+    },
+    {
+      "week": 5,
+      "owner": "maya",
+      "area": "integrations",
+      "priority": "must",
+      "branch": "feature/maya-calendar-sync",
+      "title": "Google Calendar read-only connection and hourly/pull-to-refresh sync with device cache",
+      "prd": "FR-3, FR-5, FR-4 (data); NFR-1, NFR-10, NFR-13; §11 Google Calendar API (OAuth, read-only), fallback 'add lecture times manually'",
+      "goal": "Lecture times and course data stay fresh automatically and are available offline.",
+      "scope": "In: Google OAuth with calendar.readonly (no other scopes), disconnect revokes; scheduled sync every hour + on pull-to-refresh (mock Moodle + test calendar); MyDay data assembly; on-device cache with 'last updated' timestamp; real MyDayRepository implementation. Out: email, writing to calendars. Also: contract slice for Dina's Week 6 — Explanations + practice interfaces (explanation, 3 questions, answers, rating) in lib/domain + fakes in test/fakes (label contract-change, Dina reviews).",
+      "acceptance": "- Only calendar.readonly requested\n- Sync runs hourly and on refresh; failures keep cached data and show last-updated time (NFR-10)\n- My Day loads from cache in ≤2 s (NFR-1) on a mid-range emulator\n- Disconnect revokes the token and deletes calendar data\n- Contract slice for Dina's Week 6 merged early in the week (by Tuesday) with fakes",
+      "deps": "W4 Moodle connection; W2 My Day UI switches from fakes to the real repository.",
+      "security": "OAuth with PKCE; tokens encrypted server-side; cache contains no tokens; negative cross-user tests.",
+      "tests": "Unit tests for sync/merge logic; emulator integration tests; offline cache tests; rules tests.",
+      "deliverables": "functions/sync/**, lib/data/my_day/**, lib/data/cache/**, tests, PR.",
+      "contract": true
+    },
+    {
+      "week": 5,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-lecture-mode-ui",
+      "title": "S-8 Lecture mode UI: 'לא הבנתי' button, slide picker, undo",
+      "prd": "FR-8, FR-9; US-4 (normal / no connection / double tap); NFR-2 (≤0.5 s confirmation), NFR-9; Wireframe S-8; Open question 4 (manual slide selection)",
+      "goal": "One tap marks the confusing moment without disturbing the lecture.",
+      "scope": "In: lib/features/lecture_mode presentation: lecture header, slide picker (◀ n ▶), large 'לא הבנתי' button, 10-second 'בטל' undo, list 'סימנת N רגעים', offline 'saved, will sync' indicator, 'end lecture'. Uses ConfusionMarks interface (W3 contract) with fakes. Out: persistence/sync (Maya W7).",
+      "acceptance": "- US-4 normal: mark saved with slide + time, appears in the list\n- US-4 edge: two taps on the same slide within 10 s → one mark; undo within 10 s works\n- Confirmation shown ≤0.5 s even offline (NFR-2)\n- Button ≥48dp, one-handed, screen-reader label",
+      "deps": "W3 contract slice (lecture mode/marks).",
+      "security": "No personal data in marks beyond slide/time; nothing logged.",
+      "tests": "Widget tests for normal, double-tap, undo, offline; timing test for confirmation; accessibility checks.",
+      "deliverables": "lib/features/lecture_mode/**, tests, screenshots in PR."
+    },
+    {
+      "week": 6,
+      "owner": "maya",
+      "area": "integrations",
+      "priority": "must",
+      "branch": "feature/maya-ai-summary-service",
+      "title": "AI service infrastructure: pre-lecture summary pipeline",
+      "prd": "FR-6, FR-7; US-3; §9 process diagram (12 h before, retry every 30 min up to 6, 3-field JSON ≤200 words each); §11 AI component; NFR-7; §14 risks (quota → one shared summary per lecture, cache); Open questions 2, 3, 6",
+      "goal": "Each lecture gets a validated 3-part AI summary at least 12 hours before it starts, or a clear 'unavailable' state.",
+      "scope": "In: AI provider decision (Open question 2) recorded as an ADR; Cloud Function scheduled per lecture; text extraction from materials; prompt with course materials only; strict JSON validation (previous/today/link); retry ×6 every 30 min; shared SUMMARY per lecture; 'summary ready' notification hook; real SummariesRepository. Out: audio summary (FR-21 Could). Also: contract slice for Dina's Week 7 — Assignments interface (list, submitted toggle, changed deadline) in lib/domain + fakes in test/fakes (label contract-change, Dina reviews).",
+      "acceptance": "- Invalid/missing-field responses rejected and retried; after 6 failures status = unavailable\n- No lecture materials → no summary generated ('no materials' state)\n- Requests contain course material only, no student identifiers (NFR-7)\n- API key only in Functions secrets; app never calls the AI provider\n- Contract slice for Dina's Week 7 merged early in the week (by Tuesday) with fakes",
+      "deps": "W4 Moodle materials (mock), W2 Firestore model; W4 Dina S-7 UI switches to the real repository.",
+      "security": "AI key in Secret Manager; output treated as untrusted text; quota limits; consent rules per SECURITY.md; use the claude-api skill if Claude is chosen.",
+      "tests": "Unit tests for validation/retry state machine with a fake AI client; prompt PII test (no uid/email/name in payload); emulator integration test.",
+      "deliverables": "functions/ai/**, docs/adr/0002-ai-provider.md, lib/data/summaries/**, tests, PR.",
+      "contract": true
+    },
+    {
+      "week": 6,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-explanation-practice-ui",
+      "title": "S-9 Explanation and practice UI: 3 questions with instant feedback",
+      "prd": "FR-10, FR-11, FR-18; US-5 (normal / AI failed / nothing marked); §11 AI component (<2 valid questions → explanation only); Wireframe S-9",
+      "goal": "Close the comprehension gap the same day: read the explanation, answer 3 questions, get immediate feedback.",
+      "scope": "In: lib/features/practice presentation: explanation per marked slide, question 1/3 flow with 4 options, immediate correct/incorrect feedback with short explanation, 'next question', rating 👍/👎, 'נסי שוב' error state with link to the original slide, explanation-only state when <2 questions. Uses Explanations/Practice interfaces with fakes. Out: generation.",
+      "acceptance": "- US-5 normal: explanation + 3 questions with instant feedback\n- US-5 error: 'לא הצלחנו להכין הסבר' + retry + slide link\n- Fewer than 2 valid questions → explanation only\n- AI-generated label on explanation and questions",
+      "deps": "Contract slice for explanations/practice (Maya's Week 5 feature).",
+      "security": "Plain-text rendering of AI output; no answers sent anywhere except via the repository.",
+      "tests": "Widget tests for each US-5 state and feedback logic in `he`; accessibility checks.",
+      "deliverables": "lib/features/practice/**, tests, screenshots in PR."
+    },
+    {
+      "week": 7,
+      "owner": "maya",
+      "area": "backend",
+      "priority": "must",
+      "branch": "feature/maya-marks-explanations",
+      "title": "Confusion marks sync (offline queue) and explanation + practice generation",
+      "prd": "FR-9 (data), FR-10, FR-11; US-4 error case, US-5; NFR-3 (≤15 min), NFR-9 (no mark lost); §11 AI component (≤250 words, 3×4-option questions)",
+      "goal": "No 'לא הבנתי' mark is ever lost, and explanations + practice arrive within 15 minutes after the lecture.",
+      "scope": "In: local persistent queue for marks with retry on reconnect; dedupe (same slide within 10 s); Cloud Function after lecture end generating explanation (≤250 words from slide + two previous slides) and 3 validated questions; 'explanation ready' notification hook; real repositories. Out: notification delivery (W8). Also: contract slice for Dina's Week 8 — Settings, connections-status and privacy (delete-all-data) interfaces in lib/domain + fakes in test/fakes (label contract-change, Dina reviews).",
+      "acceptance": "- Marks made offline are delivered after reconnect (tested), no duplicates\n- Explanation + questions ready ≤15 min after lecture end in 95% of emulator runs\n- Invalid questions dropped; <2 valid → explanation only\n- No student identifiers sent to AI\n- Contract slice for Dina's Week 8 merged early in the week (by Tuesday) with fakes",
+      "deps": "W6 AI service; W5 Dina S-8 and W6 S-9 switch to real repositories.",
+      "security": "Per-user rules on CONFUSION_MARK/EXPLANATION/ANSWER; negative cross-user tests; no answer-key leakage before answering is acceptable (practice), but no assignment solutions.",
+      "tests": "Offline-queue tests; dedupe tests; generation validation tests with fake AI; rules tests.",
+      "deliverables": "lib/data/marks/**, functions/explanations/**, tests, PR.",
+      "contract": true
+    },
+    {
+      "week": 7,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-assignments-ui",
+      "title": "S-5 Assignments list: sort by due date, mark submitted",
+      "prd": "FR-12, FR-13, FR-16 (changed deadline display); US-6 (normal / notifications off / deadline moved); NFR-13 (mark submitted offline)",
+      "goal": "All assignments from all courses in one list, sorted by due date, with 'submitted' toggling.",
+      "scope": "In: lib/features/assignments presentation: grouped/sorted list, due-in labels, 'submitted' toggle with undo, 'open in Moodle' (system browser), changed-deadline indicator '12.12 ← 15.12', notifications-off banner. Uses Assignments interface with fakes. Out: reminders (Maya W8).",
+      "acceptance": "- Sorted by due date across courses (FR-12)\n- Mark/unmark submitted works, also offline with sync indicator (FR-13, NFR-13)\n- Moved deadline shows old → new date (US-6 edge)\n- Reachable from My Day in ≤2 taps",
+      "deps": "Contract slice for assignments (Maya's Week 6 feature).",
+      "security": "Opens Moodle links only in the system browser; no write-back to Moodle (read-only product rule).",
+      "tests": "Widget tests for sorting, toggling, offline toggle, moved deadline in `he`; accessibility checks.",
+      "deliverables": "lib/features/assignments/**, tests, screenshots in PR."
+    },
+    {
+      "week": 8,
+      "owner": "maya",
+      "area": "backend",
+      "priority": "must",
+      "branch": "feature/maya-reminders-notifications",
+      "title": "Assignment status, deadline reminders, per-type notification settings and Moodle change detection (FCM)",
+      "prd": "FR-12, FR-13 (data), FR-14 (48 h + 3 h), FR-15, FR-16 (Should); US-6; §12 notifications permission",
+      "goal": "Students never miss a deadline and learn about silent Moodle changes.",
+      "scope": "In: SUBMISSION_STATUS persistence; scheduled reminders 48 h and 3 h before due for not-submitted assignments; per-type toggles (assignments, summary ready, Moodle changes); diff-based change detection on sync (deadline moved, file updated, new announcement) with 'what changed'; FCM delivery; NOTIFICATION records. Out: email. Also: contract slice for Dina's Week 9 — Notifications interface (list, read state, deep-link target, what-changed) in lib/domain + fakes in test/fakes (label contract-change, Dina reviews).",
+      "acceptance": "- Reminders fire at 48 h and 3 h only when not submitted; rescheduled when the deadline moves\n- Disabled types are never sent\n- Change notification text shows old → new\n- Works with notification permission denied (banner path)\n- Contract slice for Dina's Week 9 merged early in the week (by Tuesday) with fakes",
+      "deps": "W5 sync; W7 Dina S-5 switches to the real repository.",
+      "security": "Notification payloads contain no tokens and minimal personal data; per-user rules on NOTIFICATION; negative tests.",
+      "tests": "Scheduler tests with fake clock; diff tests (before/after fixtures); FCM payload tests; rules tests.",
+      "deliverables": "functions/notifications/**, lib/data/assignments/**, tests, PR.",
+      "contract": true
+    },
+    {
+      "week": 8,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-settings-privacy-ui",
+      "title": "S-10 Settings and privacy UI: connections, notification toggles, delete all data",
+      "prd": "FR-3 (disconnect), FR-15, FR-17; US-7 (normal / offline / mistaken tap → type 'מחק'); NFR-6; Wireframe S-10",
+      "goal": "Students control their connections, notifications and data.",
+      "scope": "In: lib/features/settings presentation: connection status + disconnect per system, per-type notification toggles, 'access: read-only' privacy section, 'delete all my data' with confirmation by typing 'מחק', offline pending-deletion state, return to S-1 after deletion. Uses Settings/Connections/Privacy interfaces with fakes. Out: backend deletion (Maya W9).",
+      "acceptance": "- US-7 normal: confirm → user returned to sign-in\n- US-7 error: offline shows 'המחיקה תושלם כשהחיבור יחזור'\n- US-7 edge: deletion requires typing 'מחק'\n- Toggles reflect and update FR-15 settings",
+      "deps": "Contract slice for settings/privacy (Maya's Week 7 feature).",
+      "security": "Destructive action needs explicit confirmation; privacy copy reviewed by Maya.",
+      "tests": "Widget tests for every US-7 case and toggles in `he`; accessibility checks.",
+      "deliverables": "lib/features/settings/**, tests, screenshots in PR."
+    },
+    {
+      "week": 9,
+      "owner": "maya",
+      "area": "security",
+      "priority": "must",
+      "branch": "feature/maya-delete-data-privacy",
+      "title": "Disconnect and delete-all-data backend (≤24 h), ratings storage, MVP security review",
+      "prd": "FR-17, FR-18 (data), FR-3 (disconnect); US-7; NFR-6 (deletion within 24 h, no sharing); NFR-4/5; docs/security/masvs-checklist.md",
+      "goal": "Deleting really deletes everything, and the MVP passes a security review.",
+      "scope": "In: callable function that revokes Moodle/Google tokens, deletes all user documents, Auth account and device data within 24 h, queued when offline; ratings (👍/👎) storage with 👎 flagging for review; full MASVS L1 pass + /security-review over the MVP; scan-log update. Out: data export (not in PRD).",
+      "acceptance": "- After deletion no document with the uid remains (tested on emulator)\n- Tokens revoked at the provider (mock) before deletion\n- Ratings stored per user; 👎 flags the item\n- MASVS checklist rows updated with evidence; no open high findings",
+      "deps": "W8 Dina S-10 switches to the real repository.",
+      "security": "Re-authentication before deletion; audit log without personal data; negative tests.",
+      "tests": "Deletion integration test over all collections; offline-queued deletion test; ratings rules tests.",
+      "deliverables": "functions/privacy/**, lib/data/privacy/**, docs/security updates, tests, PR."
+    },
+    {
+      "week": 9,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "must",
+      "branch": "feature/dina-notifications-center-ui",
+      "title": "S-6 Notifications center UI",
+      "prd": "FR-14, FR-16 (display), FR-15; US-6; §10 S-6 (open → relevant screen, mark read)",
+      "goal": "See what's new and what changed, and jump to the relevant screen.",
+      "scope": "In: lib/features/notifications presentation: list by recency, type icons, unread state, mark read, deep link to S-5/S-7/S-9/S-4, 'what changed' detail (old → new); notification-permission banner and prompt flow. Uses Notifications interface with fakes until W8 backend is merged. Out: delivery.",
+      "acceptance": "- Each type opens the correct screen\n- Mark read updates the badge on My Day\n- Changed-deadline item shows old → new\n- Permission-denied path shows the banner (US-6 error)",
+      "deps": "Contract slice for notifications (Maya's Week 8 feature).",
+      "security": "No sensitive data shown beyond the target screen; no logging.",
+      "tests": "Widget tests for list, navigation per type, read state, permission banner in `he`; accessibility checks.",
+      "deliverables": "lib/features/notifications/**, tests, screenshots in PR."
+    },
+    {
+      "week": 10,
+      "owner": "maya",
+      "area": "backend",
+      "priority": "should",
+      "branch": "feature/maya-course-data-prefetch",
+      "title": "Course page data and Wi-Fi prefetch of today's and tomorrow's summaries",
+      "prd": "FR-19 (Should), NFR-14, NFR-13; US-5 edge (general practice on the course page)",
+      "goal": "Course pages have their data, and summaries are on the device before class even without reception.",
+      "scope": "In: CourseRepository (materials, announcements, lectures with summaries), general practice for a lecture with no marks (US-5 edge), Wi-Fi-only prefetch of today/tomorrow summaries into the cache. Out: grades (not stored, PRD §11).",
+      "acceptance": "- Course page data served per contract\n- Prefetch only on Wi-Fi; summaries readable offline in the lecture hall\n- No grades or full files stored beyond what offline needs",
+      "deps": "W5 cache, W6 summaries.",
+      "security": "Per-user enrollment checks on course data; cache contains no tokens.",
+      "tests": "Repository tests; prefetch policy tests (Wi-Fi vs mobile vs offline).",
+      "deliverables": "lib/data/course/**, lib/data/cache/** updates, tests, PR."
+    },
+    {
+      "week": 10,
+      "owner": "dina",
+      "area": "calendar-ui",
+      "priority": "should",
+      "branch": "feature/dina-calendar-ui",
+      "title": "S-3 Calendar UI: day and week views of lectures, assignments and exams",
+      "prd": "§10 S-3 (switch days/weeks, tap event → S-5/S-7); FR-20 busy-week marker (Could, optional in this feature); NFR-8, NFR-12",
+      "goal": "See lectures, assignments and exams by day and week, and jump to the summary or assignment.",
+      "scope": "In: lib/features/calendar presentation: day and week views, Sunday-first weeks, 24 h time, event types visually distinct (not colour-only), tap lecture → S-7, tap assignment → S-5; optional busy-week marker for ≥3 deadlines/exams (FR-20). Uses Calendar interface with fakes/real data. Out: smart planning (Won't).",
+      "acceptance": "- Correct RTL day order, Sunday start\n- Overlapping events and long Hebrew/English titles render without clipping at 200% text\n- Tapping events navigates correctly\n- If FR-20 included: week with ≥3 deadlines/exams marked busy",
+      "deps": "Calendar interface (Maya's Week 4 feature) with fakes; real data from Maya's Week 5 sync.",
+      "security": "Read-only display; no new permissions.",
+      "tests": "Widget + golden tests in `he` for day/week, overlaps, navigation; accessibility checks.",
+      "deliverables": "lib/features/calendar/**, tests, screenshots in PR."
+    },
+    {
+      "week": 11,
+      "owner": "maya",
+      "area": "security",
+      "priority": "must",
+      "branch": "feature/maya-mvp-hardening-test-report",
+      "title": "MVP hardening: end-to-end acceptance tests, pilot readiness and test report",
+      "prd": "§15 stage 6 (tests by acceptance criteria, small pilot, fixes); §6 metrics instrumentation (privacy-preserving); NFR-1…NFR-14",
+      "goal": "Prove the MVP meets the PRD acceptance criteria and is safe for a small pilot.",
+      "scope": "In: integration tests for US-1…US-7 on the emulator (fake data), NFR checks (performance, offline, accessibility spot checks), privacy-preserving metrics events for §6, security scan + MASVS final pass, test report in docs/. Out: production deployment (needs separate approval).",
+      "acceptance": "- Every US-1…US-7 scenario has a passing automated test or a documented manual test\n- All scanners green; no open high findings\n- docs/test-report.md lists results and known gaps honestly",
+      "deps": "All previous weeks merged.",
+      "security": "Metrics contain no personal data; pilot uses consenting users only (after Maya's approval).",
+      "tests": "integration_test suite US-1…US-7; NFR measurements recorded.",
+      "deliverables": "integration_test/**, docs/test-report.md, PR."
+    },
+    {
+      "week": 11,
+      "owner": "dina",
+      "area": "frontend",
+      "priority": "should",
+      "branch": "feature/dina-course-page-ui",
+      "title": "S-4 Course page UI: materials, announcements, lectures with summaries",
+      "prd": "FR-19 (Should); §10 S-4 (view materials, announcements, lectures, open summary → S-7/S-9); US-5 edge (general practice offered)",
+      "goal": "Everything about one course in one place.",
+      "scope": "In: lib/features/course presentation: materials list (open in system browser), announcements, lectures list with summary status, 'general practice' entry when nothing was marked; offline states. Uses CourseRepository (Maya W10). Out: exam map, knowledge debt (Won't).",
+      "acceptance": "- Sections render from data in RTL\n- Opening a lecture shows its summary (S-7) or practice (S-9)\n- Moodle HTML is never rendered raw (sanitised text only)\n- Offline shows cached content with last-updated time",
+      "deps": "W10 course data (Maya).",
+      "security": "Untrusted Moodle content shown as sanitised text; links open externally.",
+      "tests": "Widget tests in `he` for each section and offline state; accessibility checks.",
+      "deliverables": "lib/features/course/**, tests, screenshots in PR."
+    }
+  ]
+}

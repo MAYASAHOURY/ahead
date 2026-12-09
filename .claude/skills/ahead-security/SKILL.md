@@ -1,11 +1,11 @@
 ---
 name: ahead-security
-description: Security rules and workflow for the ahead app (this repository). Use for any change touching authentication, authorization, OAuth/PKCE, Moodle/Google/Microsoft tokens, student data, privacy/consent, the backend API, secrets, dependencies, Android/iOS security settings, or when running/triaging the security scanners (Gitleaks, OSV-Scanner, Semgrep) or reviewing against OWASP MASVS.
+description: Security rules and workflow for the ahead app (this repository). Use for any change touching authentication, authorization, OAuth/PKCE, Moodle/Google Calendar tokens, student data, privacy/consent, the backend API, secrets, dependencies, Android/iOS security settings, or when running/triaging the security scanners (Gitleaks, OSV-Scanner, Semgrep) or reviewing against OWASP MASVS.
 ---
 
 # ahead security
 
-ahead holds **students' access to Moodle, Google and Microsoft accounts, plus their academic data** (courses, grades, assignments, emails, lecture material). Treat every change that touches these as security-relevant.
+ahead holds **students' Moodle and Google Calendar access, plus their academic data** (courses, assignments, lecture materials, confusion marks, practice answers). Treat every change that touches these as security-relevant.
 
 This skill works together with `ahead-flutter-conventions` (section 4, security and privacy) and the checklist at `docs/security/masvs-checklist.md` (OWASP MASVS v2.1). For generic patterns, use `authentication-patterns` and `security-hardening`. **This skill wins on conflicts.**
 
@@ -13,7 +13,7 @@ This skill works together with `ahead-flutter-conventions` (section 4, security 
 
 | Asset | Main threats |
 |---|---|
-| Moodle / Google / Microsoft tokens | Lost or stolen phone; malware on the device; leaks via logs/URLs/backups; a compromised backend database |
+| Moodle / Google Calendar tokens | Lost or stolen phone; malware on the device; leaks via logs/URLs/backups; a compromised backend database |
 | Student academic data and personal details | Another student reading it (broken authorization / IDOR); over-collection; leaking to AI providers without consent |
 | ahead backend secrets (AI keys, OAuth client secrets) | Shipped inside the app; committed to git; exposed in CI logs |
 | The app binary | Reverse engineering (Flutter `libapp.so`), tampering, TLS interception on rooted devices |
@@ -21,28 +21,31 @@ This skill works together with `ahead-flutter-conventions` (section 4, security 
 ## 2. Non-negotiable rules
 
 **Authentication and authorization**
-- OAuth 2 / OIDC with **PKCE through the system browser**. Never use an embedded WebView for sign-in. Always validate `state`.
-- The backend issues its own **short-lived** session tokens (minutes to hours) with refresh tokens it can revoke.
-- **Every backend endpoint checks that the requested resource belongs to the signed-in user.** IDs from the client are never trusted on their own.
-- Every authorization rule has a test, including a negative test where user A requests user B's data and gets 403/404.
+- **Backend = Firebase (PRD §11).** Sign-in with Firebase Auth (FR-1: email/password or Google), using the native or system-browser flow, never an embedded WebView.
+- **Firestore rules are default-deny.** Every document is readable and writable only by its owner uid (NFR-5). SUMMARY is shared per lecture and readable only by enrolled users. Clients never write server-owned fields (tokens, summaries, explanations).
+- Cloud Functions check `context.auth` on every callable and never trust a uid passed by the client.
+- Every rule and callable has tests, including **negative tests** where user A tries to read or write user B's data and is denied.
 
-**Moodle**, in order of preference:
-1. **Moodle ≥ 5.3 OAuth 2 client + scoped REST API tokens.** Request the narrowest scopes ("own" not "any user"). Note these tokens work only with the new REST API, which covers only part of Moodle so far.
-2. **Classic web-service token, institution-approved.**
-   - The institution's admin creates a **dedicated external service containing only the read functions ahead needs**.
-   - The student obtains the token through the institution's **SSO/launch flow with a forced URL scheme**.
-   - Ask the admin to set a short token lifetime.
-   - Require a patched Moodle (the launch flow had a token-leaking open redirect, CVE-2019-14830).
-3. ❌ **Never** `login/token.php` with the student's username/password, and never ask for, store or forward a Moodle password.
+**Moodle (PRD FR-2, NFR-4, §14):**
+- **The student pastes a personal Moodle Web Services token** ("how do I get a token?" help in S-1). A Cloud Function validates it against Moodle and stores it **encrypted server-side** (`CONNECTION.tokenEncrypted`, key in Secret Manager). It is never returned to the client again.
+- ❌ **Never** ask for, store or forward a Moodle password, and never call `login/token.php` (Semgrep rule `ahead-moodle-password-login`).
+- Only read-only WS functions; nothing is ever written to Moodle.
+- **No real Moodle accounts during development:** use the mock Moodle server and fake courses until Maya approves.
+- If the college blocks personal tokens (open question 1), the fallback is the Moodle calendar iCal export plus manual materials (PRD §14).
 
-**Moodle tokens are equivalent to the student's password:**
-- Store them in Keychain/Keystore (`flutter_secure_storage`), or encrypted on the backend with per-user keys.
-- Never put them in URLs, logs, analytics, crash reports or error messages.
-- "Disconnect" revokes the token where possible, then deletes all of that system's local and server data.
+**Tokens are equivalent to the student's password:**
+- Never put them in URLs, logs, analytics, crash reports, notification payloads or error messages.
+- "Disconnect" (FR-3, FR-17) revokes the token where possible, then deletes that system's server and device data.
 
-**Google and Microsoft:**
-- Read-only scopes only (`calendar.readonly`, `gmail.readonly`; Graph `Calendars.Read`, `Mail.Read`).
-- Request each scope only when its feature is turned on.
+**Google Calendar (FR-3):**
+- OAuth with PKCE, `calendar.readonly` only, requested only when the user connects the calendar.
+- No email or other Google scopes in the MVP (email is a Won't).
+
+**AI service (PRD §11, NFR-7):**
+- Called only from Cloud Functions. The key lives in Secret Manager.
+- Requests contain **course material only**: no name, email, uid or other student identifiers.
+- Outputs are validated strictly (summary JSON with 3 fields ≤200 words; explanation ≤250 words; 3×4-option questions), retried per PRD §9, rendered as plain text, labelled AI-generated, and never contain assignment solutions.
+- Respect free-tier quotas: one shared summary per lecture, cached.
 
 **Student data**
 - Data minimisation: fetch and keep only what a feature needs, with a defined retention period.
