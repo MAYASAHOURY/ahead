@@ -1,0 +1,46 @@
+{
+  "@@locale": "he",
+  "appTitle": "ahead",
+  "@appTitle": {"description": "Product name; not translated."},
+
+  "navHome": "בית",
+  "navCalendar": "לוח",
+  "navCourses": "קורסים",
+  "navAssignments": "מטלות",
+  "navMore": "עוד",
+  "@navHome": {"description": "Bottom navigation tab: My Day (S-2)."},
+
+  "screenSignIn": "כניסה וחיבור מערכות",
+  "screenMyDay": "היום שלי",
+  "screenCalendar": "לוח שנה",
+  "screenCourses": "הקורסים שלי",
+  "screenCourse": "דף קורס",
+  "screenAssignments": "מטלות",
+  "screenNotifications": "התראות",
+  "screenSummary": "סיכום לפני הרצאה",
+  "screenLectureMode": "מצב הרצאה",
+  "screenPractice": "הסבר ותרגול",
+  "screenSettings": "הגדרות ופרטיות",
+  "screenMore": "עוד",
+  "@screenSignIn": {"description": "Screen titles S-1…S-10 (PRD §10)."},
+
+  "placeholderTitle": "המסך בבנייה",
+  "placeholderMessage": "התוכן של המסך הזה יתווסף בהמשך.",
+  "homeShortcutsHeader": "מעבר מהיר למסכים",
+  "sampleCourse": "קורס לדוגמה",
+  "@sampleCourse": {"description": "Placeholder course in the courses tab until real data exists."},
+
+  "loadingLabel": "טוען…",
+  "emptyTitle": "אין כאן כלום עדיין",
+  "errorTitle": "משהו השתבש",
+  "errorMessage": "לא הצלחנו לטעון את המידע.",
+  "retryAction": "לנסות שוב",
+  "offlineLastUpdated": "אין חיבור · עודכן לאחרונה {time}",
+  "@offlineLastUpdated": {
+    "description": "Offline bar (NFR-13). time is HH:MM, 24-hour.",
+    "placeholders": {"time": {"type": "String", "example": "14:05"}}
+  },
+  "aiGeneratedLabel": "נוצר על ידי AI",
+  "aiGeneratedSemantics": "תוכן זה נוצר על ידי בינה מלאכותית",
+  "@aiGeneratedSemantics": {"description": "Screen-reader label for the AI-generated badge."}
+}
