@@ -1,11 +1,11 @@
 ---
 name: ahead-flutter-conventions
-description: Conventions for the ahead Flutter app (this repository). Use for any ahead UI, screen, widget, layout, Hebrew/RTL text, localization, accessibility, theming, navigation, token or credential storage, Moodle/Google/Microsoft integration, AI feature, privacy/consent, or Flutter test work in this repository.
+description: Conventions for the ahead Flutter app (this repository). Use for any ahead UI, screen, widget, layout, Hebrew/RTL text, localization, accessibility, theming, navigation, token or credential storage, Moodle/Google Calendar integration, AI feature, privacy/consent, or Flutter test work in this repository.
 ---
 
 # ahead Flutter conventions
 
-ahead is an AI academic assistant for Moodle students, mainly in Israel. The app is **Hebrew-first and right-to-left (RTL)**, built with Flutter (Dart package `ahead`; application/bundle ID `com.example.ahead` is a **temporary development ID** that must be replaced with a real reverse-domain ID before any store release; targets Android, iOS and web; Windows desktop is not a target). The product spec is the proposal PDF ("Ahead – הצעת פרויקט"). It describes 9 screens centred on **"היום שלי" (My Day)** and the lecture cycle: summary before → "לא הבנתי" marking during → practice after.
+ahead is an AI academic assistant for Moodle students, mainly in Israel. The app is **Hebrew-first and right-to-left (RTL)**, built with Flutter (Dart package `ahead`; application/bundle ID `com.example.ahead` is a **temporary development ID** that must be replaced with a real reverse-domain ID before any store release; targets Android 10+ and iOS 15+; web and desktop are out of scope per PRD §07; backend is Firebase). The product spec is `docs/PRD.md` (index of `docs/prd/Ahead_PRD_v1.0.pdf`). It describes 10 screens (S-1…S-10) centred on **"היום שלי" (My Day)** and the lecture cycle: summary before → "לא הבנתי" marking during → practice after.
 
 These rules come first. Generic advice from other skills (often written for web/React) applies only where it doesn't conflict.
 
@@ -60,18 +60,17 @@ These rules come first. Generic advice from other skills (often written for web/
   await expectLater(tester, meetsGuideline(textContrastGuideline));
   ```
 
-## 4. Security and privacy (from the proposal; not negotiable)
+## 4. Security and privacy (PRD §09–§13; not negotiable; full rules in the `ahead-security` skill)
 
-- **No secrets in the app.** APK, IPA and web bundles can be unpacked. AI, Moodle-admin and other API keys live on ahead's backend. The app calls the backend, never the AI provider directly.
+- **No secrets in the app.** APK and IPA files can be unpacked. AI keys and the token-encryption key live only in Cloud Functions (Secret Manager). The app talks to Firebase, never to the AI provider directly.
 - **Tokens:**
   - Store access and refresh tokens only in `flutter_secure_storage` (Keychain/Keystore). Never in `SharedPreferences`, files or logs.
-  - On **web**, secure storage is weaker. Treat the web build as lower-trust and keep sessions short there.
-- **Sign-in:** OAuth 2 / OIDC with **PKCE through the system browser** (for example `flutter_appauth`), never an embedded WebView that could see the password. **Never ask for or store the user's Moodle password.** Use a Moodle web-service token obtained through the institution's supported flow, limited to read functions.
+  - The `web/` folder is only a local preview, not a product target (PRD §07). Don't design security around it.
+- **Sign-in (FR-1):** Firebase Auth with email/password or Google (native or system-browser flow), never an embedded WebView. **Moodle (FR-2):** the student pastes a personal Web Services token (obscured field + "how do I get a token?" help). **Never** a Moodle password field.
 - **Least privilege, read-only:**
-  - Google: `calendar.readonly`, `gmail.readonly`.
-  - Microsoft Graph: `Calendars.Read`, `Mail.Read`.
+  - Google Calendar: `calendar.readonly` only (FR-3). No email scopes, since email is out of the MVP.
   - Request each scope only when the user turns that feature on.
-- **Explicit consent:** recording a lecture, sending course material to AI, and assignment help each need a clear opt-in that can be withdrawn.
+- **Explicit consent:** sending course material to AI needs a clear explanation in S-1 that can be withdrawn. Lecture recording is out of scope (PRD §07).
 - **Academic integrity:** assignment help gives explanation and guidance, never a ready-made solution. Enforce this in backend prompts and in the UI copy.
 - **User control:**
   - "Disconnect" for each system revokes the token on the provider's side, then deletes the local data for it.
@@ -83,7 +82,7 @@ These rules come first. Generic advice from other skills (often written for web/
 
 - Put widget tests under `test/`. **Test key screens in RTL** by pumping them inside a `MaterialApp` with `locale: Locale('he')` and the delegates above. Also check that nothing overflows at large text scale.
 - Use golden tests for "My Day" and the summary screen in `he` (and `en` if supported).
-- Fake every network and AI client behind an interface. Tests never hit real Moodle, Google, Microsoft or AI services.
+- Fake every network and AI client behind an interface. Tests never hit real Moodle, Google or AI services.
 - Use `integration_test` to cover the proposal's **Noa scenario** end to end (evening My Day → knowledge-debt refresher → morning alarm + audio summary → "לא הבנתי" on slide 12 → explanation + 3 practice questions → assignment auto-scheduled between work shifts), using fake data.
 
 ## 6. Before calling work done

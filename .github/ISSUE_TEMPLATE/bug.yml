@@ -1,0 +1,21 @@
+name: Bug
+description: Something doesn't work as the PRD describes. For security problems, don't use this; tell Maya directly (see SECURITY.md).
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened vs. what should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (fake data only)
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform / device / locale
+      placeholder: "Android emulator API 36, he"

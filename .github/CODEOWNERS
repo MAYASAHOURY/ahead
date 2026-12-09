@@ -1,0 +1,46 @@
+# Code owners for ahead. Authoritative description: docs/OWNERSHIP.md
+# NOTE: GitHub Free doesn't enforce CODEOWNERS on private repositories; it takes
+# effect automatically if the repo moves to GitHub Pro/Team.
+# TODO(Maya): replace @DINA_GITHUB with Dina Nash's GitHub username once she
+# accepts the invitation, then uncomment her lines.
+
+# Default: repository owner
+*                                   @MAYASAHOURY
+
+# Dina: Flutter UI, navigation, design system, dashboard, calendar, course and lecture UI
+# /lib/app/                         @DINA_GITHUB
+# /lib/core/theme/                  @DINA_GITHUB
+# /lib/core/widgets/                @DINA_GITHUB
+# /lib/core/l10n/                   @DINA_GITHUB @MAYASAHOURY
+# /lib/features/                    @DINA_GITHUB
+
+# Contract: Maya owns, Dina must review
+# /lib/domain/                      @MAYASAHOURY @DINA_GITHUB
+# /test/fakes/                      @MAYASAHOURY @DINA_GITHUB
+# /docs/api/                        @MAYASAHOURY @DINA_GITHUB
+
+# Shared process + requirements: both
+# /docs/PRD.md                      @MAYASAHOURY @DINA_GITHUB
+# /docs/prd/                        @MAYASAHOURY @DINA_GITHUB
+# /docs/ROADMAP.md                  @MAYASAHOURY @DINA_GITHUB
+# /scripts/github/backlog.json      @MAYASAHOURY @DINA_GITHUB
+# /CLAUDE.md                        @MAYASAHOURY @DINA_GITHUB
+# /pubspec.yaml                     @MAYASAHOURY @DINA_GITHUB
+
+# Maya: security, auth, backend, database, integrations, AI infra, CI
+/lib/data/                          @MAYASAHOURY
+/lib/services/                      @MAYASAHOURY
+/functions/                         @MAYASAHOURY
+/firestore.rules                    @MAYASAHOURY
+/firebase.json                      @MAYASAHOURY
+/SECURITY.md                        @MAYASAHOURY
+/docs/security/                     @MAYASAHOURY
+/.claude/                           @MAYASAHOURY
+/.github/                           @MAYASAHOURY
+/.gitleaks.toml                     @MAYASAHOURY
+/osv-scanner.toml                   @MAYASAHOURY
+/.semgrep/                          @MAYASAHOURY
+/.semgrepignore                     @MAYASAHOURY
+/analysis_options.yaml              @MAYASAHOURY
+/android/                           @MAYASAHOURY
+/ios/                               @MAYASAHOURY

@@ -1,0 +1,93 @@
+# CI for ahead: the same checks as scripts/security-scan.ps1, on every PR.
+# Security-critical file (owner: Maya). Read-only permissions; no secrets used.
+# Third-party actions are pinned to full commit SHAs; downloaded tools are
+# pinned to exact versions and verified against their published SHA-256.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * 1"   # weekly (Mon 05:00 UTC): catch newly published vulnerabilities
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.41.5"
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"   # gitleaks_8.30.1_linux_x64.tar.gz
+  OSV_VERSION: "2.7.1"
+  OSV_SHA256: "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"        # osv-scanner_linux_amd64
+  SEMGREP_VERSION: "1.185.0"
+
+jobs:
+  flutter:
+    name: Flutter analyze + test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Formatting
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Analyze (strict lints)
+        run: flutter analyze
+      - name: Tests
+        run: flutter test
+
+  security:
+    name: Security scans (Gitleaks, OSV-Scanner, Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0              # Gitleaks scans the full history
+          persist-credentials: false
+
+      - name: Install Gitleaks (pinned, checksum-verified)
+        run: |
+          curl -fsSL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          mkdir -p "$HOME/bin" && tar -xzf gitleaks.tgz -C "$HOME/bin" gitleaks
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Install OSV-Scanner (pinned, checksum-verified)
+        run: |
+          curl -fsSL -o osv-scanner "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  osv-scanner" | sha256sum -c -
+          mkdir -p "$HOME/bin" && install -m 0755 osv-scanner "$HOME/bin/osv-scanner"
+
+      - name: "Gitleaks: secrets in full git history"
+        run: gitleaks git . --config .gitleaks.toml --redact --no-banner --exit-code 1
+
+      - name: "OSV-Scanner: vulnerable dependencies"
+        run: osv-scanner scan source --config osv-scanner.toml -L pubspec.lock -L android/app/gradle.lockfile
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep CE (pinned, metrics off)
+        run: |
+          python -m venv "$HOME/.venvs/semgrep"
+          "$HOME/.venvs/semgrep/bin/pip" install --quiet --disable-pip-version-check "semgrep==${SEMGREP_VERSION}"
+
+      - name: "Semgrep: rule tests + scan"
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: bash scripts/semgrep-scan.sh

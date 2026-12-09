@@ -1,17 +1,25 @@
 # ahead
 
-ahead - AI academic assistant
+ahead - AI academic assistant for Moodle students: a Hebrew-first (RTL) Flutter app for Android and iOS, with a Firebase backend. It prepares students for lectures in advance instead of leaving them chasing information.
 
-## Getting Started
+**Status:** foundation and planning. Features arrive weekly per [`docs/ROADMAP.md`](docs/ROADMAP.md) (one Maya + one Dina feature every Friday). No deployment.
 
-This project is a starting point for a Flutter application.
+| Read this | For |
+|---|---|
+| [`docs/PRD.md`](docs/PRD.md) → [`docs/prd/Ahead_PRD_v1.0.pdf`](docs/prd/Ahead_PRD_v1.0.pdf) | What we're building: FR-1…22, screens S-1…10, user stories, NFRs |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Weekly plan: who builds what, by which Friday |
+| [`CLAUDE.md`](CLAUDE.md) | Rules every Claude Code session follows in this repo |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch → PR workflow, sync checklist |
+| [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md) | Who owns which features and paths |
+| [`docs/architecture.md`](docs/architecture.md) · [`docs/api/`](docs/api/README.md) | Structure, boundaries, API contract |
+| [`SECURITY.md`](SECURITY.md) · [`docs/security/`](docs/security/masvs-checklist.md) | Security and privacy rules, MASVS checklist |
 
-A few resources to get you started if this is your first Flutter project:
+## Quick start
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run            # Android emulator (Android/iOS are the product targets)
+flutter analyze && flutter test
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Full local checks (secrets, dependencies, lints, Semgrep): `powershell -ExecutionPolicy Bypass -File scripts/security-scan.ps1`. CI runs the same on every PR.
