@@ -4,8 +4,8 @@ With Firebase (PRD §11), the "API" between the Flutter UI and the backend has t
 
 | Layer | Where | What it defines |
 |---|---|---|
-| **Domain contract** (the one the UI uses) | `lib/domain/` | Immutable models (PRD §11 ERD) and repository interfaces with explicit states: loading, data, empty, error, offline + last-updated |
-| **Fakes** | `test/fakes/` | Deterministic fake repositories with the Noa scenario (PRD §8) for UI development and tests |
+| **Domain contract** (the one the UI uses) | `lib/domain/` (import `package:ahead/domain/domain.dart`) | Immutable models (PRD §11 ERD) and repository interfaces with explicit states: loading, data, empty, error, offline + last-updated |
+| **Fakes** | `lib/data/fake/` (import `package:ahead/data/fake/fake.dart`); tests may use `test/fakes/fakes.dart`, which re-exports it | Deterministic fake repositories with the Noa scenario (PRD §8) for UI development and tests. They live under `lib/` so the app can **run** on fake data before Firebase exists |
 | **Backend contract** | `docs/api/firestore-model.md`, `docs/api/functions.md` (created in Maya's Week 2 feature) | Firestore collections and fields, security-rule guarantees, Cloud Function callables (inputs, outputs, errors) |
 
 ## Rules
@@ -29,3 +29,27 @@ With Firebase (PRD §11), the "API" between the Flutter UI and the backend has t
 | Settings, connection status, privacy | Maya, Week 7 | Dina, Week 8 |
 | Notifications | Maya, Week 8 | Dina, Week 9 |
 | Course page | Maya, Week 10 | Dina, Week 11 |
+
+## Contract v0 (Week 1: Maya's `feature/maya-domain-contract-v0`)
+
+**States.** Watched data is a `Snapshot<T>`; screens must handle all four cases (exhaustive `switch`):
+
+| State | Meaning | UI (PRD) |
+|---|---|---|
+| `Loading` | nothing to show yet | loading state |
+| `Ready(data, sync)` | data available; `sync.isOffline == true` means cached | offline bar "אין חיבור · עודכן לאחרונה ב-HH:MM" from `sync.lastUpdated` (US-2 error, NFR-13) |
+| `Empty(sync)` | loaded, nothing to show | empty state |
+| `Failed(error)` | failed and nothing cached | error state; message from `error.kind` (Hebrew text lives in l10n, never in the domain) |
+
+Commands return `Result<T>` = `Ok(value)` or `Err(DomainError)`. Expected failures never throw. `DomainErrorKind`: `network`, `invalidCredentials`, `emailAlreadyInUse`, `invalidMoodleToken`, `permissionDenied`, `notFound`, `serviceUnavailable`, `cancelled`, `unknown`.
+
+**Models** (`lib/domain/models/`, one per PRD §11 ERD entity): `AppUser`/`UserSettings`, `Connection` (**no token field**: tokens stay server-side), `Course`/`Enrollment`, `Lecture`, `CourseMaterial` (ERD `MATERIAL`), `Assignment`/`SubmissionStatus`, `LectureSummary` (3 parts + `SummaryStatus` + the user's own `myRating`), `ConfusionMark`, `Explanation`, `PracticeQuestion`, `Answer`, `AppNotification`. Plus the S-2 view model `MyDay` (`LectureCard`, `AssignmentItem`). Additions beyond the ERD are documented in each model: `Lecture.end`/`location`, `AppNotification.createdAt`/`targetId`.
+
+**Interfaces in v0:** `AuthRepository` (FR-1), `ConnectionsRepository` (FR-2, FR-3, US-1), `MyDayRepository` (FR-4, FR-5, US-2), `LecturesRepository` (read side of S-7 + rating: FR-6, FR-7, FR-18, US-3). Next slices per the "Planned slices" table above.
+
+**Fakes for UI work** (`NoaScenario`, all dates relative to an injectable clock):
+- `FakeMyDayRepository(mode: …)`: `normal` (10:00 lecture is "next lecture", assignment due in 3 days), `emptyDay`, `offline` (cached + last updated), `failure`. `setMode()` switches it live; `notificationsEnabled: false` shows the "notifications off" banner case.
+- `FakeConnectionsRepository`: Moodle token field demo inputs `noa-ok` (2 courses), `noa-empty` (no active courses); anything else is an invalid token. **The fake never stores the token.**
+- `FakeAuthRepository(accounts: …, googleUser: …)`: email/password and Google; a null `googleUser` simulates "cancelled".
+- `FakeLecturesRepository`: summaries in every US-3 state (ready, preparing + materials, noMaterials + no materials).
+- `latency:` parameter on every fake to see loading states.

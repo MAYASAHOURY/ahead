@@ -1,0 +1,12 @@
+/// Fake repositories with the Noa scenario (PRD §8), for UI development and
+/// tests until the Firebase implementations land. **Fake data only.**
+///
+/// Owner: Maya. Changes are reviewed by Dina (label `contract-change`).
+library;
+
+export 'fake_auth_repository.dart';
+export 'fake_connections_repository.dart';
+export 'fake_lectures_repository.dart';
+export 'fake_my_day_repository.dart';
+export 'fake_store.dart';
+export 'noa_scenario.dart';
