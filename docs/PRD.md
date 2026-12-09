@@ -2,6 +2,8 @@
 
 **Source of truth:** [`docs/prd/Ahead_PRD_v1.0.pdf`](prd/Ahead_PRD_v1.0.pdf), *Ahead PRD v1.0, 18.11.2026, Maya Sahoury · Dina Nash* (Hebrew, 19 pages; Kinneret College, Smart Mobile App Development with AI). This file is an English index so Claude sessions can reference IDs quickly. **If anything here disagrees with the PDF, the PDF wins.** Changes to requirements need a new PRD version agreed by both developers.
 
+> **Proposed, not approved, changes** are tracked separately in [`PROPOSED_PRD_CHANGES.md`](PROPOSED_PRD_CHANGES.md). They are **not** requirements; don't implement them until both developers approve a new PRD version.
+
 > **Team division (supersedes PRD §01's initial table; requirements unchanged):** Maya owns security, authentication infrastructure, backend, database, API contracts, integrations and AI service infrastructure. Dina owns Flutter UI, navigation and design system, the dashboard (My Day), calendar UI, course screens and lecture-preparation UI. See [`OWNERSHIP.md`](OWNERSHIP.md).
 
 ## Product in one paragraph (PRD §02–§03)

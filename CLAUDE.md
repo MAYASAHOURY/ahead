@@ -6,6 +6,7 @@
 |---|---|
 | [`docs/PRD.md`](docs/PRD.md) → [`docs/prd/Ahead_PRD_v1.0.pdf`](docs/prd/Ahead_PRD_v1.0.pdf) | Requirements (FR-1…22, S-1…10, US-1…7, NFR-1…14). **The PDF wins on conflicts** |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Weekly plan: exactly one Maya + one Dina feature per Friday |
+| [`docs/PROPOSED_PRD_CHANGES.md`](docs/PROPOSED_PRD_CHANGES.md) | Ideas under review. **Not requirements: never implement them until a new PRD version is approved** |
 | [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md) | Who owns which areas and paths |
 | [`docs/architecture.md`](docs/architecture.md) · [`docs/api/`](docs/api/README.md) | Structure, Firebase, interface contract |
 | [`SECURITY.md`](SECURITY.md) + `ahead-security` skill | Security and privacy rules |
