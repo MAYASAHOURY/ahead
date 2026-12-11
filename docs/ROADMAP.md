@@ -6,7 +6,7 @@
 
 **Parallel work:** Maya owns `lib/domain` (interfaces) and delivers each interface slice, with fakes in `test/fakes`, **at least one week before** Dina's screen needs it. Dina builds against the fakes; when Maya's real implementation is merged, Maya wires it into the providers and Dina verifies the screen with real (emulator) data.
 
-**People:** Maya Sahoury (`@MAYASAHOURY`): Security, authentication infrastructure, backend, database, API contracts, integrations, AI service infrastructure. Dina Nash (`@TBD`): Flutter UI, navigation and design system, dashboard (My Day), calendar UI, course screens, lecture-preparation UI.
+**People:** Maya Sahoury (`@MAYASAHOURY`): Security, authentication infrastructure, backend, database, API contracts, integrations, AI service infrastructure. Dina Nash (`@DeenaNash93`): Flutter UI, navigation and design system, dashboard (My Day), calendar UI, course screens, lecture-preparation UI.
 
 ## Overview
 

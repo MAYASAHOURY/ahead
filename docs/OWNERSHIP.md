@@ -5,7 +5,7 @@ Two developers, each with her own computer, Claude Code session and feature bran
 | Person | GitHub | Owns |
 |---|---|---|
 | **Maya Sahoury** (repository owner) | `@MAYASAHOURY` | Security · authentication infrastructure · backend (Firebase, Cloud Functions) · database (Firestore, rules) · API contracts (`lib/domain`, `docs/api`) · integrations (Moodle, Google Calendar) · AI service infrastructure · CI and repo settings |
-| **Dina Nash** (collaborator) | `@DINA_GITHUB` *(to fill in)* | Flutter UI · navigation and design system · dashboard (S-2 My Day) · calendar UI (S-3) · course screens (S-4) · lecture-preparation UI (S-7, S-8, S-9) · the other screens' UI (S-1, S-5, S-6, S-10) |
+| **Dina Nash** (collaborator, Write role) | `@DeenaNash93` | Flutter UI · navigation and design system · dashboard (S-2 My Day) · calendar UI (S-3) · course screens (S-4) · lecture-preparation UI (S-7, S-8, S-9) · the other screens' UI (S-1, S-5, S-6, S-10) |
 
 "Owns" means: builds it, reviews changes to it, and must be asked before anyone else changes it. **The weekly plan is in [`ROADMAP.md`](ROADMAP.md)**: every Friday has exactly one Maya feature and one Dina feature.
 
