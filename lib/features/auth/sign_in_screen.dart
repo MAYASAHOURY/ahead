@@ -5,7 +5,8 @@ import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/auth/auth_errors.dart';
 import 'package:ahead/features/auth/auth_form_scaffold.dart';
-import 'package:ahead/features/auth/auth_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
+import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/features/auth/auth_validators.dart';
 import 'package:ahead/features/auth/widgets/auth_error_banner.dart';
 import 'package:ahead/features/auth/widgets/demo_mode_notice.dart';
@@ -58,7 +59,7 @@ class _SignInScreenState extends State<SignInScreen> {
       case Err(:final error):
         setState(() {
           _busy = false;
-          _error = authErrorText(error.kind);
+          _error = authErrorText(AppLocalizations.of(context), error.kind);
         });
     }
   }
@@ -67,10 +68,10 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget build(BuildContext context) {
     final error = _error;
     return AuthFormScaffold(
-      title: AuthStrings.signInTitle,
+      title: AppLocalizations.of(context).authSignInTitle,
       children: [
         Text(
-          AuthStrings.welcome,
+          AppLocalizations.of(context).authWelcome,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const DemoModeNotice(),
@@ -87,17 +88,21 @@ class _SignInScreenState extends State<SignInScreen> {
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
                   autofillHints: const [AutofillHints.email],
-                  validator: AuthValidators.email,
-                  decoration: const InputDecoration(
-                    labelText: AuthStrings.emailLabel,
+                  validator: (v) =>
+                      AuthValidators.email(AppLocalizations.of(context), v),
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context).authEmailLabel,
                     errorMaxLines: 2,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.tokens.spaceMd),
                 PasswordField(
                   controller: _password,
-                  label: AuthStrings.passwordLabel,
-                  validator: AuthValidators.existingPassword,
+                  label: AppLocalizations.of(context).authPasswordLabel,
+                  validator: (v) => AuthValidators.existingPassword(
+                    AppLocalizations.of(context),
+                    v,
+                  ),
                   autofillHints: const [AutofillHints.password],
                   textInputAction: TextInputAction.done,
                   onSubmitted: _submit,
@@ -108,14 +113,16 @@ class _SignInScreenState extends State<SignInScreen> {
         ),
         if (error != null) AuthErrorBanner(message: error),
         AheadPrimaryButton(
-          label: _busy ? AuthStrings.signingIn : AuthStrings.signInAction,
+          label: _busy
+              ? AppLocalizations.of(context).authSigningIn
+              : AppLocalizations.of(context).authSignInAction,
           icon: Icons.login,
           onPressed: _busy ? null : _submit,
         ),
         if (_busy) const LinearProgressIndicator(),
         TextButton(
           onPressed: _busy ? null : widget.onGoToSignUp,
-          child: const Text(AuthStrings.goToSignUp),
+          child: Text(AppLocalizations.of(context).authGoToSignUp),
         ),
       ],
     );

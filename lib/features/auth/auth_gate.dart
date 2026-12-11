@@ -20,6 +20,8 @@ String? authRedirect({required bool signedIn, required String location}) {
 
 /// Tells go_router to re-run [authRedirect] whenever the user signs in or
 /// out (`GoRouter.refreshListenable`).
+/// Owned by whoever owns the router (e.g. `_AheadAppState`): create it once
+/// with the router and call [dispose] when the router is disposed.
 class AuthStateListenable extends ChangeNotifier {
   AuthStateListenable(AuthRepository auth) {
     _subscription = auth.authStateChanges().listen((_) => notifyListeners());

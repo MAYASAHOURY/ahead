@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/theme/app_tokens.dart';
-import 'package:ahead/features/auth/auth_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
 
-/// Always-visible notice that a Sprint 01 feature runs in demo mode (PRD M1
-/// §8, M2 §7, M3). [body] says what exactly is not real on that screen.
+/// Always-visible notice that Sprint 01 authentication is a demo, not real
+/// secure sign-in (PRD M1 §8).
 class DemoModeNotice extends StatelessWidget {
-  const DemoModeNotice({this.body = AuthStrings.demoModeBody, super.key});
-
-  final String body;
+  const DemoModeNotice({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +15,8 @@ class DemoModeNotice extends StatelessWidget {
     final colors = theme.colorScheme;
     return Semantics(
       container: true,
-      label: '${AuthStrings.demoModeTitle}. $body',
+      label:
+          '${AppLocalizations.of(context).authDemoModeTitle}. ${AppLocalizations.of(context).authDemoModeBody}',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -36,13 +35,13 @@ class DemoModeNotice extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AuthStrings.demoModeTitle,
+                      AppLocalizations.of(context).authDemoModeTitle,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),
                     ),
                     Text(
-                      body,
+                      AppLocalizations.of(context).authDemoModeBody,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),
