@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ahead/domain/domain.dart';
-import 'package:ahead/features/auth/auth_strings.dart';
 import 'package:ahead/features/auth/sign_in_screen.dart';
 
 import '../../fakes/fakes.dart';
@@ -18,14 +17,14 @@ void main() {
         SignInScreen(auth: fakeAuthWithNoa(), onGoToSignUp: () {}),
       );
       expect(
-        Directionality.of(tester.element(find.text(AuthStrings.welcome))),
+        Directionality.of(tester.element(find.text(he.auth_welcome))),
         TextDirection.rtl,
       );
-      expect(find.text(AuthStrings.demoModeTitle), findsOneWidget);
+      expect(find.text(he.auth_demoModeTitle), findsOneWidget);
       // Email and password are typed left-to-right inside the Hebrew UI.
       final email = tester.widget<TextField>(
         find.descendant(
-          of: field(AuthStrings.emailLabel),
+          of: field(he.auth_emailLabel),
           matching: find.byType(TextField),
         ),
       );
@@ -35,12 +34,12 @@ void main() {
     testWidgets('normal: correct details sign the student in', (tester) async {
       final auth = fakeAuthWithNoa();
       await pumpScreenHe(tester, SignInScreen(auth: auth, onGoToSignUp: () {}));
-      await enter(tester, AuthStrings.emailLabel, '  Noa@Example.com ');
-      await enter(tester, AuthStrings.passwordLabel, testPassword);
-      await tapVisible(tester, primaryButton(AuthStrings.signInAction));
+      await enter(tester, he.auth_emailLabel, '  Noa@Example.com ');
+      await enter(tester, he.auth_passwordLabel, testPassword);
+      await tapVisible(tester, primaryButton(he.auth_signInAction));
       await settle(tester);
       expect(auth.currentUser, testUser);
-      expect(find.text(AuthStrings.errorInvalidCredentials), findsNothing);
+      expect(find.text(he.auth_errorInvalidCredentials), findsNothing);
     });
 
     testWidgets('error: wrong password shows one generic message', (
@@ -48,18 +47,18 @@ void main() {
     ) async {
       final auth = fakeAuthWithNoa();
       await pumpScreenHe(tester, SignInScreen(auth: auth, onGoToSignUp: () {}));
-      await enter(tester, AuthStrings.emailLabel, testEmail);
-      await enter(tester, AuthStrings.passwordLabel, 'Wrong2026x');
-      await tapVisible(tester, primaryButton(AuthStrings.signInAction));
+      await enter(tester, he.auth_emailLabel, testEmail);
+      await enter(tester, he.auth_passwordLabel, 'Wrong2026x');
+      await tapVisible(tester, primaryButton(he.auth_signInAction));
       await settle(tester);
       expect(auth.currentUser, isNull);
-      expect(find.text(AuthStrings.errorInvalidCredentials), findsOneWidget);
+      expect(find.text(he.auth_errorInvalidCredentials), findsOneWidget);
 
       // Unknown email: exactly the same message (accounts aren't revealed).
-      await enter(tester, AuthStrings.emailLabel, 'other@example.com');
-      await tapVisible(tester, primaryButton(AuthStrings.signInAction));
+      await enter(tester, he.auth_emailLabel, 'other@example.com');
+      await tapVisible(tester, primaryButton(he.auth_signInAction));
       await settle(tester);
-      expect(find.text(AuthStrings.errorInvalidCredentials), findsOneWidget);
+      expect(find.text(he.auth_errorInvalidCredentials), findsOneWidget);
     });
 
     testWidgets('edge: invalid input is caught before any request', (
@@ -67,10 +66,10 @@ void main() {
     ) async {
       final auth = fakeAuthWithNoa();
       await pumpScreenHe(tester, SignInScreen(auth: auth, onGoToSignUp: () {}));
-      await tapVisible(tester, primaryButton(AuthStrings.signInAction));
+      await tapVisible(tester, primaryButton(he.auth_signInAction));
       await settle(tester);
-      expect(find.text(AuthStrings.emailInvalid), findsOneWidget);
-      expect(find.text(AuthStrings.passwordRequired), findsOneWidget);
+      expect(find.text(he.auth_emailInvalid), findsOneWidget);
+      expect(find.text(he.auth_passwordRequired), findsOneWidget);
       expect(auth.currentUser, isNull);
     });
 
@@ -81,11 +80,11 @@ void main() {
         tester,
         SignInScreen(auth: _OfflineAuth(), onGoToSignUp: () {}),
       );
-      await enter(tester, AuthStrings.emailLabel, testEmail);
-      await enter(tester, AuthStrings.passwordLabel, testPassword);
-      await tapVisible(tester, primaryButton(AuthStrings.signInAction));
+      await enter(tester, he.auth_emailLabel, testEmail);
+      await enter(tester, he.auth_passwordLabel, testPassword);
+      await tapVisible(tester, primaryButton(he.auth_signInAction));
       await settle(tester);
-      expect(find.text(AuthStrings.errorNetwork), findsOneWidget);
+      expect(find.text(he.auth_errorNetwork), findsOneWidget);
     });
 
     testWidgets('edge: double tap sends one request; button shows progress', (
@@ -93,16 +92,13 @@ void main() {
     ) async {
       final auth = _CountingAuth();
       await pumpScreenHe(tester, SignInScreen(auth: auth, onGoToSignUp: () {}));
-      await enter(tester, AuthStrings.emailLabel, testEmail);
-      await enter(tester, AuthStrings.passwordLabel, testPassword);
-      await tapVisible(tester, primaryButton(AuthStrings.signInAction));
+      await enter(tester, he.auth_emailLabel, testEmail);
+      await enter(tester, he.auth_passwordLabel, testPassword);
+      await tapVisible(tester, primaryButton(he.auth_signInAction));
       await settle(tester);
-      expect(primaryButton(AuthStrings.signingIn), findsOneWidget);
+      expect(primaryButton(he.auth_signingIn), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
-      await tester.tap(
-        primaryButton(AuthStrings.signingIn),
-        warnIfMissed: false,
-      );
+      await tester.tap(primaryButton(he.auth_signingIn), warnIfMissed: false);
       await tester.pump(const Duration(milliseconds: 600));
       expect(auth.signInCalls, 1);
     });
@@ -116,15 +112,15 @@ void main() {
       );
       TextField passwordField() => tester.widget<TextField>(
         find.descendant(
-          of: field(AuthStrings.passwordLabel),
+          of: field(he.auth_passwordLabel),
           matching: find.byType(TextField),
         ),
       );
       expect(passwordField().obscureText, isTrue);
-      await tester.tap(find.byTooltip(AuthStrings.showPassword));
+      await tester.tap(find.byTooltip(he.auth_showPassword));
       await tester.pump();
       expect(passwordField().obscureText, isFalse);
-      expect(find.byTooltip(AuthStrings.hidePassword), findsOneWidget);
+      expect(find.byTooltip(he.auth_hidePassword), findsOneWidget);
     });
 
     testWidgets('link opens sign-up', (tester) async {
@@ -136,7 +132,7 @@ void main() {
           onGoToSignUp: () => opened = true,
         ),
       );
-      await tapVisible(tester, find.text(AuthStrings.goToSignUp));
+      await tapVisible(tester, find.text(he.auth_goToSignUp));
       expect(opened, isTrue);
     });
 

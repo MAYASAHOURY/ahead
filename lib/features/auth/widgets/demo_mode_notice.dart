@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/theme/app_tokens.dart';
-import 'package:ahead/features/auth/auth_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
 
 /// Always-visible notice that Sprint 01 authentication is a demo, not real
 /// secure sign-in (PRD M1 §8).
@@ -15,7 +15,8 @@ class DemoModeNotice extends StatelessWidget {
     final colors = theme.colorScheme;
     return Semantics(
       container: true,
-      label: '${AuthStrings.demoModeTitle}. ${AuthStrings.demoModeBody}',
+      label:
+          '${AppLocalizations.of(context).auth_demoModeTitle}. ${AppLocalizations.of(context).auth_demoModeBody}',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -34,13 +35,13 @@ class DemoModeNotice extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AuthStrings.demoModeTitle,
+                      AppLocalizations.of(context).auth_demoModeTitle,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),
                     ),
                     Text(
-                      AuthStrings.demoModeBody,
+                      AppLocalizations.of(context).auth_demoModeBody,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),

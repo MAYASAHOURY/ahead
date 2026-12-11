@@ -12,6 +12,99 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
+  String get auth_signInTitle => 'כניסה';
+
+  @override
+  String get auth_signUpTitle => 'הרשמה';
+
+  @override
+  String get auth_welcome => 'ברוכה הבאה ל-ahead';
+
+  @override
+  String get auth_signUpIntro => 'יוצרים חשבון ומתחילים להתכונן להרצאות.';
+
+  @override
+  String get auth_nameLabel => 'שם';
+
+  @override
+  String get auth_emailLabel => 'אימייל';
+
+  @override
+  String get auth_passwordLabel => 'סיסמה';
+
+  @override
+  String get auth_confirmPasswordLabel => 'אימות סיסמה';
+
+  @override
+  String get auth_passwordHint => 'לפחות 8 תווים, אות וספרה';
+
+  @override
+  String get auth_signInAction => 'כניסה';
+
+  @override
+  String get auth_signUpAction => 'יצירת חשבון';
+
+  @override
+  String get auth_signingIn => 'נכנסת…';
+
+  @override
+  String get auth_signingUp => 'יוצרת חשבון…';
+
+  @override
+  String get auth_goToSignUp => 'אין לך חשבון? להרשמה';
+
+  @override
+  String get auth_goToSignIn => 'כבר יש לך חשבון? לכניסה';
+
+  @override
+  String get auth_signOut => 'יציאה מהחשבון';
+
+  @override
+  String get auth_showPassword => 'הצגת הסיסמה';
+
+  @override
+  String get auth_hidePassword => 'הסתרת הסיסמה';
+
+  @override
+  String get auth_demoModeTitle => 'מצב הדגמה';
+
+  @override
+  String get auth_demoModeBody =>
+      'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.';
+
+  @override
+  String get auth_nameInvalid => 'צריך למלא שם בין 2 ל-50 תווים';
+
+  @override
+  String get auth_emailInvalid => 'צריך להזין כתובת אימייל תקינה';
+
+  @override
+  String get auth_passwordWeak => 'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה';
+
+  @override
+  String get auth_passwordRequired => 'צריך להזין סיסמה';
+
+  @override
+  String get auth_passwordsDontMatch => 'הסיסמאות לא תואמות';
+
+  @override
+  String get auth_errorInvalidCredentials => 'האימייל או הסיסמה שגויים';
+
+  @override
+  String get auth_errorEmailInUse => 'כבר קיים חשבון עם האימייל הזה';
+
+  @override
+  String get auth_errorNetwork =>
+      'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב';
+
+  @override
+  String get auth_errorUnavailable =>
+      'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע';
+
+  @override
+  String get auth_errorUnknown => 'משהו השתבש. כדאי לנסות שוב';
+
+  @override
   String get navHome => 'בית';
 
   @override

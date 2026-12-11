@@ -12,6 +12,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
+  String get auth_signInTitle => 'Sign in';
+
+  @override
+  String get auth_signUpTitle => 'Sign up';
+
+  @override
+  String get auth_welcome => 'Welcome to ahead';
+
+  @override
+  String get auth_signUpIntro =>
+      'Create an account and start preparing for lectures.';
+
+  @override
+  String get auth_nameLabel => 'Name';
+
+  @override
+  String get auth_emailLabel => 'Email';
+
+  @override
+  String get auth_passwordLabel => 'Password';
+
+  @override
+  String get auth_confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get auth_passwordHint => 'At least 8 characters, a letter and a digit';
+
+  @override
+  String get auth_signInAction => 'Sign in';
+
+  @override
+  String get auth_signUpAction => 'Create account';
+
+  @override
+  String get auth_signingIn => 'Signing in…';
+
+  @override
+  String get auth_signingUp => 'Creating account…';
+
+  @override
+  String get auth_goToSignUp => 'No account? Sign up';
+
+  @override
+  String get auth_goToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get auth_signOut => 'Sign out';
+
+  @override
+  String get auth_showPassword => 'Show password';
+
+  @override
+  String get auth_hidePassword => 'Hide password';
+
+  @override
+  String get auth_demoModeTitle => 'Demo mode';
+
+  @override
+  String get auth_demoModeBody =>
+      'The account is kept only on this device until the app closes; this is not real secure authentication.';
+
+  @override
+  String get auth_nameInvalid => 'Enter a name of 2 to 50 characters';
+
+  @override
+  String get auth_emailInvalid => 'Enter a valid email address';
+
+  @override
+  String get auth_passwordWeak =>
+      'The password needs at least 8 characters, a letter and a digit';
+
+  @override
+  String get auth_passwordRequired => 'Enter your password';
+
+  @override
+  String get auth_passwordsDontMatch => 'The passwords don\'t match';
+
+  @override
+  String get auth_errorInvalidCredentials =>
+      'The email or password is incorrect';
+
+  @override
+  String get auth_errorEmailInUse =>
+      'An account with this email already exists';
+
+  @override
+  String get auth_errorNetwork =>
+      'No internet connection. Check your connection and try again';
+
+  @override
+  String get auth_errorUnavailable =>
+      'The service is unavailable right now. Try again in a moment';
+
+  @override
+  String get auth_errorUnknown => 'Something went wrong. Try again';
+
+  @override
   String get navHome => 'Home';
 
   @override

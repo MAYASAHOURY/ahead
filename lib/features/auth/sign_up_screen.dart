@@ -5,7 +5,7 @@ import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/auth/auth_errors.dart';
 import 'package:ahead/features/auth/auth_form_scaffold.dart';
-import 'package:ahead/features/auth/auth_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/features/auth/auth_validators.dart';
 import 'package:ahead/features/auth/widgets/auth_error_banner.dart';
 import 'package:ahead/features/auth/widgets/demo_mode_notice.dart';
@@ -63,7 +63,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       case Err(:final error):
         setState(() {
           _busy = false;
-          _error = authErrorText(error.kind);
+          _error = authErrorText(AppLocalizations.of(context), error.kind);
         });
     }
   }
@@ -72,10 +72,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     final error = _error;
     return AuthFormScaffold(
-      title: AuthStrings.signUpTitle,
+      title: AppLocalizations.of(context).auth_signUpTitle,
       children: [
         Text(
-          AuthStrings.signUpIntro,
+          AppLocalizations.of(context).auth_signUpIntro,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const DemoModeNotice(),
@@ -90,9 +90,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   textInputAction: TextInputAction.next,
                   textCapitalization: TextCapitalization.words,
                   autofillHints: const [AutofillHints.name],
-                  validator: AuthValidators.name,
-                  decoration: const InputDecoration(
-                    labelText: AuthStrings.nameLabel,
+                  validator: (v) =>
+                      AuthValidators.name(AppLocalizations.of(context), v),
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context).auth_nameLabel,
                     errorMaxLines: 2,
                   ),
                 ),
@@ -104,26 +105,33 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
                   autofillHints: const [AutofillHints.email],
-                  validator: AuthValidators.email,
-                  decoration: const InputDecoration(
-                    labelText: AuthStrings.emailLabel,
+                  validator: (v) =>
+                      AuthValidators.email(AppLocalizations.of(context), v),
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context).auth_emailLabel,
                     errorMaxLines: 2,
                   ),
                 ),
                 const SizedBox(height: 16),
                 PasswordField(
                   controller: _password,
-                  label: AuthStrings.passwordLabel,
-                  helperText: AuthStrings.passwordHint,
-                  validator: AuthValidators.newPassword,
+                  label: AppLocalizations.of(context).auth_passwordLabel,
+                  helperText: AppLocalizations.of(context).auth_passwordHint,
+                  validator: (v) => AuthValidators.newPassword(
+                    AppLocalizations.of(context),
+                    v,
+                  ),
                   autofillHints: const [AutofillHints.newPassword],
                 ),
                 const SizedBox(height: 16),
                 PasswordField(
                   controller: _confirm,
-                  label: AuthStrings.confirmPasswordLabel,
-                  validator: (value) =>
-                      AuthValidators.confirmPassword(value, _password.text),
+                  label: AppLocalizations.of(context).auth_confirmPasswordLabel,
+                  validator: (value) => AuthValidators.confirmPassword(
+                    AppLocalizations.of(context),
+                    value,
+                    _password.text,
+                  ),
                   autofillHints: const [AutofillHints.newPassword],
                   textInputAction: TextInputAction.done,
                   onSubmitted: _submit,
@@ -134,14 +142,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ),
         if (error != null) AuthErrorBanner(message: error),
         AheadPrimaryButton(
-          label: _busy ? AuthStrings.signingUp : AuthStrings.signUpAction,
+          label: _busy
+              ? AppLocalizations.of(context).auth_signingUp
+              : AppLocalizations.of(context).auth_signUpAction,
           icon: Icons.person_add_alt_1,
           onPressed: _busy ? null : _submit,
         ),
         if (_busy) const LinearProgressIndicator(),
         TextButton(
           onPressed: _busy ? null : widget.onGoToSignIn,
-          child: const Text(AuthStrings.goToSignIn),
+          child: Text(AppLocalizations.of(context).auth_goToSignIn),
         ),
       ],
     );
