@@ -8,21 +8,42 @@ import 'package:ahead/app/routes.dart';
 import 'package:ahead/app/shell_scaffold.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/widgets/widgets.dart';
+import 'package:ahead/domain/domain.dart';
+import 'package:ahead/features/auth/auth_gate.dart';
+import 'package:ahead/features/auth/auth_routes.dart';
+import 'package:ahead/features/auth/sign_out_tile.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
 const String kSampleCourseId = 'sample';
 
 /// Builds the app router. My Day (`/`) is home; every screen S-1…S-10 has a
 /// placeholder route. Real screens replace the placeholders feature by feature.
-GoRouter createAppRouter({String initialLocation = AppRoutes.myDay}) {
+///
+/// With [auth] (M1, Maya), S-1 sign-in/sign-up are the real screens and the
+/// auth gate is on: signed-out users only see S-1. Without it (shell tests),
+/// the router behaves as before.
+GoRouter createAppRouter({
+  String initialLocation = AppRoutes.myDay,
+  AuthRepository? auth,
+}) {
   return GoRouter(
     initialLocation: initialLocation,
+    refreshListenable: auth == null ? null : AuthStateListenable(auth),
+    redirect: auth == null
+        ? null
+        : (context, state) => authRedirect(
+            signedIn: auth.currentUser != null,
+            location: state.matchedLocation,
+          ),
     routes: [
-      GoRoute(
-        path: AppRoutes.signIn,
-        builder: (context, state) =>
-            _Placeholder(title: (l10n) => l10n.screenSignIn),
-      ),
+      if (auth == null)
+        GoRoute(
+          path: AppRoutes.signIn,
+          builder: (context, state) =>
+              _Placeholder(title: (l10n) => l10n.screenSignIn),
+        )
+      else
+        ...authRoutes(auth),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             ShellScaffold(navigationShell: navigationShell),
@@ -94,7 +115,7 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.myDay}) {
             routes: [
               GoRoute(
                 path: AppRoutes.more,
-                builder: (context, state) => const _MorePlaceholder(),
+                builder: (context, state) => _MorePlaceholder(auth: auth),
                 routes: [
                   GoRoute(
                     path: 'settings',
@@ -185,7 +206,10 @@ class _CoursesPlaceholder extends StatelessWidget {
 }
 
 class _MorePlaceholder extends StatelessWidget {
-  const _MorePlaceholder();
+  const _MorePlaceholder({this.auth});
+
+  /// When set (M1), "יציאה מהחשבון" replaces the sign-in shortcut.
+  final AuthRepository? auth;
 
   @override
   Widget build(BuildContext context) {
@@ -198,12 +222,15 @@ class _MorePlaceholder extends StatelessWidget {
           title: l10n.screenSettings,
           onTap: () => context.go(AppRoutes.settings),
         ),
-        AheadListTile(
-          leadingIcon: Icons.login,
-          title: l10n.screenSignIn,
-          // The sign-in screen returns no result; nothing to await.
-          onTap: () => unawaited(context.push<void>(AppRoutes.signIn)),
-        ),
+        if (auth case final auth?)
+          SignOutTile(auth: auth)
+        else
+          AheadListTile(
+            leadingIcon: Icons.login,
+            title: l10n.screenSignIn,
+            // The sign-in screen returns no result; nothing to await.
+            onTap: () => unawaited(context.push<void>(AppRoutes.signIn)),
+          ),
       ],
     );
   }
