@@ -5,9 +5,9 @@ import 'package:ahead/core/l10n/generated/app_localizations.dart';
 /// sign-in never reveals whether the email or the password was wrong.
 String authErrorText(AppLocalizations l10n, DomainErrorKind kind) =>
     switch (kind) {
-      DomainErrorKind.invalidCredentials => l10n.auth_errorInvalidCredentials,
-      DomainErrorKind.emailAlreadyInUse => l10n.auth_errorEmailInUse,
-      DomainErrorKind.network => l10n.auth_errorNetwork,
-      DomainErrorKind.serviceUnavailable => l10n.auth_errorUnavailable,
-      _ => l10n.auth_errorUnknown,
+      DomainErrorKind.invalidCredentials => l10n.authErrorInvalidCredentials,
+      DomainErrorKind.emailAlreadyInUse => l10n.authErrorEmailInUse,
+      DomainErrorKind.network => l10n.authErrorNetwork,
+      DomainErrorKind.serviceUnavailable => l10n.authErrorUnavailable,
+      _ => l10n.authErrorUnknown,
     };

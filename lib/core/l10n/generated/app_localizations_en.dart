@@ -12,101 +12,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
-  String get auth_signInTitle => 'Sign in';
+  String get authSignInTitle => 'Sign in';
 
   @override
-  String get auth_signUpTitle => 'Sign up';
+  String get authSignUpTitle => 'Sign up';
 
   @override
-  String get auth_welcome => 'Welcome to ahead';
+  String get authWelcome => 'Welcome to ahead';
 
   @override
-  String get auth_signUpIntro =>
+  String get authSignUpIntro =>
       'Create an account and start preparing for lectures.';
 
   @override
-  String get auth_nameLabel => 'Name';
+  String get authNameLabel => 'Name';
 
   @override
-  String get auth_emailLabel => 'Email';
+  String get authEmailLabel => 'Email';
 
   @override
-  String get auth_passwordLabel => 'Password';
+  String get authPasswordLabel => 'Password';
 
   @override
-  String get auth_confirmPasswordLabel => 'Confirm password';
+  String get authConfirmPasswordLabel => 'Confirm password';
 
   @override
-  String get auth_passwordHint => 'At least 8 characters, a letter and a digit';
+  String get authPasswordHint => 'At least 8 characters, a letter and a digit';
 
   @override
-  String get auth_signInAction => 'Sign in';
+  String get authSignInAction => 'Sign in';
 
   @override
-  String get auth_signUpAction => 'Create account';
+  String get authSignUpAction => 'Create account';
 
   @override
-  String get auth_signingIn => 'Signing in…';
+  String get authSigningIn => 'Signing in…';
 
   @override
-  String get auth_signingUp => 'Creating account…';
+  String get authSigningUp => 'Creating account…';
 
   @override
-  String get auth_goToSignUp => 'No account? Sign up';
+  String get authGoToSignUp => 'No account? Sign up';
 
   @override
-  String get auth_goToSignIn => 'Already have an account? Sign in';
+  String get authGoToSignIn => 'Already have an account? Sign in';
 
   @override
-  String get auth_signOut => 'Sign out';
+  String get authSignOut => 'Sign out';
 
   @override
-  String get auth_showPassword => 'Show password';
+  String get authShowPassword => 'Show password';
 
   @override
-  String get auth_hidePassword => 'Hide password';
+  String get authHidePassword => 'Hide password';
 
   @override
-  String get auth_demoModeTitle => 'Demo mode';
+  String get authDemoModeTitle => 'Demo mode';
 
   @override
-  String get auth_demoModeBody =>
+  String get authDemoModeBody =>
       'The account is kept only on this device until the app closes; this is not real secure authentication.';
 
   @override
-  String get auth_nameInvalid => 'Enter a name of 2 to 50 characters';
+  String get authNameInvalid => 'Enter a name of 2 to 50 characters';
 
   @override
-  String get auth_emailInvalid => 'Enter a valid email address';
+  String get authEmailInvalid => 'Enter a valid email address';
 
   @override
-  String get auth_passwordWeak =>
+  String get authPasswordWeak =>
       'The password needs at least 8 characters, a letter and a digit';
 
   @override
-  String get auth_passwordRequired => 'Enter your password';
+  String get authPasswordRequired => 'Enter your password';
 
   @override
-  String get auth_passwordsDontMatch => 'The passwords don\'t match';
+  String get authPasswordsDontMatch => 'The passwords don\'t match';
 
   @override
-  String get auth_errorInvalidCredentials =>
+  String get authErrorInvalidCredentials =>
       'The email or password is incorrect';
 
   @override
-  String get auth_errorEmailInUse =>
-      'An account with this email already exists';
+  String get authErrorEmailInUse => 'An account with this email already exists';
 
   @override
-  String get auth_errorNetwork =>
+  String get authErrorNetwork =>
       'No internet connection. Check your connection and try again';
 
   @override
-  String get auth_errorUnavailable =>
+  String get authErrorUnavailable =>
       'The service is unavailable right now. Try again in a moment';
 
   @override
-  String get auth_errorUnknown => 'Something went wrong. Try again';
+  String get authErrorUnknown => 'Something went wrong. Try again';
 
   @override
   String get navHome => 'Home';

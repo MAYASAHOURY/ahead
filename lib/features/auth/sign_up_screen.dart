@@ -6,6 +6,7 @@ import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/auth/auth_errors.dart';
 import 'package:ahead/features/auth/auth_form_scaffold.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
+import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/features/auth/auth_validators.dart';
 import 'package:ahead/features/auth/widgets/auth_error_banner.dart';
 import 'package:ahead/features/auth/widgets/demo_mode_notice.dart';
@@ -72,10 +73,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     final error = _error;
     return AuthFormScaffold(
-      title: AppLocalizations.of(context).auth_signUpTitle,
+      title: AppLocalizations.of(context).authSignUpTitle,
       children: [
         Text(
-          AppLocalizations.of(context).auth_signUpIntro,
+          AppLocalizations.of(context).authSignUpIntro,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const DemoModeNotice(),
@@ -93,11 +94,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   validator: (v) =>
                       AuthValidators.name(AppLocalizations.of(context), v),
                   decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context).auth_nameLabel,
+                    labelText: AppLocalizations.of(context).authNameLabel,
                     errorMaxLines: 2,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.tokens.spaceMd),
                 TextFormField(
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
@@ -108,25 +109,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   validator: (v) =>
                       AuthValidators.email(AppLocalizations.of(context), v),
                   decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context).auth_emailLabel,
+                    labelText: AppLocalizations.of(context).authEmailLabel,
                     errorMaxLines: 2,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.tokens.spaceMd),
                 PasswordField(
                   controller: _password,
-                  label: AppLocalizations.of(context).auth_passwordLabel,
-                  helperText: AppLocalizations.of(context).auth_passwordHint,
+                  label: AppLocalizations.of(context).authPasswordLabel,
+                  helperText: AppLocalizations.of(context).authPasswordHint,
                   validator: (v) => AuthValidators.newPassword(
                     AppLocalizations.of(context),
                     v,
                   ),
                   autofillHints: const [AutofillHints.newPassword],
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.tokens.spaceMd),
                 PasswordField(
                   controller: _confirm,
-                  label: AppLocalizations.of(context).auth_confirmPasswordLabel,
+                  label: AppLocalizations.of(context).authConfirmPasswordLabel,
                   validator: (value) => AuthValidators.confirmPassword(
                     AppLocalizations.of(context),
                     value,
@@ -143,15 +144,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
         if (error != null) AuthErrorBanner(message: error),
         AheadPrimaryButton(
           label: _busy
-              ? AppLocalizations.of(context).auth_signingUp
-              : AppLocalizations.of(context).auth_signUpAction,
+              ? AppLocalizations.of(context).authSigningUp
+              : AppLocalizations.of(context).authSignUpAction,
           icon: Icons.person_add_alt_1,
           onPressed: _busy ? null : _submit,
         ),
         if (_busy) const LinearProgressIndicator(),
         TextButton(
           onPressed: _busy ? null : widget.onGoToSignIn,
-          child: Text(AppLocalizations.of(context).auth_goToSignIn),
+          child: Text(AppLocalizations.of(context).authGoToSignIn),
         ),
       ],
     );

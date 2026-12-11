@@ -12,97 +12,97 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
-  String get auth_signInTitle => 'כניסה';
+  String get authSignInTitle => 'כניסה';
 
   @override
-  String get auth_signUpTitle => 'הרשמה';
+  String get authSignUpTitle => 'הרשמה';
 
   @override
-  String get auth_welcome => 'ברוכה הבאה ל-ahead';
+  String get authWelcome => 'ברוכים הבאים ל-ahead';
 
   @override
-  String get auth_signUpIntro => 'יוצרים חשבון ומתחילים להתכונן להרצאות.';
+  String get authSignUpIntro => 'יוצרים חשבון ומתחילים להתכונן להרצאות.';
 
   @override
-  String get auth_nameLabel => 'שם';
+  String get authNameLabel => 'שם';
 
   @override
-  String get auth_emailLabel => 'אימייל';
+  String get authEmailLabel => 'אימייל';
 
   @override
-  String get auth_passwordLabel => 'סיסמה';
+  String get authPasswordLabel => 'סיסמה';
 
   @override
-  String get auth_confirmPasswordLabel => 'אימות סיסמה';
+  String get authConfirmPasswordLabel => 'אימות סיסמה';
 
   @override
-  String get auth_passwordHint => 'לפחות 8 תווים, אות וספרה';
+  String get authPasswordHint => 'לפחות 8 תווים, אות וספרה';
 
   @override
-  String get auth_signInAction => 'כניסה';
+  String get authSignInAction => 'כניסה';
 
   @override
-  String get auth_signUpAction => 'יצירת חשבון';
+  String get authSignUpAction => 'יצירת חשבון';
 
   @override
-  String get auth_signingIn => 'נכנסת…';
+  String get authSigningIn => 'מתבצעת כניסה…';
 
   @override
-  String get auth_signingUp => 'יוצרת חשבון…';
+  String get authSigningUp => 'יוצרים חשבון…';
 
   @override
-  String get auth_goToSignUp => 'אין לך חשבון? להרשמה';
+  String get authGoToSignUp => 'אין לך חשבון? להרשמה';
 
   @override
-  String get auth_goToSignIn => 'כבר יש לך חשבון? לכניסה';
+  String get authGoToSignIn => 'כבר יש לך חשבון? לכניסה';
 
   @override
-  String get auth_signOut => 'יציאה מהחשבון';
+  String get authSignOut => 'יציאה מהחשבון';
 
   @override
-  String get auth_showPassword => 'הצגת הסיסמה';
+  String get authShowPassword => 'הצגת הסיסמה';
 
   @override
-  String get auth_hidePassword => 'הסתרת הסיסמה';
+  String get authHidePassword => 'הסתרת הסיסמה';
 
   @override
-  String get auth_demoModeTitle => 'מצב הדגמה';
+  String get authDemoModeTitle => 'מצב הדגמה';
 
   @override
-  String get auth_demoModeBody =>
+  String get authDemoModeBody =>
       'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.';
 
   @override
-  String get auth_nameInvalid => 'צריך למלא שם בין 2 ל-50 תווים';
+  String get authNameInvalid => 'צריך למלא שם בין 2 ל-50 תווים';
 
   @override
-  String get auth_emailInvalid => 'צריך להזין כתובת אימייל תקינה';
+  String get authEmailInvalid => 'צריך להזין כתובת אימייל תקינה';
 
   @override
-  String get auth_passwordWeak => 'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה';
+  String get authPasswordWeak => 'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה';
 
   @override
-  String get auth_passwordRequired => 'צריך להזין סיסמה';
+  String get authPasswordRequired => 'צריך להזין סיסמה';
 
   @override
-  String get auth_passwordsDontMatch => 'הסיסמאות לא תואמות';
+  String get authPasswordsDontMatch => 'הסיסמאות לא תואמות';
 
   @override
-  String get auth_errorInvalidCredentials => 'האימייל או הסיסמה שגויים';
+  String get authErrorInvalidCredentials => 'האימייל או הסיסמה שגויים';
 
   @override
-  String get auth_errorEmailInUse => 'כבר קיים חשבון עם האימייל הזה';
+  String get authErrorEmailInUse => 'כבר קיים חשבון עם האימייל הזה';
 
   @override
-  String get auth_errorNetwork =>
+  String get authErrorNetwork =>
       'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב';
 
   @override
-  String get auth_errorUnavailable =>
+  String get authErrorUnavailable =>
       'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע';
 
   @override
-  String get auth_errorUnknown => 'משהו השתבש. כדאי לנסות שוב';
+  String get authErrorUnknown => 'משהו השתבש. כדאי לנסות שוב';
 
   @override
   String get navHome => 'בית';

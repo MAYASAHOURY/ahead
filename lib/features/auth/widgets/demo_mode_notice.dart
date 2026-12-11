@@ -16,7 +16,7 @@ class DemoModeNotice extends StatelessWidget {
     return Semantics(
       container: true,
       label:
-          '${AppLocalizations.of(context).auth_demoModeTitle}. ${AppLocalizations.of(context).auth_demoModeBody}',
+          '${AppLocalizations.of(context).authDemoModeTitle}. ${AppLocalizations.of(context).authDemoModeBody}',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -35,13 +35,13 @@ class DemoModeNotice extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AppLocalizations.of(context).auth_demoModeTitle,
+                      AppLocalizations.of(context).authDemoModeTitle,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),
                     ),
                     Text(
-                      AppLocalizations.of(context).auth_demoModeBody,
+                      AppLocalizations.of(context).authDemoModeBody,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),

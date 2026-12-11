@@ -8,11 +8,11 @@ void main() {
   group('AuthValidators (PRD M1 §6)', () {
     test('name: 2 to 50 characters after trimming', () {
       expect(AuthValidators.name(he, 'נועה'), isNull);
-      expect(AuthValidators.name(he, '  נ  '), he.auth_nameInvalid);
-      expect(AuthValidators.name(he, ''), he.auth_nameInvalid);
-      expect(AuthValidators.name(he, null), he.auth_nameInvalid);
+      expect(AuthValidators.name(he, '  נ  '), he.authNameInvalid);
+      expect(AuthValidators.name(he, ''), he.authNameInvalid);
+      expect(AuthValidators.name(he, null), he.authNameInvalid);
       expect(AuthValidators.name(he, 'א' * 50), isNull);
-      expect(AuthValidators.name(he, 'א' * 51), he.auth_nameInvalid);
+      expect(AuthValidators.name(he, 'א' * 51), he.authNameInvalid);
     });
 
     test('email: format, no spaces inside', () {
@@ -25,11 +25,7 @@ void main() {
         'noa@example',
         'no a@example.com',
       ]) {
-        expect(
-          AuthValidators.email(he, bad),
-          he.auth_emailInvalid,
-          reason: bad,
-        );
+        expect(AuthValidators.email(he, bad), he.authEmailInvalid, reason: bad);
       }
     });
 
@@ -37,13 +33,13 @@ void main() {
       expect(AuthValidators.newPassword(he, 'Ahead2026x'), isNull);
       expect(AuthValidators.newPassword(he, 'סיסמה2026'), isNull);
       for (final bad in ['', 'Ab1', 'abcdefgh', '12345678']) {
-        expect(AuthValidators.newPassword(he, bad), he.auth_passwordWeak);
+        expect(AuthValidators.newPassword(he, bad), he.authPasswordWeak);
       }
     });
 
     test('sign-in password: only required, policy not revealed', () {
       expect(AuthValidators.existingPassword(he, 'x'), isNull);
-      expect(AuthValidators.existingPassword(he, ''), he.auth_passwordRequired);
+      expect(AuthValidators.existingPassword(he, ''), he.authPasswordRequired);
     });
 
     test('confirm password must match', () {
@@ -53,7 +49,7 @@ void main() {
       );
       expect(
         AuthValidators.confirmPassword(he, 'Ahead2026y', 'Ahead2026x'),
-        he.auth_passwordsDontMatch,
+        he.authPasswordsDontMatch,
       );
     });
 

@@ -14,12 +14,12 @@ abstract final class AuthValidators {
   static String? name(AppLocalizations l10n, String? value) {
     final length = (value ?? '').trim().length;
     return length < minNameLength || length > maxNameLength
-        ? l10n.auth_nameInvalid
+        ? l10n.authNameInvalid
         : null;
   }
 
   static String? email(AppLocalizations l10n, String? value) =>
-      _email.hasMatch((value ?? '').trim()) ? null : l10n.auth_emailInvalid;
+      _email.hasMatch((value ?? '').trim()) ? null : l10n.authEmailInvalid;
 
   /// Password strength for a new account.
   static String? newPassword(AppLocalizations l10n, String? value) {
@@ -28,19 +28,19 @@ abstract final class AuthValidators {
         password.length >= minPasswordLength &&
         _letter.hasMatch(password) &&
         _digit.hasMatch(password);
-    return strong ? null : l10n.auth_passwordWeak;
+    return strong ? null : l10n.authPasswordWeak;
   }
 
   /// Sign-in only checks that something was typed, so the policy is not
   /// revealed to someone guessing.
   static String? existingPassword(AppLocalizations l10n, String? value) =>
-      (value ?? '').isEmpty ? l10n.auth_passwordRequired : null;
+      (value ?? '').isEmpty ? l10n.authPasswordRequired : null;
 
   static String? confirmPassword(
     AppLocalizations l10n,
     String? value,
     String password,
-  ) => value == password ? null : l10n.auth_passwordsDontMatch;
+  ) => value == password ? null : l10n.authPasswordsDontMatch;
 
   /// Emails are compared case-insensitively and without surrounding spaces.
   static String normalizeEmail(String value) => value.trim().toLowerCase();

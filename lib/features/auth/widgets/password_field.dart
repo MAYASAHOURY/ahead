@@ -52,8 +52,8 @@ class _PasswordFieldState extends State<PasswordField> {
         suffixIcon: IconButton(
           icon: Icon(_obscured ? Icons.visibility : Icons.visibility_off),
           tooltip: _obscured
-              ? AppLocalizations.of(context).auth_showPassword
-              : AppLocalizations.of(context).auth_hidePassword,
+              ? AppLocalizations.of(context).authShowPassword
+              : AppLocalizations.of(context).authHidePassword,
           onPressed: () => setState(() => _obscured = !_obscured),
         ),
       ),

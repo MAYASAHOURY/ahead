@@ -13,56 +13,59 @@ const _home = 'בית (בדיקה)';
 
 /// M1 end to end through its exported routes and gate, wired the way the
 /// central router does it (see authRoutes' docs). PRD M1 US-M1-1…3.
-GoRouter _testRouter(AppDependencies deps) => GoRouter(
-  refreshListenable: AuthStateListenable(deps.auth),
-  redirect: (context, state) => authRedirect(
-    signedIn: deps.auth.currentUser != null,
-    location: state.matchedLocation,
-  ),
-  routes: [
-    ...authRoutes(deps),
-    GoRoute(
-      path: '/',
-      builder: (context, state) => Scaffold(
-        body: ListView(
-          children: [
-            const Text(_home),
-            SignOutTile(auth: deps.auth),
-          ],
-        ),
+GoRouter _testRouter(AppDependencies deps, AuthStateListenable gate) =>
+    GoRouter(
+      refreshListenable: gate,
+      redirect: (context, state) => authRedirect(
+        signedIn: deps.auth.currentUser != null,
+        location: state.matchedLocation,
       ),
-    ),
-  ],
-);
+      routes: [
+        ...authRoutes(deps),
+        GoRoute(
+          path: '/',
+          builder: (context, state) => Scaffold(
+            body: ListView(
+              children: [
+                const Text(_home),
+                SignOutTile(auth: deps.auth),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
 
 void main() {
   testWidgets('sign up → home → sign out → sign in again', (tester) async {
     final deps = AppDependencies.demo(latency: Duration.zero);
-    await pumpRouterHe(tester, _testRouter(deps));
+    final gate = AuthStateListenable(deps.auth);
+    addTearDown(gate.dispose);
+    await pumpRouterHe(tester, _testRouter(deps, gate));
 
     // Signed out: only sign-in is reachable.
-    expect(find.text(he.auth_welcome), findsOneWidget);
+    expect(find.text(he.authWelcome), findsOneWidget);
     expect(find.text(_home), findsNothing);
 
-    await tapVisible(tester, find.text(he.auth_goToSignUp));
+    await tapVisible(tester, find.text(he.authGoToSignUp));
     await tester.pumpAndSettle();
-    await enter(tester, he.auth_nameLabel, 'נועה');
-    await enter(tester, he.auth_emailLabel, testEmail);
-    await enter(tester, he.auth_passwordLabel, testPassword);
-    await enter(tester, he.auth_confirmPasswordLabel, testPassword);
-    await tapVisible(tester, primaryButton(he.auth_signUpAction));
+    await enter(tester, he.authNameLabel, 'נועה');
+    await enter(tester, he.authEmailLabel, testEmail);
+    await enter(tester, he.authPasswordLabel, testPassword);
+    await enter(tester, he.authConfirmPasswordLabel, testPassword);
+    await tapVisible(tester, primaryButton(he.authSignUpAction));
     await tester.pumpAndSettle();
     expect(deps.auth.currentUser?.email, testEmail);
     expect(find.text(_home), findsOneWidget);
 
-    await tapVisible(tester, find.text(he.auth_signOut));
+    await tapVisible(tester, find.text(he.authSignOut));
     await tester.pumpAndSettle();
     expect(deps.auth.currentUser, isNull);
-    expect(find.text(he.auth_welcome), findsOneWidget);
+    expect(find.text(he.authWelcome), findsOneWidget);
 
-    await enter(tester, he.auth_emailLabel, testEmail);
-    await enter(tester, he.auth_passwordLabel, testPassword);
-    await tapVisible(tester, primaryButton(he.auth_signInAction));
+    await enter(tester, he.authEmailLabel, testEmail);
+    await enter(tester, he.authPasswordLabel, testPassword);
+    await tapVisible(tester, primaryButton(he.authSignInAction));
     await tester.pumpAndSettle();
     expect(find.text(_home), findsOneWidget);
   });
