@@ -85,6 +85,28 @@ class FakeAuthRepository implements AuthRepository {
     _clearCurrent();
   }
 
+  /// Fake-only: removes the signed-in account and signs out (used by the
+  /// fake "delete all data", FR-17).
+  Future<void> deleteCurrentAccount() async {
+    final user = _current;
+    if (user == null) return;
+    _accounts.removeWhere((_, account) => account.user.id == user.id);
+    _clearCurrent();
+  }
+
+  /// Fake-only: replaces the signed-in user's settings (FR-15).
+  void updateCurrentSettings(UserSettings settings) {
+    final user = _current;
+    if (user == null) return;
+    final updated = user.copyWith(settings: settings);
+    final key = user.email.toLowerCase();
+    final account = _accounts[key];
+    if (account != null) {
+      _accounts[key] = (password: account.password, user: updated);
+    }
+    _current = updated;
+  }
+
   Future<void> dispose() async {
     await _changes.close();
     await _store.dispose();

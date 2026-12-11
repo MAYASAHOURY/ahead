@@ -32,13 +32,21 @@ class FakeMyDayRepository implements MyDayRepository {
     DateTime Function()? clock,
     Duration latency = Duration.zero,
     this.notificationsEnabled = true,
+    FakeStore? store,
+    this.submitted,
   }) : _mode = mode,
-       _store = FakeStore(clock: clock, latency: latency) {
+       _ownsStore = store == null,
+       _store = store ?? FakeStore(clock: clock, latency: latency) {
     _lastSynced = _store.clock();
   }
 
   final FakeStore _store;
+  final bool _ownsStore;
   FakeMyDayMode _mode;
+
+  /// Reads the student's "submitted" marks (e.g. from
+  /// `FakeAssignmentsRepository.isSubmitted`). Null: nothing is submitted.
+  final bool Function(String assignmentId)? submitted;
   late DateTime _lastSynced;
 
   /// Simulates the OS notification permission (US-6 "התראות כבויות" banner).
@@ -65,7 +73,9 @@ class FakeMyDayRepository implements MyDayRepository {
     return const Ok(null);
   }
 
-  Future<void> dispose() => _store.dispose();
+  Future<void> dispose() async {
+    if (_ownsStore) await _store.dispose();
+  }
 
   Snapshot<MyDay> _read() {
     final now = _store.clock();
@@ -105,7 +115,7 @@ class FakeMyDayRepository implements MyDayRepository {
     AssignmentItem item(Assignment assignment) => AssignmentItem(
       assignment: assignment,
       courseName: NoaScenario.courseName(assignment.courseId),
-      submitted: false,
+      submitted: submitted?.call(assignment.id) ?? false,
     );
 
     if (emptyDay) {

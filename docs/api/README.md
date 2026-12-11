@@ -53,3 +53,19 @@ Commands return `Result<T>` = `Ok(value)` or `Err(DomainError)`. Expected failur
 - `FakeAuthRepository(accounts: …, googleUser: …)`: email/password and Google; a null `googleUser` simulates "cancelled".
 - `FakeLecturesRepository`: summaries in every US-3 state (ready, preparing + materials, noMaterials + no materials).
 - `latency:` parameter on every fake to see loading states.
+
+## Contract v0.1 (Sprint 01: same branch as v0, before any feature PR)
+
+Additive only; nothing in v0 was renamed or removed.
+
+| Addition | For | Notes |
+|---|---|---|
+| `CoursesRepository`: `watchMyCourses()`, `watchCoursePage(courseId)` + `CoursePage` view model | M2 (FR-2, FR-19, S-4) | Courses come **only** from a Moodle import; a course that isn't the student's → `Failed(notFound)` (NFR-5). No announcements yet |
+| `AssignmentsRepository`: `watchAssignments()`, `setSubmitted(id, submitted:)` | D2 (FR-12, FR-13, US-6) | Sorted by due date. "Submitted" is the student's own mark; ahead never writes to Moodle |
+| `AssignmentItem.previousDueAt` + `deadlineChanged` | D2, D1 | US-6 edge "מועד ההגשה השתנה: 12.12 ← 15.12" |
+| `SettingsRepository`: `watchSettings()`, `updateSettings()`, `deleteAllData()` | M3 (FR-15, FR-17, US-7, S-10) | The UI must require typing "מחק" before `deleteAllData()`. Offline → `Err(network)` |
+| `AppDependencies` (`lib/data/app_dependencies.dart`), `AppDependencies.demo()` | App shell (Dina), all features | One object with every repository. `demo()` wires the fakes to **one shared `FakeStore`**, so an import, a "submitted" mark or "delete all" shows on every screen |
+
+**Fakes:** `FakeCoursesRepository`, `FakeAssignmentsRepository`, `FakeSettingsRepository`. `FakeConnectionsRepository` and `FakeMyDayRepository` accept an optional shared `store:`, and My Day reads "submitted" marks through `submitted:`.
+
+**Demo-mode limits (must stay visible in the UI and README):** everything is in memory and resets on restart. "Delete all data" removes only this session's demo data; server deletion and the 24 h guarantee (NFR-6) come with the Firebase backend. There is no real authentication and no real Moodle.

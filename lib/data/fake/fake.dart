@@ -4,9 +4,12 @@
 /// Owner: Maya. Changes are reviewed by Dina (label `contract-change`).
 library;
 
+export 'fake_assignments_repository.dart';
 export 'fake_auth_repository.dart';
 export 'fake_connections_repository.dart';
+export 'fake_courses_repository.dart';
 export 'fake_lectures_repository.dart';
 export 'fake_my_day_repository.dart';
+export 'fake_settings_repository.dart';
 export 'fake_store.dart';
 export 'noa_scenario.dart';

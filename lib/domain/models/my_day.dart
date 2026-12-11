@@ -34,21 +34,38 @@ final class AssignmentItem {
     required this.assignment,
     required this.courseName,
     required this.submitted,
+    this.previousDueAt,
   });
 
   final Assignment assignment;
   final String courseName;
   final bool submitted;
 
+  /// The earlier deadline when the lecturer moved it (US-6 edge: "מועד ההגשה
+  /// השתנה: 12.12 ← 15.12"). Null when the deadline never changed.
+  final DateTime? previousDueAt;
+
+  bool get deadlineChanged =>
+      previousDueAt != null && previousDueAt != assignment.dueAt;
+
+  AssignmentItem copyWith({bool? submitted}) => AssignmentItem(
+    assignment: assignment,
+    courseName: courseName,
+    submitted: submitted ?? this.submitted,
+    previousDueAt: previousDueAt,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is AssignmentItem &&
       other.assignment == assignment &&
       other.courseName == courseName &&
-      other.submitted == submitted;
+      other.submitted == submitted &&
+      other.previousDueAt == previousDueAt;
 
   @override
-  int get hashCode => Object.hash(assignment, courseName, submitted);
+  int get hashCode =>
+      Object.hash(assignment, courseName, submitted, previousDueAt);
 }
 
 /// Everything the S-2 "היום שלי" screen shows (FR-4, US-2): the next lecture,

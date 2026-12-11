@@ -20,12 +20,15 @@ class FakeConnectionsRepository implements ConnectionsRepository {
     DateTime Function()? clock,
     Duration latency = Duration.zero,
     this.calendarConsentGiven = true,
-  }) : _store = FakeStore(clock: clock, latency: latency);
+    FakeStore? store,
+  }) : _ownsStore = store == null,
+       _store = store ?? FakeStore(clock: clock, latency: latency);
 
   static const String validDemoInput = 'noa-ok';
   static const String noCoursesDemoInput = 'noa-empty';
 
   final FakeStore _store;
+  final bool _ownsStore;
   final Map<ConnectionType, Connection> _connections = {};
   List<MoodleCourseOption>? _offered;
   List<String> _importedCourseIds = const [];
@@ -35,6 +38,17 @@ class FakeConnectionsRepository implements ConnectionsRepository {
 
   /// Moodle course ids the student imported (for tests and demos).
   List<String> get importedCourseIds => List.unmodifiable(_importedCourseIds);
+
+  /// True while Moodle is connected (read by the other fakes).
+  bool get isMoodleConnected => _connections.containsKey(ConnectionType.moodle);
+
+  /// Removes every connection at once (used by the fake "delete all data").
+  void clearAll() {
+    _connections.clear();
+    _offered = null;
+    _importedCourseIds = const [];
+    _store.notify();
+  }
 
   @override
   Stream<Snapshot<List<Connection>>> watchConnections() => _store.watch(() {
@@ -101,7 +115,9 @@ class FakeConnectionsRepository implements ConnectionsRepository {
     return const Ok(null);
   }
 
-  Future<void> dispose() => _store.dispose();
+  Future<void> dispose() async {
+    if (_ownsStore) await _store.dispose();
+  }
 
   void _upsert(ConnectionType type) {
     _connections[type] = Connection(
