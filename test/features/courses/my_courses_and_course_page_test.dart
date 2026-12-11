@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ahead/features/courses/course_page_screen.dart';
-import 'package:ahead/features/courses/courses_strings.dart';
 import 'package:ahead/features/courses/my_courses_screen.dart';
 
 import '../../fakes/fakes.dart';
@@ -37,8 +36,8 @@ void main() {
         ),
       );
       await settle(tester);
-      expect(find.text(CoursesStrings.notConnectedTitle), findsOneWidget);
-      await tapVisible(tester, find.text(CoursesStrings.connectAction));
+      expect(find.text(he.coursesNotConnectedTitle), findsOneWidget);
+      await tapVisible(tester, find.text(he.coursesConnectAction));
       expect(connect, 1);
     });
 
@@ -61,7 +60,7 @@ void main() {
       expect(find.text('מערכות הפעלה'), findsOneWidget);
       await tapVisible(tester, find.text('מערכות הפעלה'));
       expect(opened, 'course-os');
-      await tapVisible(tester, find.text(CoursesStrings.addCourses));
+      await tapVisible(tester, find.text(he.coursesAddCourses));
       expect(add, 1);
     });
 
@@ -98,11 +97,8 @@ void main() {
       );
       await settle(tester);
       expect(find.text('מבני נתונים'), findsOneWidget); // app bar
-      expect(
-        find.text(CoursesStrings.lectureTitle(6, 'רקורסיה')),
-        findsOneWidget,
-      );
-      expect(find.text(CoursesStrings.lectureTitle(7, 'עצים')), findsOneWidget);
+      expect(find.text(he.coursesLectureTitle(6, 'רקורסיה')), findsOneWidget);
+      expect(find.text(he.coursesLectureTitle(7, 'עצים')), findsOneWidget);
       expect(find.text('מצגת הרצאה 6'), findsOneWidget);
       expect(find.text('מטלה 2'), findsOneWidget);
       // Nothing from the other course.
@@ -119,7 +115,7 @@ void main() {
         CoursePageScreen(courses: courses, courseId: 'someone-elses-course'),
       );
       await settle(tester);
-      expect(find.text(CoursesStrings.courseNotFoundTitle), findsOneWidget);
+      expect(find.text(he.coursesCourseNotFoundTitle), findsOneWidget);
     });
 
     testWidgets('accessibility and 200% text (NFR-8)', (tester) async {

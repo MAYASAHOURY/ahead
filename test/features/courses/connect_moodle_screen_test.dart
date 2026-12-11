@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ahead/core/widgets/widgets.dart';
 
 import 'package:ahead/features/courses/connect_moodle_screen.dart';
-import 'package:ahead/features/courses/courses_strings.dart';
 
 import '../../fakes/fakes.dart';
 import '../auth/auth_test_helpers.dart';
@@ -35,30 +34,35 @@ void main() {
     );
 
     Future<void> check(WidgetTester tester, String token) async {
-      await enter(tester, CoursesStrings.tokenLabel, token);
-      await tapVisible(tester, primaryButton(CoursesStrings.checkToken));
+      await enter(tester, he.coursesTokenLabel, token);
+      await tapVisible(tester, primaryButton(he.coursesCheckToken));
       await settle(tester);
     }
 
     testWidgets('normal: valid token → choose → import', (tester) async {
       await pumpConnect(tester);
-      expect(find.text(CoursesStrings.demoBody), findsOneWidget);
+      expect(
+        find.text(
+          he.coursesDemoBody('\u2066noa-ok\u2069', '\u2066noa-empty\u2069'),
+        ),
+        findsOneWidget,
+      );
       await check(tester, 'noa-ok');
 
-      expect(find.text(CoursesStrings.chooseTitle), findsOneWidget);
+      expect(find.text(he.coursesChooseTitle), findsOneWidget);
       expect(find.text('מבני נתונים'), findsOneWidget);
       expect(find.text('מערכות הפעלה'), findsOneWidget);
       // Nothing selected yet: import is disabled.
-      final importButton = primaryButton(CoursesStrings.importAction);
+      final importButton = primaryButton(he.coursesImportAction);
       AheadPrimaryButton button() => tester.widget<AheadPrimaryButton>(
-        find.widgetWithText(AheadPrimaryButton, CoursesStrings.importAction),
+        find.widgetWithText(AheadPrimaryButton, he.coursesImportAction),
       );
       expect(button().onPressed, isNull);
 
       await tapVisible(tester, find.text('מבני נתונים'));
       await tester.pump();
       expect(button().onPressed, isNotNull);
-      expect(find.text(CoursesStrings.selectedCount(1)), findsOneWidget);
+      expect(find.text(he.coursesSelectedCount(1)), findsOneWidget);
       await tapVisible(tester, importButton);
       await settle(tester);
 
@@ -71,8 +75,8 @@ void main() {
     ) async {
       await pumpConnect(tester);
       await check(tester, 'not-a-real-token');
-      expect(find.text(CoursesStrings.tokenInvalid), findsOneWidget);
-      expect(find.text(CoursesStrings.tokenInvalidHelp), findsOneWidget);
+      expect(find.text(he.coursesTokenInvalid), findsOneWidget);
+      expect(find.text(he.coursesTokenInvalidHelp), findsOneWidget);
       expect(find.text('not-a-real-token'), findsNothing);
       expect(connections.isMoodleConnected, isFalse);
       expect(connections.importedCourseIds, isEmpty);
@@ -83,18 +87,18 @@ void main() {
     ) async {
       await pumpConnect(tester);
       await check(tester, 'noa-empty');
-      expect(find.text(CoursesStrings.noActiveCourses), findsOneWidget);
-      await tapVisible(tester, find.text(CoursesStrings.tryAgain));
+      expect(find.text(he.coursesNoActiveCourses), findsOneWidget);
+      await tapVisible(tester, find.text(he.coursesTryAgain));
       await tester.pump();
-      expect(field(CoursesStrings.tokenLabel), findsOneWidget);
+      expect(field(he.coursesTokenLabel), findsOneWidget);
     });
 
     testWidgets('edge: empty field sends no request', (tester) async {
       await pumpConnect(tester);
-      await tapVisible(tester, primaryButton(CoursesStrings.checkToken));
+      await tapVisible(tester, primaryButton(he.coursesCheckToken));
       await settle(tester);
-      expect(find.text(CoursesStrings.tokenRequired), findsOneWidget);
-      expect(find.text(CoursesStrings.chooseTitle), findsNothing);
+      expect(find.text(he.coursesTokenRequired), findsOneWidget);
+      expect(find.text(he.coursesChooseTitle), findsNothing);
     });
 
     testWidgets('token is hidden by default and can be shown', (tester) async {
@@ -102,13 +106,13 @@ void main() {
       await settle(tester);
       TextField input() => tester.widget<TextField>(
         find.descendant(
-          of: field(CoursesStrings.tokenLabel),
+          of: field(he.coursesTokenLabel),
           matching: find.byType(TextField),
         ),
       );
       expect(input().obscureText, isTrue);
       expect(input().textDirection, TextDirection.ltr);
-      await tapVisible(tester, find.byTooltip(CoursesStrings.showToken));
+      await tapVisible(tester, find.byTooltip(he.coursesShowToken));
       await tester.pump();
       expect(input().obscureText, isFalse);
     });
@@ -117,9 +121,9 @@ void main() {
       tester,
     ) async {
       await pumpConnect(tester);
-      await tapVisible(tester, find.text(CoursesStrings.helpTitle));
+      await tapVisible(tester, find.text(he.coursesHelpTitle));
       await tester.pumpAndSettle();
-      expect(find.text(CoursesStrings.helpSteps), findsOneWidget);
+      expect(find.text(he.coursesHelpSteps), findsOneWidget);
       expect(find.textContaining('סיסמת'), findsWidgets); // "never asks for"
       expect(find.widgetWithText(TextFormField, 'סיסמה'), findsNothing);
     });

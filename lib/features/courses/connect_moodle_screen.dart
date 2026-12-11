@@ -8,7 +8,7 @@ import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/auth/widgets/auth_error_banner.dart';
 import 'package:ahead/features/auth/widgets/demo_mode_notice.dart';
 import 'package:ahead/features/courses/courses_format.dart';
-import 'package:ahead/features/courses/courses_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
 
 /// Connect Moodle with a personal token and choose which courses to import
 /// (FR-2, US-1, PRD M2 US-M2-1/2).
@@ -89,7 +89,7 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
           };
         case Err(:final error):
           _invalidToken = error.kind == DomainErrorKind.invalidMoodleToken;
-          _error = coursesErrorText(error.kind);
+          _error = coursesErrorText(AppLocalizations.of(context), error.kind);
       }
     });
   }
@@ -114,7 +114,7 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
       case Err(:final error):
         setState(() {
           _busy = false;
-          _error = coursesErrorText(error.kind);
+          _error = coursesErrorText(AppLocalizations.of(context), error.kind);
           if (error.kind == DomainErrorKind.invalidMoodleToken) {
             // The token stopped working: start over from the token field.
             _options = null;
@@ -143,20 +143,28 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
       body = _chooseStep(context, options);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text(CoursesStrings.connectTitle)),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context).coursesConnectTitle),
+      ),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsetsDirectional.all(tokens.spaceMd),
           children: [
             if (_busy) const LinearProgressIndicator(),
-            const DemoModeNotice(body: CoursesStrings.demoBody),
+            DemoModeNotice(
+              body: AppLocalizations.of(
+                context,
+              ).coursesDemoBody('\u2066noa-ok\u2069', '\u2066noa-empty\u2069'),
+            ),
             SizedBox(height: tokens.spaceMd),
             if (_error case final error?) ...[
               AuthErrorBanner(message: error),
               if (_invalidToken)
                 Padding(
                   padding: EdgeInsetsDirectional.only(top: tokens.spaceXs),
-                  child: const Text(CoursesStrings.tokenInvalidHelp),
+                  child: Text(
+                    AppLocalizations.of(context).coursesTokenInvalidHelp,
+                  ),
                 ),
               SizedBox(height: tokens.spaceMd),
             ],
@@ -174,7 +182,7 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(CoursesStrings.connectIntro),
+          Text(AppLocalizations.of(context).coursesConnectIntro),
           SizedBox(height: tokens.spaceMd),
           TextFormField(
             controller: _token,
@@ -187,33 +195,33 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _checkToken(),
             validator: (v) => (v == null || v.trim().isEmpty)
-                ? CoursesStrings.tokenRequired
+                ? AppLocalizations.of(context).coursesTokenRequired
                 : null,
             decoration: InputDecoration(
-              labelText: CoursesStrings.tokenLabel,
+              labelText: AppLocalizations.of(context).coursesTokenLabel,
               errorMaxLines: 2,
               suffixIcon: IconButton(
                 icon: Icon(_obscured ? Icons.visibility : Icons.visibility_off),
                 tooltip: _obscured
-                    ? CoursesStrings.showToken
-                    : CoursesStrings.hideToken,
+                    ? AppLocalizations.of(context).coursesShowToken
+                    : AppLocalizations.of(context).coursesHideToken,
                 onPressed: () => setState(() => _obscured = !_obscured),
               ),
             ),
           ),
           SizedBox(height: tokens.spaceSm),
-          const ExpansionTile(
+          ExpansionTile(
             tilePadding: EdgeInsetsDirectional.zero,
-            leading: Icon(Icons.help_outline),
-            title: Text(CoursesStrings.helpTitle),
+            leading: const Icon(Icons.help_outline),
+            title: Text(AppLocalizations.of(context).coursesHelpTitle),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
-            children: [Text(CoursesStrings.helpSteps)],
+            children: [Text(AppLocalizations.of(context).coursesHelpSteps)],
           ),
           SizedBox(height: tokens.spaceMd),
           AheadPrimaryButton(
             label: _busy
-                ? CoursesStrings.checkingToken
-                : CoursesStrings.checkToken,
+                ? AppLocalizations.of(context).coursesCheckingToken
+                : AppLocalizations.of(context).coursesCheckToken,
             icon: Icons.link,
             onPressed: _busy ? null : _checkToken,
           ),
@@ -224,9 +232,9 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
 
   Widget _noCoursesStep() => AheadEmptyState(
     icon: Icons.school_outlined,
-    title: CoursesStrings.noActiveCourses,
-    message: CoursesStrings.noActiveCoursesHelp,
-    actionLabel: CoursesStrings.tryAgain,
+    title: AppLocalizations.of(context).coursesNoActiveCourses,
+    message: AppLocalizations.of(context).coursesNoActiveCoursesHelp,
+    actionLabel: AppLocalizations.of(context).coursesTryAgain,
     onAction: _startOver,
   );
 
@@ -235,8 +243,10 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const AheadSectionHeader(title: CoursesStrings.chooseTitle),
-        const Text(CoursesStrings.chooseHelp),
+        AheadSectionHeader(
+          title: AppLocalizations.of(context).coursesChooseTitle,
+        ),
+        Text(AppLocalizations.of(context).coursesChooseHelp),
         SizedBox(height: tokens.spaceSm),
         for (final o in options)
           CheckboxListTile(
@@ -255,13 +265,15 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
         Semantics(
           liveRegion: true,
           child: Text(
-            CoursesStrings.selectedCount(_selected.length),
+            AppLocalizations.of(context).coursesSelectedCount(_selected.length),
             textAlign: TextAlign.center,
           ),
         ),
         SizedBox(height: tokens.spaceSm),
         AheadPrimaryButton(
-          label: _busy ? CoursesStrings.importing : CoursesStrings.importAction,
+          label: _busy
+              ? AppLocalizations.of(context).coursesImporting
+              : AppLocalizations.of(context).coursesImportAction,
           icon: Icons.download_done,
           onPressed: (_busy || _selected.isEmpty) ? null : _import,
         ),

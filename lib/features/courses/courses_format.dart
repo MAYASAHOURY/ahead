@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/domain/domain.dart';
-import 'package:ahead/features/courses/courses_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
 
 /// "יום ה׳, 17 בדצמ׳ 2026 · 10:00" style date-time from Material's localized
 /// formats (24-hour time, he locale).
@@ -17,11 +17,12 @@ String formatDateTime(BuildContext context, DateTime value) {
 String formatDate(BuildContext context, DateTime value) =>
     MaterialLocalizations.of(context).formatMediumDate(value);
 
-/// Hebrew message for a Moodle/courses failure. Never shows internals.
-String coursesErrorText(DomainErrorKind kind) => switch (kind) {
-  DomainErrorKind.invalidMoodleToken => CoursesStrings.tokenInvalid,
-  DomainErrorKind.network => CoursesStrings.errorNetwork,
-  DomainErrorKind.serviceUnavailable => CoursesStrings.errorUnavailable,
-  DomainErrorKind.notFound => CoursesStrings.courseNotFoundTitle,
-  _ => CoursesStrings.errorUnknown,
-};
+/// Localized message for a Moodle/courses failure. Never shows internals.
+String coursesErrorText(AppLocalizations l10n, DomainErrorKind kind) =>
+    switch (kind) {
+      DomainErrorKind.invalidMoodleToken => l10n.coursesTokenInvalid,
+      DomainErrorKind.network => l10n.coursesErrorNetwork,
+      DomainErrorKind.serviceUnavailable => l10n.coursesErrorUnavailable,
+      DomainErrorKind.notFound => l10n.coursesCourseNotFoundTitle,
+      _ => l10n.coursesErrorUnknown,
+    };

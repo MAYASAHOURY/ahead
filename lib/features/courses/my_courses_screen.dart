@@ -4,7 +4,7 @@ import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/courses/courses_format.dart';
-import 'package:ahead/features/courses/courses_strings.dart';
+import 'package:ahead/core/l10n/generated/app_localizations.dart';
 
 /// "הקורסים שלי": the courses imported from Moodle (FR-2, PRD M2 US-M2-3).
 class MyCoursesScreen extends StatefulWidget {
@@ -31,7 +31,9 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(CoursesStrings.myCoursesTitle)),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context).coursesMyCoursesTitle),
+      ),
       body: SafeArea(
         child: StreamBuilder<Snapshot<List<Course>>>(
           stream: _stream,
@@ -39,13 +41,16 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
             Loading() => const AheadLoadingState(),
             Empty() => AheadEmptyState(
               icon: Icons.link_off,
-              title: CoursesStrings.notConnectedTitle,
-              message: CoursesStrings.notConnectedMessage,
-              actionLabel: CoursesStrings.connectAction,
+              title: AppLocalizations.of(context).coursesNotConnectedTitle,
+              message: AppLocalizations.of(context).coursesNotConnectedMessage,
+              actionLabel: AppLocalizations.of(context).coursesConnectAction,
               onAction: widget.onConnect,
             ),
             Failed(:final error) => AheadErrorState(
-              message: coursesErrorText(error.kind),
+              message: coursesErrorText(
+                AppLocalizations.of(context),
+                error.kind,
+              ),
               onRetry: _retry,
             ),
             Ready(:final data, :final sync) => _list(context, data, sync),
@@ -70,7 +75,7 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
         Padding(
           padding: EdgeInsetsDirectional.all(tokens.spaceMd),
           child: AheadSecondaryButton(
-            label: CoursesStrings.addCourses,
+            label: AppLocalizations.of(context).coursesAddCourses,
             icon: Icons.add,
             onPressed: widget.onConnect,
           ),
