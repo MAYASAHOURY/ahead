@@ -1,0 +1,10 @@
+/// ahead design-system widgets. Screens import this file and never restyle
+/// these widgets locally (docs/OWNERSHIP.md).
+library;
+
+export 'package:ahead/core/widgets/ahead_buttons.dart';
+export 'package:ahead/core/widgets/ahead_card.dart';
+export 'package:ahead/core/widgets/ahead_list_tile.dart';
+export 'package:ahead/core/widgets/ai_generated_label.dart';
+export 'package:ahead/core/widgets/section_header.dart';
+export 'package:ahead/core/widgets/state_views.dart';

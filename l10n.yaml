@@ -1,0 +1,8 @@
+# gen-l10n configuration. Hebrew is the template (default) locale.
+arb-dir: lib/core/l10n
+template-arb-file: app_he.arb
+output-dir: lib/core/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+format: true
