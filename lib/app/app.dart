@@ -6,20 +6,14 @@ import 'package:ahead/app/router.dart';
 import 'package:ahead/app/routes.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/theme/app_theme.dart';
-import 'package:ahead/data/app_dependencies.dart';
 
 /// Root widget: Hebrew by default (RTL), Material 3 theme, go_router.
 class AheadApp extends StatefulWidget {
   const AheadApp({
     this.initialLocation = AppRoutes.myDay,
     this.locale = const Locale('he'),
-    this.dependencies,
     super.key,
   });
-
-  /// Repositories for the real screens (M1+). Null keeps the shell-only
-  /// behaviour (no auth gate), which the shell tests use.
-  final AppDependencies? dependencies;
 
   /// Start route; tests use it to open a specific screen.
   final String initialLocation;
@@ -34,7 +28,6 @@ class AheadApp extends StatefulWidget {
 class _AheadAppState extends State<AheadApp> {
   late final GoRouter _router = createAppRouter(
     initialLocation: widget.initialLocation,
-    auth: widget.dependencies?.auth,
   );
 
   @override
