@@ -35,6 +35,8 @@ class _AheadAppState extends State<AheadApp> {
   late final GoRouter _router = createAppRouter(
     initialLocation: widget.initialLocation,
     auth: widget.dependencies?.auth,
+    connections: widget.dependencies?.connections,
+    courses: widget.dependencies?.courses,
   );
 
   @override

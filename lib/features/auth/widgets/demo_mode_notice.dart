@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/features/auth/auth_strings.dart';
 
-/// Always-visible notice that Sprint 01 authentication is a demo, not real
-/// secure sign-in (PRD M1 §8).
+/// Always-visible notice that a Sprint 01 feature runs in demo mode (PRD M1
+/// §8, M2 §7, M3). [body] says what exactly is not real on that screen.
 class DemoModeNotice extends StatelessWidget {
-  const DemoModeNotice({super.key});
+  const DemoModeNotice({this.body = AuthStrings.demoModeBody, super.key});
+
+  final String body;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,7 @@ class DemoModeNotice extends StatelessWidget {
     final colors = theme.colorScheme;
     return Semantics(
       container: true,
-      label: '${AuthStrings.demoModeTitle}. ${AuthStrings.demoModeBody}',
+      label: '${AuthStrings.demoModeTitle}. $body',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -40,7 +42,7 @@ class DemoModeNotice extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      AuthStrings.demoModeBody,
+                      body,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onTertiaryContainer,
                       ),

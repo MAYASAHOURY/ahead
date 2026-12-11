@@ -12,6 +12,7 @@ import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
 import 'package:ahead/features/auth/sign_out_tile.dart';
+import 'package:ahead/features/courses/courses_routes.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
 const String kSampleCourseId = 'sample';
@@ -22,9 +23,14 @@ const String kSampleCourseId = 'sample';
 /// With [auth] (M1, Maya), S-1 sign-in/sign-up are the real screens and the
 /// auth gate is on: signed-out users only see S-1. Without it (shell tests),
 /// the router behaves as before.
+///
+/// With [connections] and [courses] (M2, Maya), the "קורסים" tab shows the
+/// real my-courses, connect-Moodle and course-page screens.
 GoRouter createAppRouter({
   String initialLocation = AppRoutes.myDay,
   AuthRepository? auth,
+  ConnectionsRepository? connections,
+  CoursesRepository? courses,
 }) {
   return GoRouter(
     initialLocation: initialLocation,
@@ -89,17 +95,20 @@ GoRouter createAppRouter({
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: AppRoutes.courses,
-                builder: (context, state) => const _CoursesPlaceholder(),
-                routes: [
-                  GoRoute(
-                    path: ':courseId',
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenCourse),
-                  ),
-                ],
-              ),
+              if (connections != null && courses != null)
+                coursesRoute(connections: connections, courses: courses)
+              else
+                GoRoute(
+                  path: AppRoutes.courses,
+                  builder: (context, state) => const _CoursesPlaceholder(),
+                  routes: [
+                    GoRoute(
+                      path: ':courseId',
+                      builder: (context, state) =>
+                          _Placeholder(title: (l10n) => l10n.screenCourse),
+                    ),
+                  ],
+                ),
             ],
           ),
           StatefulShellBranch(
