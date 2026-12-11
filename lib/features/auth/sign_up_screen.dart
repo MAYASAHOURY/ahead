@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:ahead/core/widgets/widgets.dart';
+import 'package:ahead/domain/domain.dart';
+import 'package:ahead/features/auth/auth_errors.dart';
+import 'package:ahead/features/auth/auth_form_scaffold.dart';
+import 'package:ahead/features/auth/auth_strings.dart';
+import 'package:ahead/features/auth/auth_validators.dart';
+import 'package:ahead/features/auth/widgets/auth_error_banner.dart';
+import 'package:ahead/features/auth/widgets/demo_mode_notice.dart';
+import 'package:ahead/features/auth/widgets/password_field.dart';
+
+/// S-1 sign-up (FR-1, PRD M1 US-M1-1). On success the student is signed in
+/// and the auth gate moves her to My Day.
+class SignUpScreen extends StatefulWidget {
+  const SignUpScreen({
+    required this.auth,
+    required this.onGoToSignIn,
+    super.key,
+  });
+
+  final AuthRepository auth;
+  final VoidCallback onGoToSignIn;
+
+  @override
+  State<SignUpScreen> createState() => _SignUpScreenState();
+}
+
+class _SignUpScreenState extends State<SignUpScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+  final _confirm = TextEditingController();
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    _password.dispose();
+    _confirm.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_busy) return;
+    setState(() => _error = null);
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _busy = true);
+    final result = await widget.auth.signUpWithEmail(
+      name: _name.text.trim(),
+      email: AuthValidators.normalizeEmail(_email.text),
+      password: _password.text,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case Ok():
+        TextInput.finishAutofillContext();
+        setState(() => _busy = false);
+      case Err(:final error):
+        setState(() {
+          _busy = false;
+          _error = authErrorText(error.kind);
+        });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final error = _error;
+    return AuthFormScaffold(
+      title: AuthStrings.signUpTitle,
+      children: [
+        Text(
+          AuthStrings.signUpIntro,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const DemoModeNotice(),
+        AutofillGroup(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _name,
+                  textInputAction: TextInputAction.next,
+                  textCapitalization: TextCapitalization.words,
+                  autofillHints: const [AutofillHints.name],
+                  validator: AuthValidators.name,
+                  decoration: const InputDecoration(
+                    labelText: AuthStrings.nameLabel,
+                    errorMaxLines: 2,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  textDirection: TextDirection.ltr,
+                  autocorrect: false,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.email],
+                  validator: AuthValidators.email,
+                  decoration: const InputDecoration(
+                    labelText: AuthStrings.emailLabel,
+                    errorMaxLines: 2,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                PasswordField(
+                  controller: _password,
+                  label: AuthStrings.passwordLabel,
+                  helperText: AuthStrings.passwordHint,
+                  validator: AuthValidators.newPassword,
+                  autofillHints: const [AutofillHints.newPassword],
+                ),
+                const SizedBox(height: 16),
+                PasswordField(
+                  controller: _confirm,
+                  label: AuthStrings.confirmPasswordLabel,
+                  validator: (value) =>
+                      AuthValidators.confirmPassword(value, _password.text),
+                  autofillHints: const [AutofillHints.newPassword],
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: _submit,
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (error != null) AuthErrorBanner(message: error),
+        AheadPrimaryButton(
+          label: _busy ? AuthStrings.signingUp : AuthStrings.signUpAction,
+          icon: Icons.person_add_alt_1,
+          onPressed: _busy ? null : _submit,
+        ),
+        if (_busy) const LinearProgressIndicator(),
+        TextButton(
+          onPressed: _busy ? null : widget.onGoToSignIn,
+          child: const Text(AuthStrings.goToSignIn),
+        ),
+      ],
+    );
+  }
+}
