@@ -89,16 +89,19 @@ The PRD v1.0 requirements themselves **don't change**: every feature above is a 
 | `lib/features/auth/**`, `lib/features/courses/**`, `lib/features/settings/**` + matching `test/features/**` | **Maya** | New per-folder lines in `CODEOWNERS` |
 | `lib/features/my_day/**`, `lib/features/assignments/**`, `lib/features/lecture_prep/**` + matching `test/features/**` | **Dina** | |
 | `lib/app/**` (app root, theme, router, dependency scope), `lib/core/theme/**`, `lib/core/widgets/**`, `lib/main.dart` | Dina | Maya's screens use these and don't edit them; requests go through Dina |
-| `lib/app/routes.dart` | Dina | **The only shared touchpoint:** each feature PR may add **one route-map line** to it, and Dina reviews that line |
+| `lib/app/router.dart` | Dina | **The only shared code touchpoint:** Dina adds each feature's exported `List<GoRoute>` under the right `StatefulShellBranch` (one line per feature). Feature PRs don't edit `lib/app/`. `lib/app/routes.dart` only holds path constants |
+| `lib/core/l10n/app_he.arb`, `app_en.arb` + `generated/` | Both, coordinated | Each feature adds keys only with its own camelCase prefix (`auth…`, `courses…`, `settings…`, `myDay…`, `assignments…`, `lecturePrep…`) in its own block; regenerate with `flutter gen-l10n`; on a conflict in `generated/`, regenerate instead of hand-merging |
 | `docs/features/M*.md` / `docs/features/D*.md` | The author of each | Feature PRDs |
 | `README.md`, `docs/sprint-01/` (responsibility table, submission) | Maya drafts, Dina reviews | |
 | `pubspec.yaml` | Both, coordinated | Goal: no changes in Sprint 01 |
 
-**Interfaces to agree on before coding** (same day as approval):
-1. **Dependency access.** Maya provides `lib/data/app_dependencies.dart`, a plain Dart class that creates all fake repositories once. Dina's shell exposes it to widgets through an `InheritedWidget` (e.g. `AppScope.of(context).auth`).
-2. **Routes.** Each feature exports `Map<String, WidgetBuilder>` from `lib/features/<feature>/<feature>_routes.dart`, and `lib/app/routes.dart` spreads them in.
-3. **Strings.** Hebrew strings live inside each feature folder (no shared l10n file edits in Sprint 01).
-4. **Entry points.** My Day (D1) has buttons to Assignments (D2), Summary (D3), My courses (M2) and Settings (M3). The auth gate (M1) wraps the shell's home.
+**Interfaces (agreed by both developers, 11.12; replaces the first draft of this section):**
+1. **Navigation: go_router only.** Keep Dina's `StatefulShellRoute`; no parallel `Navigator`-based routing. Each feature exports `List<GoRoute>` from `lib/features/<feature>/<feature>_routes.dart` (e.g. `authRoutes(deps)`, `coursesRoutes(deps)`, `myDayRoutes(deps)`), and **Dina** adds it to `lib/app/router.dart` under the right branch. M1 also exports `authRedirect` + `AuthStateListenable` (the auth gate) and `SignOutTile`.
+2. **Strings: gen-l10n.** All user-facing text in `lib/core/l10n/app_he.arb` and `app_en.arb` with a per-feature camelCase key prefix (see the table above). No string literals in widgets, no Dart string constants in feature folders.
+3. **Dependencies.** Maya owns `lib/data/app_dependencies.dart` (`AppDependencies`, `AppDependencies.demo()` with one shared in-memory store). Dina owns `AppScope` in `lib/app/` (an `InheritedWidget` holding the same `AppDependencies`, `AppScope.of(context)`), in a small follow-up PR right after #2 merges. Route functions take `AppDependencies`, so both sides use one object. The contract is documented in `docs/api/README.md`.
+4. **Design system.** Maya's screens use only Dina's theme, `context.tokens`, `Ahead*` widgets and accessibility patterns. Feature-local helpers are composed from those, never a parallel design system. If a shared widget is missing, ask Dina to add it to `lib/core/widgets/`.
+5. **Entry points.** My Day (D1) has buttons to Assignments (D2), Summary (D3), My courses (M2) and Settings (M3). The auth gate (M1) redirects signed-out users to S-1.
+6. **Shared files** (`pubspec.yaml`, ARB): coordinate in the PR description before changing; no new dependency in Sprint 01 unless both agree.
 
 ---
 
@@ -115,7 +118,7 @@ PR #25 ownership ──► Ownership split PR (Maya) ─┘
 | 1 | PR #2 contract v0: Dina reviews → Maya approves the merge | Maya | — | Fri 11.12 |
 | 2 | PR #25 + ownership split (`OWNERSHIP.md`, `CODEOWNERS`, `CLAUDE.md` §1) | Maya | Step 0 | Sat 12.12 |
 | 3 | **Contract v0.1:** `CoursesRepository`, `AssignmentsRepository`, preferences + delete-all, `app_dependencies.dart`, fakes and unit tests | Maya | 1 | Sat 12.12 morning (**critical path**) |
-| 4 | App shell #4: RTL, theme, navigation, `AppScope`, `routes.dart` | Dina | 1 (3 for `AppScope`) | Sat 12.12 |
+| 4 | App shell #4 (PR #27): RTL, theme, navigation, `routes.dart`. Then a small `AppScope` PR after #2 merges, and the router lines for each feature | Dina | 1 (3 for `AppScope`) | Sat 12.12 |
 | 5 | M1 Authentication · D1 My Day | each | 3, 4 | Sun 13.12 |
 | 6 | M2 Course management · D2 Assignments | each | 5 | Sun–Mon |
 | 7 | M3 Settings & privacy · D3 Lecture preparation | each | 5 | Mon 14.12 |
@@ -123,7 +126,7 @@ PR #25 ownership ──► Ownership split PR (Maya) ─┘
 | 9 | **Code freeze** on `main`, final verification | Both | 8 | Tue 15.12 18:00 |
 | 10 | Moodle submission, **done by Maya by hand** | Maya | 9 | Tue 15.12 by 22:00 |
 
-**Rules for every merge:** CI green (analyze, tests, security scans) + the other developer's review + Maya's explicit approval. After each merge, pull `main`, run `flutter test` and launch the app on the Android emulator (one at a time; 8 GB RAM). Each PR contains only its owner's folders plus at most one line in `routes.dart`.
+**Rules for every merge:** CI green (analyze, tests, security scans) + the other developer's review + Maya's explicit approval. After each merge, pull `main`, run `flutter test` and launch the app on the Android emulator (one at a time; 8 GB RAM). Each feature PR contains only its owner's folders plus its own prefixed ARB keys; Dina adds the router line.
 
 **Commit attribution:** each developer commits and opens PRs from her own GitHub account. Squash merges keep the PR author as the commit author, so `git log --author` and the PR list show each student's work. Prefer one PR per feature, not one big PR.
 
