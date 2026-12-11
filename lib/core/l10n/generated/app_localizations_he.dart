@@ -256,6 +256,108 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String get settingsTitle => 'הגדרות ופרטיות';
+
+  @override
+  String get settingsNotificationsHeader => 'התראות';
+
+  @override
+  String get settingsNotifyAssignments => 'מטלות ומועדי הגשה';
+
+  @override
+  String get settingsNotifyAssignmentsHelp => 'תזכורת 48 שעות לפני מועד ההגשה';
+
+  @override
+  String get settingsNotifySummaryReady => 'סיכום מוכן לפני הרצאה';
+
+  @override
+  String get settingsNotifySummaryReadyHelp => 'כשהסיכום של ההרצאה הבאה מוכן';
+
+  @override
+  String get settingsNotifyMoodleChanges => 'שינויים במודל';
+
+  @override
+  String get settingsNotifyMoodleChangesHelp => 'למשל מועד הגשה שהשתנה';
+
+  @override
+  String get settingsNotificationsNote =>
+      'במצב הדגמה ההעדפות נשמרות, אבל עוד לא נשלחות התראות.';
+
+  @override
+  String get settingsSaveFailed => 'לא הצלחנו לשמור. כדאי לנסות שוב';
+
+  @override
+  String get settingsConnectionsHeader => 'חיבורים';
+
+  @override
+  String get settingsMoodle => 'מודל';
+
+  @override
+  String get settingsNotConnected => 'לא מחובר';
+
+  @override
+  String get settingsDisconnect => 'ניתוק';
+
+  @override
+  String get settingsConnectMoodle => 'חיבור למודל';
+
+  @override
+  String get settingsDisconnectTitle => 'לנתק את מודל?';
+
+  @override
+  String get settingsDisconnectBody =>
+      'הקורסים שיובאו ממודל יוסרו מ-ahead. אפשר לחבר שוב בכל זמן.';
+
+  @override
+  String get settingsCancel => 'ביטול';
+
+  @override
+  String get settingsDisconnectFailed => 'הניתוק לא הצליח. כדאי לנסות שוב';
+
+  @override
+  String get settingsAccountHeader => 'חשבון';
+
+  @override
+  String get settingsDeleteAll => 'מחיקת כל הנתונים';
+
+  @override
+  String get settingsDeleteAllSubtitle => 'החשבון, החיבורים והסימונים';
+
+  @override
+  String get settingsDeleteExplain =>
+      'יימחקו החשבון, החיבור למודל, הקורסים שיובאו וסימוני \"הוגש\". אי אפשר לבטל את המחיקה.';
+
+  @override
+  String get settingsDeleteDemoBody =>
+      'במצב הדגמה נמחקים רק נתוני ההדגמה של ההפעלה הזו במכשיר. אין שרת, ולכן אין כאן מחיקה משרת.';
+
+  @override
+  String get settingsDeleteWord => 'מחק';
+
+  @override
+  String get settingsDeleteAction => 'מחיקה לצמיתות';
+
+  @override
+  String get settingsDeleting => 'מוחקים…';
+
+  @override
+  String get settingsDeleteOffline =>
+      'אין חיבור לאינטרנט, ולכן שום דבר לא נמחק. אפשר לנסות שוב כשהחיבור יחזור.';
+
+  @override
+  String get settingsDeleteFailed => 'המחיקה לא הצליחה. כדאי לנסות שוב.';
+
+  @override
+  String settingsConnectedSince(String time) {
+    return 'מחובר · עודכן לאחרונה $time';
+  }
+
+  @override
+  String settingsDeleteConfirmLabel(String word) {
+    return 'כדי לאשר, מקלידים $word';
+  }
+
+  @override
   String get navHome => 'בית';
 
   @override
