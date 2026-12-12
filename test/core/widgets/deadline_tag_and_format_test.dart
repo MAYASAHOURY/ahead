@@ -21,7 +21,9 @@ void main() {
       ),
     );
     expect(
-      find.text(_he.deadlineChangedTag('\u206612.12\u2069', '\u206615.12\u2069')),
+      find.text(
+        _he.deadlineChangedTag('\u206612.12\u2069', '\u206615.12\u2069'),
+      ),
       findsOneWidget,
     );
     expect(_he.deadlineChangedTag('a', 'b'), 'מועד ההגשה השתנה: a ← b');
@@ -31,7 +33,10 @@ void main() {
   test('shared formats: HH:MM, dd.MM, deadline, calendar days', () {
     expect(formatTime24(DateTime(2026, 12, 14, 7, 5)), '07:05');
     expect(formatShortDate(DateTime(2027, 1, 5)), '05.01');
-    expect(formatDueDate(DateTime(2026, 12, 17, 23, 59)), '\u206617.12\u2069, \u206623:59\u2069');
+    expect(
+      formatDueDate(DateTime(2026, 12, 17, 23, 59)),
+      '\u206617.12\u2069, \u206623:59\u2069',
+    );
     final now = DateTime(2026, 12, 14, 8, 30);
     expect(calendarDaysBetween(now, DateTime(2026, 12, 14, 23, 59)), 0);
     expect(calendarDaysBetween(now, DateTime(2026, 12, 17)), 3);
