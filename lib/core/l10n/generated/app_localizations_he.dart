@@ -192,4 +192,109 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get aiGeneratedSemantics => 'תוכן זה נוצר על ידי בינה מלאכותית';
+
+  @override
+  String get myDayNextLectureHeader => 'ההרצאה הבאה';
+
+  @override
+  String get myDayTodayHeader => 'הרצאות היום';
+
+  @override
+  String get myDayWeekHeader => 'להגשה השבוע';
+
+  @override
+  String get myDayAllAssignments => 'לכל המטלות';
+
+  @override
+  String get myDayNoLecturesToday => 'אין היום הרצאות';
+
+  @override
+  String myDayNextAssignment(String title, String course, String date) {
+    return 'המטלה הבאה: $title · $course · עד $date';
+  }
+
+  @override
+  String get myDayNothingDueThisWeek => 'אין מטלות להגשה השבוע.';
+
+  @override
+  String get myDayToday => 'היום';
+
+  @override
+  String get myDayTomorrow => 'מחר';
+
+  @override
+  String myDayWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String myDayLectureLine(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String get myDaySummaryReady => 'הסיכום מוכן';
+
+  @override
+  String get myDaySummaryPreparing => 'הסיכום בהכנה';
+
+  @override
+  String get myDaySummaryNoMaterials => 'אין עדיין חומרים';
+
+  @override
+  String get myDaySummaryUnavailable => 'הסיכום לא זמין';
+
+  @override
+  String get myDaySummaryPartial => 'סיכום חלקי';
+
+  @override
+  String get myDayOpenSummary => 'פתיחת הסיכום';
+
+  @override
+  String myDayDueOn(String date) {
+    return 'עד $date';
+  }
+
+  @override
+  String myDayDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'עוד $days ימים',
+      one: 'להגשה מחר',
+      zero: 'להגשה היום',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDaySubmitted => 'הוגשה';
+
+  @override
+  String myDayDeadlineChanged(String from, String to) {
+    return 'מועד ההגשה השתנה: $from ← $to';
+  }
+
+  @override
+  String myDayNotifications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'התראות, $count חדשות',
+      one: 'התראות, התראה חדשה אחת',
+      zero: 'התראות, אין חדשות',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDayNotificationsOffTitle => 'התראות כבויות';
+
+  @override
+  String get myDayNotificationsOffBody =>
+      'לא יגיעו תזכורות להגשות ולסיכומים. אפשר להפעיל אותן בהגדרות המכשיר.';
+
+  @override
+  String get myDayRefreshFailed =>
+      'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.';
 }

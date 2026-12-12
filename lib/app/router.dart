@@ -13,6 +13,7 @@ import 'package:ahead/data/app_dependencies.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
 import 'package:ahead/features/auth/sign_out_tile.dart';
+import 'package:ahead/features/my_day/my_day_routes.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
 const String kSampleCourseId = 'sample';
@@ -55,34 +56,16 @@ GoRouter createAppRouter({
             ShellScaffold(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.myDay,
-                builder: (context, state) => const _MyDayPlaceholder(),
-                routes: [
-                  GoRoute(
-                    path: _child(AppRoutes.notifications),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenNotifications),
-                  ),
-                  GoRoute(
-                    path: _child(AppRoutes.summary),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenSummary),
-                  ),
-                  GoRoute(
-                    path: _child(AppRoutes.lectureMode),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenLectureMode),
-                  ),
-                  GoRoute(
-                    path: _child(AppRoutes.practice),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenPractice),
-                  ),
-                ],
-              ),
-            ],
+            routes: dependencies != null
+                // D1: the real My Day; its repository comes from AppScope.
+                ? myDayRoutes(routes: _myDayChildren())
+                : [
+                    GoRoute(
+                      path: AppRoutes.myDay,
+                      builder: (context, state) => const _MyDayPlaceholder(),
+                      routes: _myDayChildren(),
+                    ),
+                  ],
           ),
           StatefulShellBranch(
             routes: [
@@ -137,6 +120,31 @@ GoRouter createAppRouter({
     ],
   );
 }
+
+/// Screens opened from My Day (S-6…S-9), one tap each. Placeholders until
+/// their features land.
+List<RouteBase> _myDayChildren() => [
+  GoRoute(
+    path: _child(AppRoutes.notifications),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenNotifications),
+  ),
+  GoRoute(
+    path: _child(AppRoutes.summary),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenSummary),
+  ),
+  GoRoute(
+    path: _child(AppRoutes.lectureMode),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenLectureMode),
+  ),
+  GoRoute(
+    path: _child(AppRoutes.practice),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenPractice),
+  ),
+];
 
 /// Turns an absolute child path ('/notifications') into the relative segment
 /// go_router expects under '/'.
