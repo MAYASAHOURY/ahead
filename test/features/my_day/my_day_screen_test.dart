@@ -94,7 +94,7 @@ MyDay dayWithoutLectures({
 Ready<MyDay> ready(MyDay day) => Ready(day, sync: SyncInfo(lastUpdated: kNow));
 
 String nextAssignmentText(Assignment a) =>
-    '${he.myDayNoLecturesToday}. ${he.myDayNextAssignment(a.title, NoaScenario.courseName(a.courseId), formatDue(a.dueAt))}';
+    '${he.myDayNoLecturesToday}. ${he.myDayNextAssignment(a.title, NoaScenario.courseName(a.courseId), formatDueDate(a.dueAt))}';
 
 /// The tile of the assignment titled [title].
 Finder assignmentTile(String title) =>
@@ -150,8 +150,11 @@ void main() {
       final first = tester.getTopLeft(today.at(0)).dy;
       final second = tester.getTopLeft(today.at(1)).dy;
       expect(first, lessThan(second));
-      expect(find.text('${ltr('10:00')} · מבני נתונים'), findsOneWidget);
-      expect(find.text('${ltr('14:00')} · מערכות הפעלה'), findsOneWidget);
+      expect(find.text('${ltrIsolate('10:00')} · מבני נתונים'), findsOneWidget);
+      expect(
+        find.text('${ltrIsolate('14:00')} · מערכות הפעלה'),
+        findsOneWidget,
+      );
 
       // Due this week: מטלה 2 (in 3 days) and דוח מעבדה, not the project
       // that is 10 days away.
@@ -175,7 +178,10 @@ void main() {
       tester,
     ) async {
       await pumpMyDay(tester, fakeMyDay());
-      final tag = he.myDayDeadlineChanged(ltr('14.12'), ltr('17.12'));
+      final tag = he.deadlineChangedTag(
+        ltrIsolate('14.12'),
+        ltrIsolate('17.12'),
+      );
       await tester.scrollUntilVisible(
         find.text(tag),
         100,
@@ -185,7 +191,7 @@ void main() {
         find.descendant(of: assignmentTile('מטלה 2'), matching: find.text(tag)),
         findsOneWidget,
       );
-      expect(find.byType(DeadlineChangedTag), findsOneWidget);
+      expect(find.byType(AheadDeadlineChangedTag), findsOneWidget);
     });
 
     testWidgets('normal: the bell shows the unread count and says it', (
@@ -351,7 +357,10 @@ void main() {
     ) async {
       await pumpMyDay(tester, fakeMyDay(mode: FakeMyDayMode.offline));
       expect(find.byType(AheadOfflineBanner), findsOneWidget);
-      expect(find.text(he.offlineLastUpdated(ltr('07:15'))), findsOneWidget);
+      expect(
+        find.text(he.offlineLastUpdated(ltrIsolate('07:15'))),
+        findsOneWidget,
+      );
       expect(find.byType(NextLectureCard), findsOneWidget);
     });
 
@@ -435,15 +444,15 @@ void main() {
 
   test('dates and times: dd.MM, 24-hour, isolated LTR', () {
     expect(formatShortDate(DateTime(2027, 1, 5)), '05.01');
-    expect(formatTime(DateTime(2026, 12, 14, 9, 5)), '09:05');
+    expect(formatTime24(DateTime(2026, 12, 14, 9, 5)), '09:05');
     expect(
-      formatDue(DateTime(2026, 12, 17, 23, 59)),
-      '${ltr('17.12')}, ${ltr('23:59')}',
+      formatDueDate(DateTime(2026, 12, 17, 23, 59)),
+      '${ltrIsolate('17.12')}, ${ltrIsolate('23:59')}',
     );
-    expect(daysFrom(kNow, DateTime(2026, 12, 17, 23, 59)), 3);
+    expect(calendarDaysBetween(kNow, DateTime(2026, 12, 17, 23, 59)), 3);
     expect(
       formatWhen(he, kNow, DateTime(2026, 12, 15, 10)),
-      he.myDayWhen(he.myDayTomorrow, ltr('10:00')),
+      he.myDayWhen(he.myDayTomorrow, ltrIsolate('10:00')),
     );
   });
 

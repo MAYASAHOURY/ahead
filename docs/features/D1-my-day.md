@@ -140,8 +140,9 @@ S-1 כניסה ──► S-2 "היום שלי" (לשונית "בית")
 - **M2 / M3** (מאיה): יעדי הניווט "הקורסים שלי" ו"הגדרות ופרטיות".
 
 ## 12. מימוש (קבצים באחריות דינה)
-- `lib/features/my_day/`: המסך (`my_day_screen.dart`), הכרטיסים והרשימות (`my_day_sections.dart`), כללי התצוגה של שעות ותאריכים (`my_day_format.dart`), ו-`my_day_routes.dart` שמייצא `List<GoRoute> myDayRoutes({routes})`.
+- `lib/features/my_day/`: המסך (`my_day_screen.dart`), הכרטיסים והרשימות (`my_day_sections.dart`), כללי התצוגה הייחודיים ל"היום שלי" (`my_day_format.dart`), ו-`my_day_routes.dart` שמייצא `List<GoRoute> myDayRoutes({routes})`.
 - `lib/core/widgets/state_views.dart`: הפס "אין חיבור" מציג תמיד HH:MM (07:15 ולא 7:15), כנדרש בסעיף 6.
+- `lib/core/widgets/`: תג שינוי המועד (`AheadDeadlineChangedTag`) ועיצוב השעות והתאריכים (`ahead_format.dart`) עברו לערכת העיצוב, כי גם מסך המטלות (D2) משתמש בהם.
 - שורה אחת ב-`lib/app/router.dart`, בענף "בית" של `StatefulShellRoute`.
 - מפתחות טקסט עם הקידומת `myDay` (camelCase) ב-`app_he.arb` וב-`app_en.arb`.
 - `test/features/my_day/`: בדיקות ווידג'ט בעברית.

@@ -72,6 +72,8 @@
     "description": "Offline bar (NFR-13). time is HH:MM, 24-hour.",
     "placeholders": {"time": {"type": "String", "example": "14:05"}}
   },
+  "deadlineChangedTag": "מועד ההגשה השתנה: {from} ← {to}",
+  "@deadlineChangedTag": {"description": "Moved-deadline tag (US-6), shared by D1 and D2. Dates are dd.MM, each passed wrapped in bidi isolates.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "aiGeneratedLabel": "נוצר על ידי AI",
   "aiGeneratedSemantics": "תוכן זה נוצר על ידי בינה מלאכותית",
   "@aiGeneratedSemantics": {"description": "Screen-reader label for the AI-generated badge."},
@@ -101,8 +103,6 @@
   "myDayDaysLeft": "{days, plural, =0{להגשה היום} =1{להגשה מחר} other{עוד {days} ימים}}",
   "@myDayDaysLeft": {"placeholders": {"days": {"type": "int"}}},
   "myDaySubmitted": "הוגשה",
-  "myDayDeadlineChanged": "מועד ההגשה השתנה: {from} ← {to}",
-  "@myDayDeadlineChanged": {"description": "Dates are dd.MM, each passed wrapped in bidi isolates.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "myDayNotifications": "{count, plural, =0{התראות, אין חדשות} =1{התראות, התראה חדשה אחת} other{התראות, {count} חדשות}}",
   "@myDayNotifications": {"description": "Bell button tooltip and screen-reader label.", "placeholders": {"count": {"type": "int"}}},
   "myDayNotificationsOffTitle": "התראות כבויות",

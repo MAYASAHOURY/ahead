@@ -446,6 +446,12 @@ abstract class AppLocalizations {
   /// **'אין חיבור · עודכן לאחרונה {time}'**
   String offlineLastUpdated(String time);
 
+  /// Moved-deadline tag (US-6), shared by D1 and D2. Dates are dd.MM, each passed wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'מועד ההגשה השתנה: {from} ← {to}'**
+  String deadlineChangedTag(String from, String to);
+
   /// No description provided for @aiGeneratedLabel.
   ///
   /// In he, this message translates to:
@@ -577,12 +583,6 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'הוגשה'**
   String get myDaySubmitted;
-
-  /// Dates are dd.MM, each passed wrapped in bidi isolates.
-  ///
-  /// In he, this message translates to:
-  /// **'מועד ההגשה השתנה: {from} ← {to}'**
-  String myDayDeadlineChanged(String from, String to);
 
   /// Bell button tooltip and screen-reader label.
   ///

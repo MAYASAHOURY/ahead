@@ -188,6 +188,11 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String deadlineChangedTag(String from, String to) {
+    return 'מועד ההגשה השתנה: $from ← $to';
+  }
+
+  @override
   String get aiGeneratedLabel => 'נוצר על ידי AI';
 
   @override
@@ -269,11 +274,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get myDaySubmitted => 'הוגשה';
-
-  @override
-  String myDayDeadlineChanged(String from, String to) {
-    return 'מועד ההגשה השתנה: $from ← $to';
-  }
 
   @override
   String myDayNotifications(int count) {
