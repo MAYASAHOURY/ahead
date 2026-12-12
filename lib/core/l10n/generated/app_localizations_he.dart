@@ -12,6 +12,250 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
+  String get authSignInTitle => 'כניסה';
+
+  @override
+  String get authSignUpTitle => 'הרשמה';
+
+  @override
+  String get authWelcome => 'ברוכים הבאים ל-ahead';
+
+  @override
+  String get authSignUpIntro => 'יוצרים חשבון ומתחילים להתכונן להרצאות.';
+
+  @override
+  String get authNameLabel => 'שם';
+
+  @override
+  String get authEmailLabel => 'אימייל';
+
+  @override
+  String get authPasswordLabel => 'סיסמה';
+
+  @override
+  String get authConfirmPasswordLabel => 'אימות סיסמה';
+
+  @override
+  String get authPasswordHint => 'לפחות 8 תווים, אות וספרה';
+
+  @override
+  String get authSignInAction => 'כניסה';
+
+  @override
+  String get authSignUpAction => 'יצירת חשבון';
+
+  @override
+  String get authSigningIn => 'מתבצעת כניסה…';
+
+  @override
+  String get authSigningUp => 'יוצרים חשבון…';
+
+  @override
+  String get authGoToSignUp => 'אין לך חשבון? להרשמה';
+
+  @override
+  String get authGoToSignIn => 'כבר יש לך חשבון? לכניסה';
+
+  @override
+  String get authSignOut => 'יציאה מהחשבון';
+
+  @override
+  String get authShowPassword => 'הצגת הסיסמה';
+
+  @override
+  String get authHidePassword => 'הסתרת הסיסמה';
+
+  @override
+  String get authDemoModeTitle => 'מצב הדגמה';
+
+  @override
+  String get authDemoModeBody =>
+      'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.';
+
+  @override
+  String get authNameInvalid => 'צריך למלא שם בין 2 ל-50 תווים';
+
+  @override
+  String get authEmailInvalid => 'צריך להזין כתובת אימייל תקינה';
+
+  @override
+  String get authPasswordWeak => 'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה';
+
+  @override
+  String get authPasswordRequired => 'צריך להזין סיסמה';
+
+  @override
+  String get authPasswordsDontMatch => 'הסיסמאות לא תואמות';
+
+  @override
+  String get authErrorInvalidCredentials => 'האימייל או הסיסמה שגויים';
+
+  @override
+  String get authErrorEmailInUse => 'כבר קיים חשבון עם האימייל הזה';
+
+  @override
+  String get authErrorNetwork =>
+      'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב';
+
+  @override
+  String get authErrorUnavailable =>
+      'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע';
+
+  @override
+  String get authErrorUnknown => 'משהו השתבש. כדאי לנסות שוב';
+
+  @override
+  String get coursesConnectTitle => 'חיבור למודל';
+
+  @override
+  String get coursesConnectIntro =>
+      'מדביקים כאן את הטוקן האישי שלך ממודל. ahead קוראת ממנו בלבד, ולעולם לא מבקשת את סיסמת המודל.';
+
+  @override
+  String get coursesTokenLabel => 'טוקן אישי של מודל';
+
+  @override
+  String get coursesShowToken => 'הצגת הטוקן';
+
+  @override
+  String get coursesHideToken => 'הסתרת הטוקן';
+
+  @override
+  String get coursesCheckToken => 'בדיקת הטוקן';
+
+  @override
+  String get coursesCheckingToken => 'בודקים את הטוקן…';
+
+  @override
+  String get coursesTokenRequired => 'צריך להדביק טוקן';
+
+  @override
+  String get coursesHelpTitle => 'איך משיגים טוקן?';
+
+  @override
+  String get coursesHelpSteps =>
+      '1. נכנסים לאתר המודל של המכללה.\n2. פותחים את תפריט המשתמש ← העדפות ← מפתחות אבטחה.\n3. מעתיקים את המפתח של שירות האפליקציה (Moodle mobile web service).\n4. מדביקים אותו כאן. לא מדביקים סיסמה.';
+
+  @override
+  String coursesDemoBody(String okToken, String emptyToken) {
+    return 'אין חיבור אמיתי למודל. להדגמה מקלידים $okToken (שני קורסים) או $emptyToken (בלי קורסים). לא להדביק טוקן אמיתי.';
+  }
+
+  @override
+  String get coursesTokenInvalid => 'הטוקן לא תקין';
+
+  @override
+  String get coursesTokenInvalidHelp =>
+      'ייתכן שהוא שגוי או שפג תוקפו. אפשר להעתיק אותו שוב ממודל.';
+
+  @override
+  String get coursesNoActiveCourses => 'לא נמצאו קורסים פעילים';
+
+  @override
+  String get coursesNoActiveCoursesHelp =>
+      'הטוקן תקין, אבל אין לך כרגע קורסים פעילים במודל.';
+
+  @override
+  String get coursesTryAgain => 'לנסות שוב';
+
+  @override
+  String get coursesChooseTitle => 'אילו קורסים לייבא?';
+
+  @override
+  String get coursesChooseHelp =>
+      'אפשר לבחור קורס אחד או יותר, ולהוסיף עוד בהמשך.';
+
+  @override
+  String get coursesImportAction => 'ייבוא קורסים';
+
+  @override
+  String get coursesImporting => 'מייבאים…';
+
+  @override
+  String get coursesMyCoursesTitle => 'הקורסים שלי';
+
+  @override
+  String get coursesAddCourses => 'הוספת קורסים';
+
+  @override
+  String get coursesNotConnectedTitle => 'עוד לא חיברת את מודל';
+
+  @override
+  String get coursesNotConnectedMessage =>
+      'מחברים את מודל עם טוקן אישי ובוחרים אילו קורסים לראות כאן.';
+
+  @override
+  String get coursesConnectAction => 'חיבור למודל';
+
+  @override
+  String get coursesCoursePageTitle => 'דף קורס';
+
+  @override
+  String get coursesLecturesHeader => 'הרצאות';
+
+  @override
+  String get coursesMaterialsHeader => 'חומרים';
+
+  @override
+  String get coursesAssignmentsHeader => 'מטלות';
+
+  @override
+  String get coursesNoLectures => 'אין עדיין הרצאות בקורס הזה.';
+
+  @override
+  String get coursesNoMaterials => 'אין עדיין חומרים בקורס הזה.';
+
+  @override
+  String get coursesNoAssignments => 'אין מטלות בקורס הזה.';
+
+  @override
+  String get coursesSubmitted => 'הוגש';
+
+  @override
+  String get coursesCourseNotFoundTitle => 'הקורס לא נמצא';
+
+  @override
+  String get coursesCourseNotFoundMessage =>
+      'אולי הקורס לא יובא ממודל, או שהחיבור למודל נותק.';
+
+  @override
+  String get coursesErrorNetwork =>
+      'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב';
+
+  @override
+  String get coursesErrorUnavailable =>
+      'מודל לא זמין כרגע. כדאי לנסות שוב בעוד רגע';
+
+  @override
+  String get coursesErrorUnknown => 'משהו השתבש. כדאי לנסות שוב';
+
+  @override
+  String coursesSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'נבחרו $count קורסים',
+      one: 'נבחר קורס אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coursesLectureTitle(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String coursesUpdatedOn(String date) {
+    return 'עודכן ב-$date';
+  }
+
+  @override
+  String coursesDueOn(String date) {
+    return 'להגשה עד $date';
+  }
+
+  @override
   String get navHome => 'בית';
 
   @override

@@ -104,6 +104,438 @@ abstract class AppLocalizations {
   /// **'ahead'**
   String get appTitle;
 
+  /// M1 authentication (Maya, PRD M1). All auth* keys belong to lib/features/auth.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get authSignInTitle;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הרשמה'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In he, this message translates to:
+  /// **'ברוכים הבאים ל-ahead'**
+  String get authWelcome;
+
+  /// No description provided for @authSignUpIntro.
+  ///
+  /// In he, this message translates to:
+  /// **'יוצרים חשבון ומתחילים להתכונן להרצאות.'**
+  String get authSignUpIntro;
+
+  /// No description provided for @authNameLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'שם'**
+  String get authNameLabel;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'אימייל'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'סיסמה'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'אימות סיסמה'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In he, this message translates to:
+  /// **'לפחות 8 תווים, אות וספרה'**
+  String get authPasswordHint;
+
+  /// No description provided for @authSignInAction.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get authSignInAction;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In he, this message translates to:
+  /// **'יצירת חשבון'**
+  String get authSignUpAction;
+
+  /// No description provided for @authSigningIn.
+  ///
+  /// In he, this message translates to:
+  /// **'מתבצעת כניסה…'**
+  String get authSigningIn;
+
+  /// No description provided for @authSigningUp.
+  ///
+  /// In he, this message translates to:
+  /// **'יוצרים חשבון…'**
+  String get authSigningUp;
+
+  /// No description provided for @authGoToSignUp.
+  ///
+  /// In he, this message translates to:
+  /// **'אין לך חשבון? להרשמה'**
+  String get authGoToSignUp;
+
+  /// No description provided for @authGoToSignIn.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר יש לך חשבון? לכניסה'**
+  String get authGoToSignIn;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In he, this message translates to:
+  /// **'יציאה מהחשבון'**
+  String get authSignOut;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In he, this message translates to:
+  /// **'הצגת הסיסמה'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In he, this message translates to:
+  /// **'הסתרת הסיסמה'**
+  String get authHidePassword;
+
+  /// No description provided for @authDemoModeTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב הדגמה'**
+  String get authDemoModeTitle;
+
+  /// No description provided for @authDemoModeBody.
+  ///
+  /// In he, this message translates to:
+  /// **'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.'**
+  String get authDemoModeBody;
+
+  /// No description provided for @authNameInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך למלא שם בין 2 ל-50 תווים'**
+  String get authNameInvalid;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להזין כתובת אימייל תקינה'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authPasswordWeak.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה'**
+  String get authPasswordWeak;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להזין סיסמה'**
+  String get authPasswordRequired;
+
+  /// No description provided for @authPasswordsDontMatch.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיסמאות לא תואמות'**
+  String get authPasswordsDontMatch;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In he, this message translates to:
+  /// **'האימייל או הסיסמה שגויים'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר קיים חשבון עם האימייל הזה'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע'**
+  String get authErrorUnavailable;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In he, this message translates to:
+  /// **'משהו השתבש. כדאי לנסות שוב'**
+  String get authErrorUnknown;
+
+  /// M2 Moodle connection and courses (Maya, PRD M2). All courses* keys belong to lib/features/courses.
+  ///
+  /// In he, this message translates to:
+  /// **'חיבור למודל'**
+  String get coursesConnectTitle;
+
+  /// No description provided for @coursesConnectIntro.
+  ///
+  /// In he, this message translates to:
+  /// **'מדביקים כאן את הטוקן האישי שלך ממודל. ahead קוראת ממנו בלבד, ולעולם לא מבקשת את סיסמת המודל.'**
+  String get coursesConnectIntro;
+
+  /// No description provided for @coursesTokenLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'טוקן אישי של מודל'**
+  String get coursesTokenLabel;
+
+  /// No description provided for @coursesShowToken.
+  ///
+  /// In he, this message translates to:
+  /// **'הצגת הטוקן'**
+  String get coursesShowToken;
+
+  /// No description provided for @coursesHideToken.
+  ///
+  /// In he, this message translates to:
+  /// **'הסתרת הטוקן'**
+  String get coursesHideToken;
+
+  /// No description provided for @coursesCheckToken.
+  ///
+  /// In he, this message translates to:
+  /// **'בדיקת הטוקן'**
+  String get coursesCheckToken;
+
+  /// No description provided for @coursesCheckingToken.
+  ///
+  /// In he, this message translates to:
+  /// **'בודקים את הטוקן…'**
+  String get coursesCheckingToken;
+
+  /// No description provided for @coursesTokenRequired.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להדביק טוקן'**
+  String get coursesTokenRequired;
+
+  /// No description provided for @coursesHelpTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'איך משיגים טוקן?'**
+  String get coursesHelpTitle;
+
+  /// No description provided for @coursesHelpSteps.
+  ///
+  /// In he, this message translates to:
+  /// **'1. נכנסים לאתר המודל של המכללה.\n2. פותחים את תפריט המשתמש ← העדפות ← מפתחות אבטחה.\n3. מעתיקים את המפתח של שירות האפליקציה (Moodle mobile web service).\n4. מדביקים אותו כאן. לא מדביקים סיסמה.'**
+  String get coursesHelpSteps;
+
+  /// okToken/emptyToken are the demo Moodle tokens, passed wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור אמיתי למודל. להדגמה מקלידים {okToken} (שני קורסים) או {emptyToken} (בלי קורסים). לא להדביק טוקן אמיתי.'**
+  String coursesDemoBody(String okToken, String emptyToken);
+
+  /// No description provided for @coursesTokenInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'הטוקן לא תקין'**
+  String get coursesTokenInvalid;
+
+  /// No description provided for @coursesTokenInvalidHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'ייתכן שהוא שגוי או שפג תוקפו. אפשר להעתיק אותו שוב ממודל.'**
+  String get coursesTokenInvalidHelp;
+
+  /// No description provided for @coursesNoActiveCourses.
+  ///
+  /// In he, this message translates to:
+  /// **'לא נמצאו קורסים פעילים'**
+  String get coursesNoActiveCourses;
+
+  /// No description provided for @coursesNoActiveCoursesHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'הטוקן תקין, אבל אין לך כרגע קורסים פעילים במודל.'**
+  String get coursesNoActiveCoursesHelp;
+
+  /// No description provided for @coursesTryAgain.
+  ///
+  /// In he, this message translates to:
+  /// **'לנסות שוב'**
+  String get coursesTryAgain;
+
+  /// No description provided for @coursesChooseTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אילו קורסים לייבא?'**
+  String get coursesChooseTitle;
+
+  /// No description provided for @coursesChooseHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לבחור קורס אחד או יותר, ולהוסיף עוד בהמשך.'**
+  String get coursesChooseHelp;
+
+  /// No description provided for @coursesImportAction.
+  ///
+  /// In he, this message translates to:
+  /// **'ייבוא קורסים'**
+  String get coursesImportAction;
+
+  /// No description provided for @coursesImporting.
+  ///
+  /// In he, this message translates to:
+  /// **'מייבאים…'**
+  String get coursesImporting;
+
+  /// No description provided for @coursesMyCoursesTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הקורסים שלי'**
+  String get coursesMyCoursesTitle;
+
+  /// No description provided for @coursesAddCourses.
+  ///
+  /// In he, this message translates to:
+  /// **'הוספת קורסים'**
+  String get coursesAddCourses;
+
+  /// No description provided for @coursesNotConnectedTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'עוד לא חיברת את מודל'**
+  String get coursesNotConnectedTitle;
+
+  /// No description provided for @coursesNotConnectedMessage.
+  ///
+  /// In he, this message translates to:
+  /// **'מחברים את מודל עם טוקן אישי ובוחרים אילו קורסים לראות כאן.'**
+  String get coursesNotConnectedMessage;
+
+  /// No description provided for @coursesConnectAction.
+  ///
+  /// In he, this message translates to:
+  /// **'חיבור למודל'**
+  String get coursesConnectAction;
+
+  /// No description provided for @coursesCoursePageTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'דף קורס'**
+  String get coursesCoursePageTitle;
+
+  /// No description provided for @coursesLecturesHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאות'**
+  String get coursesLecturesHeader;
+
+  /// No description provided for @coursesMaterialsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'חומרים'**
+  String get coursesMaterialsHeader;
+
+  /// No description provided for @coursesAssignmentsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'מטלות'**
+  String get coursesAssignmentsHeader;
+
+  /// No description provided for @coursesNoLectures.
+  ///
+  /// In he, this message translates to:
+  /// **'אין עדיין הרצאות בקורס הזה.'**
+  String get coursesNoLectures;
+
+  /// No description provided for @coursesNoMaterials.
+  ///
+  /// In he, this message translates to:
+  /// **'אין עדיין חומרים בקורס הזה.'**
+  String get coursesNoMaterials;
+
+  /// No description provided for @coursesNoAssignments.
+  ///
+  /// In he, this message translates to:
+  /// **'אין מטלות בקורס הזה.'**
+  String get coursesNoAssignments;
+
+  /// No description provided for @coursesSubmitted.
+  ///
+  /// In he, this message translates to:
+  /// **'הוגש'**
+  String get coursesSubmitted;
+
+  /// No description provided for @coursesCourseNotFoundTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הקורס לא נמצא'**
+  String get coursesCourseNotFoundTitle;
+
+  /// No description provided for @coursesCourseNotFoundMessage.
+  ///
+  /// In he, this message translates to:
+  /// **'אולי הקורס לא יובא ממודל, או שהחיבור למודל נותק.'**
+  String get coursesCourseNotFoundMessage;
+
+  /// No description provided for @coursesErrorNetwork.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב'**
+  String get coursesErrorNetwork;
+
+  /// No description provided for @coursesErrorUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'מודל לא זמין כרגע. כדאי לנסות שוב בעוד רגע'**
+  String get coursesErrorUnavailable;
+
+  /// No description provided for @coursesErrorUnknown.
+  ///
+  /// In he, this message translates to:
+  /// **'משהו השתבש. כדאי לנסות שוב'**
+  String get coursesErrorUnknown;
+
+  /// No description provided for @coursesSelectedCount.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =1{נבחר קורס אחד} other{נבחרו {count} קורסים}}'**
+  String coursesSelectedCount(int count);
+
+  /// No description provided for @coursesLectureTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String coursesLectureTitle(int number, String topic);
+
+  /// No description provided for @coursesUpdatedOn.
+  ///
+  /// In he, this message translates to:
+  /// **'עודכן ב-{date}'**
+  String coursesUpdatedOn(String date);
+
+  /// No description provided for @coursesDueOn.
+  ///
+  /// In he, this message translates to:
+  /// **'להגשה עד {date}'**
+  String coursesDueOn(String date);
+
   /// Bottom navigation tab: My Day (S-2).
   ///
   /// In he, this message translates to:
