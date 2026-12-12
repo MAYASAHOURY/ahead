@@ -351,4 +351,101 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assignmentsPersonalNote =>
       '\"Submitted\" is a personal reminder in ahead only. ahead never submits anything to Moodle.';
+
+  @override
+  String lecturePrepHeader(String course, int number, String topic) {
+    return '$course · Lecture $number · $topic';
+  }
+
+  @override
+  String lecturePrepHeaderNoCourse(int number, String topic) {
+    return 'Lecture $number · $topic';
+  }
+
+  @override
+  String get lecturePrepToday => 'Today';
+
+  @override
+  String get lecturePrepTomorrow => 'Tomorrow';
+
+  @override
+  String lecturePrepWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String get lecturePrepSampleLabel => 'Sample summary (demo)';
+
+  @override
+  String get lecturePrepPartialLabel => 'Partial summary';
+
+  @override
+  String get lecturePrepPartialHelp => 'Based on the syllabus topic only';
+
+  @override
+  String get lecturePrepPrevious => 'Last lecture';
+
+  @override
+  String get lecturePrepTodayPart => 'Today we\'ll learn';
+
+  @override
+  String get lecturePrepLink => 'How they connect';
+
+  @override
+  String get lecturePrepPreparingTitle => 'Summary in preparation';
+
+  @override
+  String get lecturePrepPreparingBody =>
+      'The summary will be ready before the lecture. Meanwhile you can look at the original materials.';
+
+  @override
+  String get lecturePrepNoMaterialsTitle => 'No materials for this lecture yet';
+
+  @override
+  String get lecturePrepNoMaterialsBody =>
+      'The summary will be prepared once materials are uploaded to Moodle.';
+
+  @override
+  String get lecturePrepUnavailableTitle => 'Summary unavailable';
+
+  @override
+  String get lecturePrepUnavailableBody =>
+      'We couldn\'t prepare a summary for this lecture. You can look at the original materials.';
+
+  @override
+  String get lecturePrepNotFoundTitle => 'Summary not found';
+
+  @override
+  String get lecturePrepNotFoundBody =>
+      'You can go back to My Day and pick a lecture there.';
+
+  @override
+  String get lecturePrepRateQuestion => 'Did the summary help?';
+
+  @override
+  String get lecturePrepRateUp => 'The summary helped';
+
+  @override
+  String get lecturePrepRateDown => 'The summary didn\'t help';
+
+  @override
+  String get lecturePrepRateSaveFailed =>
+      'We couldn\'t save your rating. Please try again';
+
+  @override
+  String get lecturePrepMaterialsHeader => 'Original materials';
+
+  @override
+  String lecturePrepMaterialUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get lecturePrepLectureMode => 'Lecture mode';
+
+  @override
+  String get lecturePrepNextSprint => 'Next sprint';
+
+  @override
+  String get lecturePrepBackHome => 'Back to My Day';
 }

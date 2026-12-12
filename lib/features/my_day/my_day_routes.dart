@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 
 import 'package:ahead/app/app_scope.dart';
@@ -13,8 +15,9 @@ List<GoRoute> myDayRoutes({List<RouteBase> routes = const []}) => [
     path: AppRoutes.myDay,
     builder: (context, state) => MyDayScreen(
       repository: AppScope.of(context).myDay,
-      // D3 isn't built yet: S-7 is still a placeholder without a lecture id.
-      onOpenSummary: (_) => context.go(AppRoutes.summary),
+      // D3: S-7 opens above the shell; "back" returns here.
+      onOpenSummary: (lecture) =>
+          unawaited(context.push<void>(AppRoutes.lectureSummary(lecture.id))),
       onOpenAssignments: () => context.go(AppRoutes.assignments),
       onOpenNotifications: () => context.go(AppRoutes.notifications),
     ),

@@ -346,4 +346,101 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get assignmentsPersonalNote =>
       'הסימון \"הוגשה\" הוא תזכורת אישית ב-ahead בלבד. ahead לא מגישה דבר למודל.';
+
+  @override
+  String lecturePrepHeader(String course, int number, String topic) {
+    return '$course · הרצאה $number · $topic';
+  }
+
+  @override
+  String lecturePrepHeaderNoCourse(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String get lecturePrepToday => 'היום';
+
+  @override
+  String get lecturePrepTomorrow => 'מחר';
+
+  @override
+  String lecturePrepWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String get lecturePrepSampleLabel => 'סיכום לדוגמה (הדגמה)';
+
+  @override
+  String get lecturePrepPartialLabel => 'סיכום חלקי';
+
+  @override
+  String get lecturePrepPartialHelp => 'מבוסס על נושא ההרצאה בסילבוס בלבד';
+
+  @override
+  String get lecturePrepPrevious => 'בהרצאה הקודמת';
+
+  @override
+  String get lecturePrepTodayPart => 'היום נלמד';
+
+  @override
+  String get lecturePrepLink => 'הקשר ביניהם';
+
+  @override
+  String get lecturePrepPreparingTitle => 'הסיכום בהכנה';
+
+  @override
+  String get lecturePrepPreparingBody =>
+      'הסיכום יהיה מוכן לפני ההרצאה. בינתיים אפשר לעיין בחומרים המקוריים.';
+
+  @override
+  String get lecturePrepNoMaterialsTitle => 'אין עדיין חומרים להרצאה הזו';
+
+  @override
+  String get lecturePrepNoMaterialsBody =>
+      'הסיכום יוכן אחרי שיעלו חומרים להרצאה במודל.';
+
+  @override
+  String get lecturePrepUnavailableTitle => 'הסיכום לא זמין';
+
+  @override
+  String get lecturePrepUnavailableBody =>
+      'לא הצלחנו להכין סיכום להרצאה הזו. אפשר לעיין בחומרים המקוריים.';
+
+  @override
+  String get lecturePrepNotFoundTitle => 'הסיכום לא נמצא';
+
+  @override
+  String get lecturePrepNotFoundBody =>
+      'אפשר לחזור ל\"היום שלי\" ולבחור הרצאה משם.';
+
+  @override
+  String get lecturePrepRateQuestion => 'הסיכום עזר לך?';
+
+  @override
+  String get lecturePrepRateUp => 'הסיכום עזר';
+
+  @override
+  String get lecturePrepRateDown => 'הסיכום לא עזר';
+
+  @override
+  String get lecturePrepRateSaveFailed =>
+      'לא הצלחנו לשמור את הדירוג. כדאי לנסות שוב';
+
+  @override
+  String get lecturePrepMaterialsHeader => 'החומרים המקוריים';
+
+  @override
+  String lecturePrepMaterialUpdated(String date) {
+    return 'עודכן ב-$date';
+  }
+
+  @override
+  String get lecturePrepLectureMode => 'מצב הרצאה';
+
+  @override
+  String get lecturePrepNextSprint => 'בספרינט הבא';
+
+  @override
+  String get lecturePrepBackHome => 'חזרה ל\"היום שלי\"';
 }

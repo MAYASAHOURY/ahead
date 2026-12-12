@@ -673,6 +673,174 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'הסימון \"הוגשה\" הוא תזכורת אישית ב-ahead בלבד. ahead לא מגישה דבר למודל.'**
   String get assignmentsPersonalNote;
+
+  /// D3 lecture preparation (Dina, PRD D3). All lecturePrep* keys belong to lib/features/lecture_prep.
+  ///
+  /// In he, this message translates to:
+  /// **'{course} · הרצאה {number} · {topic}'**
+  String lecturePrepHeader(String course, int number, String topic);
+
+  /// Header when the course isn't among the student's imported courses.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String lecturePrepHeaderNoCourse(int number, String topic);
+
+  /// No description provided for @lecturePrepToday.
+  ///
+  /// In he, this message translates to:
+  /// **'היום'**
+  String get lecturePrepToday;
+
+  /// No description provided for @lecturePrepTomorrow.
+  ///
+  /// In he, this message translates to:
+  /// **'מחר'**
+  String get lecturePrepTomorrow;
+
+  /// No description provided for @lecturePrepWhen.
+  ///
+  /// In he, this message translates to:
+  /// **'{day}, {time}'**
+  String lecturePrepWhen(String day, String time);
+
+  /// Shown on every SummaryOrigin.sample summary instead of the AI label.
+  ///
+  /// In he, this message translates to:
+  /// **'סיכום לדוגמה (הדגמה)'**
+  String get lecturePrepSampleLabel;
+
+  /// No description provided for @lecturePrepPartialLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'סיכום חלקי'**
+  String get lecturePrepPartialLabel;
+
+  /// No description provided for @lecturePrepPartialHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'מבוסס על נושא ההרצאה בסילבוס בלבד'**
+  String get lecturePrepPartialHelp;
+
+  /// No description provided for @lecturePrepPrevious.
+  ///
+  /// In he, this message translates to:
+  /// **'בהרצאה הקודמת'**
+  String get lecturePrepPrevious;
+
+  /// No description provided for @lecturePrepTodayPart.
+  ///
+  /// In he, this message translates to:
+  /// **'היום נלמד'**
+  String get lecturePrepTodayPart;
+
+  /// No description provided for @lecturePrepLink.
+  ///
+  /// In he, this message translates to:
+  /// **'הקשר ביניהם'**
+  String get lecturePrepLink;
+
+  /// No description provided for @lecturePrepPreparingTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום בהכנה'**
+  String get lecturePrepPreparingTitle;
+
+  /// No description provided for @lecturePrepPreparingBody.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום יהיה מוכן לפני ההרצאה. בינתיים אפשר לעיין בחומרים המקוריים.'**
+  String get lecturePrepPreparingBody;
+
+  /// No description provided for @lecturePrepNoMaterialsTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אין עדיין חומרים להרצאה הזו'**
+  String get lecturePrepNoMaterialsTitle;
+
+  /// No description provided for @lecturePrepNoMaterialsBody.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום יוכן אחרי שיעלו חומרים להרצאה במודל.'**
+  String get lecturePrepNoMaterialsBody;
+
+  /// No description provided for @lecturePrepUnavailableTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום לא זמין'**
+  String get lecturePrepUnavailableTitle;
+
+  /// No description provided for @lecturePrepUnavailableBody.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו להכין סיכום להרצאה הזו. אפשר לעיין בחומרים המקוריים.'**
+  String get lecturePrepUnavailableBody;
+
+  /// No description provided for @lecturePrepNotFoundTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום לא נמצא'**
+  String get lecturePrepNotFoundTitle;
+
+  /// No description provided for @lecturePrepNotFoundBody.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לחזור ל\"היום שלי\" ולבחור הרצאה משם.'**
+  String get lecturePrepNotFoundBody;
+
+  /// No description provided for @lecturePrepRateQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום עזר לך?'**
+  String get lecturePrepRateQuestion;
+
+  /// No description provided for @lecturePrepRateUp.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום עזר'**
+  String get lecturePrepRateUp;
+
+  /// No description provided for @lecturePrepRateDown.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום לא עזר'**
+  String get lecturePrepRateDown;
+
+  /// No description provided for @lecturePrepRateSaveFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לשמור את הדירוג. כדאי לנסות שוב'**
+  String get lecturePrepRateSaveFailed;
+
+  /// No description provided for @lecturePrepMaterialsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'החומרים המקוריים'**
+  String get lecturePrepMaterialsHeader;
+
+  /// Date is dd.MM wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'עודכן ב-{date}'**
+  String lecturePrepMaterialUpdated(String date);
+
+  /// No description provided for @lecturePrepLectureMode.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב הרצאה'**
+  String get lecturePrepLectureMode;
+
+  /// No description provided for @lecturePrepNextSprint.
+  ///
+  /// In he, this message translates to:
+  /// **'בספרינט הבא'**
+  String get lecturePrepNextSprint;
+
+  /// No description provided for @lecturePrepBackHome.
+  ///
+  /// In he, this message translates to:
+  /// **'חזרה ל\"היום שלי\"'**
+  String get lecturePrepBackHome;
 }
 
 class _AppLocalizationsDelegate
