@@ -98,10 +98,11 @@ class AheadOfflineBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final time = MaterialLocalizations.of(context).formatTimeOfDay(
-      TimeOfDay.fromDateTime(lastUpdated),
-      alwaysUse24HourFormat: true,
-    );
+    // Always HH:MM, 24-hour (PRD: "עודכן לאחרונה 07:15"); the Hebrew
+    // Material format would drop the leading zero (7:15).
+    final time =
+        '${lastUpdated.hour.toString().padLeft(2, '0')}:'
+        '${lastUpdated.minute.toString().padLeft(2, '0')}';
     return Semantics(
       liveRegion: true,
       child: Material(
