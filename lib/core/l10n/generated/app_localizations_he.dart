@@ -12,6 +12,99 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
+  String get authSignInTitle => 'כניסה';
+
+  @override
+  String get authSignUpTitle => 'הרשמה';
+
+  @override
+  String get authWelcome => 'ברוכים הבאים ל-ahead';
+
+  @override
+  String get authSignUpIntro => 'יוצרים חשבון ומתחילים להתכונן להרצאות.';
+
+  @override
+  String get authNameLabel => 'שם';
+
+  @override
+  String get authEmailLabel => 'אימייל';
+
+  @override
+  String get authPasswordLabel => 'סיסמה';
+
+  @override
+  String get authConfirmPasswordLabel => 'אימות סיסמה';
+
+  @override
+  String get authPasswordHint => 'לפחות 8 תווים, אות וספרה';
+
+  @override
+  String get authSignInAction => 'כניסה';
+
+  @override
+  String get authSignUpAction => 'יצירת חשבון';
+
+  @override
+  String get authSigningIn => 'מתבצעת כניסה…';
+
+  @override
+  String get authSigningUp => 'יוצרים חשבון…';
+
+  @override
+  String get authGoToSignUp => 'אין לך חשבון? להרשמה';
+
+  @override
+  String get authGoToSignIn => 'כבר יש לך חשבון? לכניסה';
+
+  @override
+  String get authSignOut => 'יציאה מהחשבון';
+
+  @override
+  String get authShowPassword => 'הצגת הסיסמה';
+
+  @override
+  String get authHidePassword => 'הסתרת הסיסמה';
+
+  @override
+  String get authDemoModeTitle => 'מצב הדגמה';
+
+  @override
+  String get authDemoModeBody =>
+      'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.';
+
+  @override
+  String get authNameInvalid => 'צריך למלא שם בין 2 ל-50 תווים';
+
+  @override
+  String get authEmailInvalid => 'צריך להזין כתובת אימייל תקינה';
+
+  @override
+  String get authPasswordWeak => 'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה';
+
+  @override
+  String get authPasswordRequired => 'צריך להזין סיסמה';
+
+  @override
+  String get authPasswordsDontMatch => 'הסיסמאות לא תואמות';
+
+  @override
+  String get authErrorInvalidCredentials => 'האימייל או הסיסמה שגויים';
+
+  @override
+  String get authErrorEmailInUse => 'כבר קיים חשבון עם האימייל הזה';
+
+  @override
+  String get authErrorNetwork =>
+      'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב';
+
+  @override
+  String get authErrorUnavailable =>
+      'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע';
+
+  @override
+  String get authErrorUnknown => 'משהו השתבש. כדאי לנסות שוב';
+
+  @override
   String get navHome => 'בית';
 
   @override
@@ -99,4 +192,109 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get aiGeneratedSemantics => 'תוכן זה נוצר על ידי בינה מלאכותית';
+
+  @override
+  String get myDayNextLectureHeader => 'ההרצאה הבאה';
+
+  @override
+  String get myDayTodayHeader => 'הרצאות היום';
+
+  @override
+  String get myDayWeekHeader => 'להגשה השבוע';
+
+  @override
+  String get myDayAllAssignments => 'לכל המטלות';
+
+  @override
+  String get myDayNoLecturesToday => 'אין היום הרצאות';
+
+  @override
+  String myDayNextAssignment(String title, String course, String date) {
+    return 'המטלה הבאה: $title · $course · עד $date';
+  }
+
+  @override
+  String get myDayNothingDueThisWeek => 'אין מטלות להגשה השבוע.';
+
+  @override
+  String get myDayToday => 'היום';
+
+  @override
+  String get myDayTomorrow => 'מחר';
+
+  @override
+  String myDayWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String myDayLectureLine(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String get myDaySummaryReady => 'הסיכום מוכן';
+
+  @override
+  String get myDaySummaryPreparing => 'הסיכום בהכנה';
+
+  @override
+  String get myDaySummaryNoMaterials => 'אין עדיין חומרים';
+
+  @override
+  String get myDaySummaryUnavailable => 'הסיכום לא זמין';
+
+  @override
+  String get myDaySummaryPartial => 'סיכום חלקי';
+
+  @override
+  String get myDayOpenSummary => 'פתיחת הסיכום';
+
+  @override
+  String myDayDueOn(String date) {
+    return 'עד $date';
+  }
+
+  @override
+  String myDayDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'עוד $days ימים',
+      one: 'להגשה מחר',
+      zero: 'להגשה היום',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDaySubmitted => 'הוגשה';
+
+  @override
+  String myDayDeadlineChanged(String from, String to) {
+    return 'מועד ההגשה השתנה: $from ← $to';
+  }
+
+  @override
+  String myDayNotifications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'התראות, $count חדשות',
+      one: 'התראות, התראה חדשה אחת',
+      zero: 'התראות, אין חדשות',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDayNotificationsOffTitle => 'התראות כבויות';
+
+  @override
+  String get myDayNotificationsOffBody =>
+      'לא יגיעו תזכורות להגשות ולסיכומים. אפשר להפעיל אותן בהגדרות המכשיר.';
+
+  @override
+  String get myDayRefreshFailed =>
+      'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.';
 }

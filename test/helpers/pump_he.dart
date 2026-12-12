@@ -48,3 +48,25 @@ Future<void> pumpHe(
   // forever, so the tree never "settles".
   await tester.pump(const Duration(milliseconds: 500));
 }
+
+/// Pumps a full [screen] (one that brings its own `Scaffold`) as the home of
+/// a Hebrew (RTL) MaterialApp with the ahead theme.
+Future<void> pumpScreenHe(WidgetTester tester, Widget screen) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AheadTheme.light(),
+      locale: const Locale('he'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      home: screen,
+    ),
+  );
+  await tester.pump();
+  await tester.pump();
+}

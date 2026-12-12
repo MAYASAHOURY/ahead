@@ -28,6 +28,20 @@ void main() {
       );
     });
 
+    testWidgets('offline bar time is always HH:MM (07:05, not 7:05)', (
+      tester,
+    ) async {
+      usePhoneView(tester);
+      await pumpHe(
+        tester,
+        AheadOfflineBanner(lastUpdated: DateTime(2026, 12, 14, 7, 5)),
+      );
+      expect(
+        find.text('אין חיבור · עודכן לאחרונה \u206607:05\u2069'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('list tile chevron points left (forward) in RTL', (
       tester,
     ) async {

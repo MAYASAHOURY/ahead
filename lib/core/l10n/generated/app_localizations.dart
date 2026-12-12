@@ -104,6 +104,186 @@ abstract class AppLocalizations {
   /// **'ahead'**
   String get appTitle;
 
+  /// M1 authentication (Maya, PRD M1). All auth* keys belong to lib/features/auth.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get authSignInTitle;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הרשמה'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In he, this message translates to:
+  /// **'ברוכים הבאים ל-ahead'**
+  String get authWelcome;
+
+  /// No description provided for @authSignUpIntro.
+  ///
+  /// In he, this message translates to:
+  /// **'יוצרים חשבון ומתחילים להתכונן להרצאות.'**
+  String get authSignUpIntro;
+
+  /// No description provided for @authNameLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'שם'**
+  String get authNameLabel;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'אימייל'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'סיסמה'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'אימות סיסמה'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In he, this message translates to:
+  /// **'לפחות 8 תווים, אות וספרה'**
+  String get authPasswordHint;
+
+  /// No description provided for @authSignInAction.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get authSignInAction;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In he, this message translates to:
+  /// **'יצירת חשבון'**
+  String get authSignUpAction;
+
+  /// No description provided for @authSigningIn.
+  ///
+  /// In he, this message translates to:
+  /// **'מתבצעת כניסה…'**
+  String get authSigningIn;
+
+  /// No description provided for @authSigningUp.
+  ///
+  /// In he, this message translates to:
+  /// **'יוצרים חשבון…'**
+  String get authSigningUp;
+
+  /// No description provided for @authGoToSignUp.
+  ///
+  /// In he, this message translates to:
+  /// **'אין לך חשבון? להרשמה'**
+  String get authGoToSignUp;
+
+  /// No description provided for @authGoToSignIn.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר יש לך חשבון? לכניסה'**
+  String get authGoToSignIn;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In he, this message translates to:
+  /// **'יציאה מהחשבון'**
+  String get authSignOut;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In he, this message translates to:
+  /// **'הצגת הסיסמה'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In he, this message translates to:
+  /// **'הסתרת הסיסמה'**
+  String get authHidePassword;
+
+  /// No description provided for @authDemoModeTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב הדגמה'**
+  String get authDemoModeTitle;
+
+  /// No description provided for @authDemoModeBody.
+  ///
+  /// In he, this message translates to:
+  /// **'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.'**
+  String get authDemoModeBody;
+
+  /// No description provided for @authNameInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך למלא שם בין 2 ל-50 תווים'**
+  String get authNameInvalid;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להזין כתובת אימייל תקינה'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authPasswordWeak.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה'**
+  String get authPasswordWeak;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להזין סיסמה'**
+  String get authPasswordRequired;
+
+  /// No description provided for @authPasswordsDontMatch.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיסמאות לא תואמות'**
+  String get authPasswordsDontMatch;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In he, this message translates to:
+  /// **'האימייל או הסיסמה שגויים'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר קיים חשבון עם האימייל הזה'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע'**
+  String get authErrorUnavailable;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In he, this message translates to:
+  /// **'משהו השתבש. כדאי לנסות שוב'**
+  String get authErrorUnknown;
+
   /// Bottom navigation tab: My Day (S-2).
   ///
   /// In he, this message translates to:
@@ -277,6 +457,156 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'תוכן זה נוצר על ידי בינה מלאכותית'**
   String get aiGeneratedSemantics;
+
+  /// D1 My Day (Dina, PRD D1). All myDay* keys belong to lib/features/my_day.
+  ///
+  /// In he, this message translates to:
+  /// **'ההרצאה הבאה'**
+  String get myDayNextLectureHeader;
+
+  /// No description provided for @myDayTodayHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאות היום'**
+  String get myDayTodayHeader;
+
+  /// No description provided for @myDayWeekHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'להגשה השבוע'**
+  String get myDayWeekHeader;
+
+  /// No description provided for @myDayAllAssignments.
+  ///
+  /// In he, this message translates to:
+  /// **'לכל המטלות'**
+  String get myDayAllAssignments;
+
+  /// No description provided for @myDayNoLecturesToday.
+  ///
+  /// In he, this message translates to:
+  /// **'אין היום הרצאות'**
+  String get myDayNoLecturesToday;
+
+  /// No description provided for @myDayNextAssignment.
+  ///
+  /// In he, this message translates to:
+  /// **'המטלה הבאה: {title} · {course} · עד {date}'**
+  String myDayNextAssignment(String title, String course, String date);
+
+  /// No description provided for @myDayNothingDueThisWeek.
+  ///
+  /// In he, this message translates to:
+  /// **'אין מטלות להגשה השבוע.'**
+  String get myDayNothingDueThisWeek;
+
+  /// No description provided for @myDayToday.
+  ///
+  /// In he, this message translates to:
+  /// **'היום'**
+  String get myDayToday;
+
+  /// No description provided for @myDayTomorrow.
+  ///
+  /// In he, this message translates to:
+  /// **'מחר'**
+  String get myDayTomorrow;
+
+  /// No description provided for @myDayWhen.
+  ///
+  /// In he, this message translates to:
+  /// **'{day}, {time}'**
+  String myDayWhen(String day, String time);
+
+  /// No description provided for @myDayLectureLine.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String myDayLectureLine(int number, String topic);
+
+  /// No description provided for @myDaySummaryReady.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום מוכן'**
+  String get myDaySummaryReady;
+
+  /// No description provided for @myDaySummaryPreparing.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום בהכנה'**
+  String get myDaySummaryPreparing;
+
+  /// No description provided for @myDaySummaryNoMaterials.
+  ///
+  /// In he, this message translates to:
+  /// **'אין עדיין חומרים'**
+  String get myDaySummaryNoMaterials;
+
+  /// No description provided for @myDaySummaryUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום לא זמין'**
+  String get myDaySummaryUnavailable;
+
+  /// No description provided for @myDaySummaryPartial.
+  ///
+  /// In he, this message translates to:
+  /// **'סיכום חלקי'**
+  String get myDaySummaryPartial;
+
+  /// No description provided for @myDayOpenSummary.
+  ///
+  /// In he, this message translates to:
+  /// **'פתיחת הסיכום'**
+  String get myDayOpenSummary;
+
+  /// No description provided for @myDayDueOn.
+  ///
+  /// In he, this message translates to:
+  /// **'עד {date}'**
+  String myDayDueOn(String date);
+
+  /// No description provided for @myDayDaysLeft.
+  ///
+  /// In he, this message translates to:
+  /// **'{days, plural, =0{להגשה היום} =1{להגשה מחר} other{עוד {days} ימים}}'**
+  String myDayDaysLeft(int days);
+
+  /// No description provided for @myDaySubmitted.
+  ///
+  /// In he, this message translates to:
+  /// **'הוגשה'**
+  String get myDaySubmitted;
+
+  /// Dates are dd.MM, each passed wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'מועד ההגשה השתנה: {from} ← {to}'**
+  String myDayDeadlineChanged(String from, String to);
+
+  /// Bell button tooltip and screen-reader label.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =0{התראות, אין חדשות} =1{התראות, התראה חדשה אחת} other{התראות, {count} חדשות}}'**
+  String myDayNotifications(int count);
+
+  /// No description provided for @myDayNotificationsOffTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'התראות כבויות'**
+  String get myDayNotificationsOffTitle;
+
+  /// No description provided for @myDayNotificationsOffBody.
+  ///
+  /// In he, this message translates to:
+  /// **'לא יגיעו תזכורות להגשות ולסיכומים. אפשר להפעיל אותן בהגדרות המכשיר.'**
+  String get myDayNotificationsOffBody;
+
+  /// No description provided for @myDayRefreshFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.'**
+  String get myDayRefreshFailed;
 }
 
 class _AppLocalizationsDelegate

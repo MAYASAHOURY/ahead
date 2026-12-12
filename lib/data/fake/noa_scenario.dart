@@ -51,6 +51,29 @@ class NoaScenario {
       courses.firstWhere((c) => c.id == courseId).name;
 
   // --- lectures -----------------------------------------------------------------
+  /// Last week (contract v0.2): its materials arrived after the lecture, so
+  /// the summary is partial (PRD §14).
+  Lecture get dsLecture5 => Lecture(
+    id: 'lecture-ds-5',
+    courseId: dataStructures.id,
+    start: at(-7, 10),
+    end: at(-7, 11, 30),
+    number: 5,
+    topic: 'רשימות מקושרות',
+    location: 'חדר 204',
+  );
+
+  /// Last week (contract v0.2): the summary failed 6 times → unavailable.
+  Lecture get osLecture3 => Lecture(
+    id: 'lecture-os-3',
+    courseId: operatingSystems.id,
+    start: at(-7, 14),
+    end: at(-7, 15, 30),
+    number: 3,
+    topic: 'תהליכים וחוטים',
+    location: 'חדר 112',
+  );
+
   Lecture get dsLecture6 => Lecture(
     id: 'lecture-ds-6',
     courseId: dataStructures.id,
@@ -92,15 +115,32 @@ class NoaScenario {
   );
 
   List<Lecture> get lectures =>
-      [dsLecture6, osLecture4, dsLecture7, osLecture5]
+      [dsLecture5, osLecture3, dsLecture6, osLecture4, dsLecture7, osLecture5]
         ..sort((a, b) => a.start.compareTo(b.start));
 
   // --- summaries and materials --------------------------------------------------
+  /// One summary per [SummaryStatus]; all are demo samples, not AI output.
   Map<String, LectureSummary> get summaries => {
+    dsLecture5.id: LectureSummary(
+      id: 'summary-ds-5',
+      lectureId: dsLecture5.id,
+      status: SummaryStatus.partial,
+      origin: SummaryOrigin.sample,
+      previous: 'בהרצאה הקודמת: מערכים דינמיים.',
+      today: 'לפי הסילבוס: רשימות מקושרות, הוספה ומחיקה של איברים.',
+      link: 'רשימה מקושרת פותרת את בעיית ההגדלה של מערך דינמי.',
+    ),
+    osLecture3.id: LectureSummary(
+      id: 'summary-os-3',
+      lectureId: osLecture3.id,
+      status: SummaryStatus.unavailable,
+      origin: SummaryOrigin.sample,
+    ),
     dsLecture6.id: LectureSummary(
       id: 'summary-ds-6',
       lectureId: dsLecture6.id,
       status: SummaryStatus.ready,
+      origin: SummaryOrigin.sample,
       previous: 'בהרצאה הקודמת: רשימות מקושרות ומעבר על איברים.',
       today: 'היום: רקורסיה, תנאי עצירה וקריאות חוזרות.',
       link: 'רקורסיה היא דרך טבעית לעבור על רשימות מקושרות.',
@@ -109,11 +149,13 @@ class NoaScenario {
       id: 'summary-os-4',
       lectureId: 'lecture-os-4',
       status: SummaryStatus.preparing,
+      origin: SummaryOrigin.sample,
     ),
     dsLecture7.id: LectureSummary(
       id: 'summary-ds-7',
       lectureId: dsLecture7.id,
       status: SummaryStatus.ready,
+      origin: SummaryOrigin.sample,
       previous: 'בהרצאה הקודמת: רקורסיה ותנאי עצירה.',
       today: 'היום: עצים בינאריים, מעברים inorder, preorder ו-postorder.',
       link: 'מעברים על עצים כתובים באופן רקורסיבי, לכן כדאי לרענן רקורסיה.',
@@ -122,6 +164,7 @@ class NoaScenario {
       id: 'summary-os-5',
       lectureId: 'lecture-os-5',
       status: SummaryStatus.noMaterials,
+      origin: SummaryOrigin.sample,
     ),
   };
 
@@ -154,6 +197,24 @@ class NoaScenario {
       ),
     ],
     osLecture5.id: const [],
+    dsLecture5.id: [
+      CourseMaterial(
+        id: 'material-ds-5-slides',
+        lectureId: dsLecture5.id,
+        title: 'מצגת הרצאה 5',
+        url: 'https://moodle.example/mod/resource/view.php?id=5001',
+        updatedAt: at(-6, 21),
+      ),
+    ],
+    osLecture3.id: [
+      CourseMaterial(
+        id: 'material-os-3-slides',
+        lectureId: osLecture3.id,
+        title: 'מצגת הרצאה 3',
+        url: 'https://moodle.example/mod/resource/view.php?id=3001',
+        updatedAt: at(-8, 19),
+      ),
+    ],
   };
 
   // --- assignments --------------------------------------------------------------

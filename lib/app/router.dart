@@ -3,59 +3,69 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:ahead/app/app_scope.dart';
 import 'package:ahead/app/placeholder_screen.dart';
 import 'package:ahead/app/routes.dart';
 import 'package:ahead/app/shell_scaffold.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/widgets/widgets.dart';
+import 'package:ahead/data/app_dependencies.dart';
+import 'package:ahead/features/auth/auth_gate.dart';
+import 'package:ahead/features/auth/auth_routes.dart';
+import 'package:ahead/features/auth/sign_out_tile.dart';
+import 'package:ahead/features/my_day/my_day_routes.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
 const String kSampleCourseId = 'sample';
 
 /// Builds the app router. My Day (`/`) is home; every screen S-1…S-10 has a
-/// placeholder route. Real screens replace the placeholders feature by feature.
-GoRouter createAppRouter({String initialLocation = AppRoutes.myDay}) {
+/// route. Real screens replace the placeholders feature by feature: each
+/// feature exports a `List<GoRoute>` that is added here, under the right
+/// branch (Sprint 01 plan §3).
+///
+/// With [dependencies], M1 is on: S-1 is Maya's real sign-in/sign-up
+/// ([authRoutes]) and [authRedirect] keeps signed-out users on S-1.
+/// [authChanges] re-runs the redirect on sign-in/sign-out; the caller owns
+/// and disposes it. Without dependencies (shell tests) there is no gate and
+/// S-1 is a placeholder.
+GoRouter createAppRouter({
+  String initialLocation = AppRoutes.myDay,
+  AppDependencies? dependencies,
+  Listenable? authChanges,
+}) {
   return GoRouter(
     initialLocation: initialLocation,
+    refreshListenable: authChanges,
+    redirect: dependencies == null
+        ? null
+        : (context, state) => authRedirect(
+            signedIn: dependencies.auth.currentUser != null,
+            location: state.matchedLocation,
+          ),
     routes: [
-      GoRoute(
-        path: AppRoutes.signIn,
-        builder: (context, state) =>
-            _Placeholder(title: (l10n) => l10n.screenSignIn),
-      ),
+      if (dependencies != null)
+        ...authRoutes(dependencies)
+      else
+        GoRoute(
+          path: AppRoutes.signIn,
+          builder: (context, state) =>
+              _Placeholder(title: (l10n) => l10n.screenSignIn),
+        ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             ShellScaffold(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.myDay,
-                builder: (context, state) => const _MyDayPlaceholder(),
-                routes: [
-                  GoRoute(
-                    path: _child(AppRoutes.notifications),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenNotifications),
-                  ),
-                  GoRoute(
-                    path: _child(AppRoutes.summary),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenSummary),
-                  ),
-                  GoRoute(
-                    path: _child(AppRoutes.lectureMode),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenLectureMode),
-                  ),
-                  GoRoute(
-                    path: _child(AppRoutes.practice),
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenPractice),
-                  ),
-                ],
-              ),
-            ],
+            routes: dependencies != null
+                // D1: the real My Day; its repository comes from AppScope.
+                ? myDayRoutes(routes: _myDayChildren())
+                : [
+                    GoRoute(
+                      path: AppRoutes.myDay,
+                      builder: (context, state) => const _MyDayPlaceholder(),
+                      routes: _myDayChildren(),
+                    ),
+                  ],
           ),
           StatefulShellBranch(
             routes: [
@@ -110,6 +120,31 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.myDay}) {
     ],
   );
 }
+
+/// Screens opened from My Day (S-6…S-9), one tap each. Placeholders until
+/// their features land.
+List<RouteBase> _myDayChildren() => [
+  GoRoute(
+    path: _child(AppRoutes.notifications),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenNotifications),
+  ),
+  GoRoute(
+    path: _child(AppRoutes.summary),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenSummary),
+  ),
+  GoRoute(
+    path: _child(AppRoutes.lectureMode),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenLectureMode),
+  ),
+  GoRoute(
+    path: _child(AppRoutes.practice),
+    builder: (context, state) =>
+        _Placeholder(title: (l10n) => l10n.screenPractice),
+  ),
+];
 
 /// Turns an absolute child path ('/notifications') into the relative segment
 /// go_router expects under '/'.
@@ -190,6 +225,7 @@ class _MorePlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final dependencies = AppScope.maybeOf(context);
     return PlaceholderScreen(
       title: l10n.screenMore,
       children: [
@@ -198,12 +234,17 @@ class _MorePlaceholder extends StatelessWidget {
           title: l10n.screenSettings,
           onTap: () => context.go(AppRoutes.settings),
         ),
-        AheadListTile(
-          leadingIcon: Icons.login,
-          title: l10n.screenSignIn,
-          // The sign-in screen returns no result; nothing to await.
-          onTap: () => unawaited(context.push<void>(AppRoutes.signIn)),
-        ),
+        // M1: signed-in users sign out here; the auth gate then shows S-1.
+        // Without dependencies (bare shell) S-1 is a placeholder shortcut.
+        if (dependencies != null)
+          SignOutTile(auth: dependencies.auth)
+        else
+          AheadListTile(
+            leadingIcon: Icons.login,
+            title: l10n.screenSignIn,
+            // The sign-in screen returns no result; nothing to await.
+            onTap: () => unawaited(context.push<void>(AppRoutes.signIn)),
+          ),
       ],
     );
   }
