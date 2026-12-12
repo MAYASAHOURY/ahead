@@ -1,0 +1,6 @@
+# Test tags. Golden tests are tagged so they can be run or skipped as a group:
+#   flutter test --tags golden        # only goldens
+#   flutter test --exclude-tags golden
+tags:
+  golden:
+    description: Pixel comparisons against test/**/goldens/*.png.
