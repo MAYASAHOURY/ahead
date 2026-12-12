@@ -89,5 +89,16 @@
   "myDayNotifications": "{count, plural, =0{Notifications, none new} =1{Notifications, 1 new} other{Notifications, {count} new}}",
   "myDayNotificationsOffTitle": "Notifications are off",
   "myDayNotificationsOffBody": "You won't get reminders for deadlines and summaries. You can turn them on in the device settings.",
-  "myDayRefreshFailed": "No connection, so nothing was refreshed. Showing saved data."
+  "myDayRefreshFailed": "No connection, so nothing was refreshed. Showing saved data.",
+  "assignmentsDueOn": "Due {date}",
+  "assignmentsDaysLeft": "{days, plural, =0{Due today} =1{Due tomorrow} other{{days} days left}}",
+  "assignmentsOverdue": "Past due",
+  "assignmentsSubmitted": "Submitted",
+  "assignmentsMarkedSubmitted": "{title} marked as submitted",
+  "assignmentsUnmarked": "{title} unmarked",
+  "assignmentsUndo": "Undo",
+  "assignmentsSaveFailed": "Couldn't save. Please try again",
+  "assignmentsEmpty": "No assignments right now",
+  "assignmentsEmptyHelp": "Assignments from your courses will show up here.",
+  "assignmentsPersonalNote": "\"Submitted\" is a personal reminder in ahead only. ahead never submits anything to Moodle."
 }

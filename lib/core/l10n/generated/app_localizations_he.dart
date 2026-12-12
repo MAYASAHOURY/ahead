@@ -297,4 +297,53 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get myDayRefreshFailed =>
       'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.';
+
+  @override
+  String assignmentsDueOn(String date) {
+    return 'עד $date';
+  }
+
+  @override
+  String assignmentsDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'עוד $days ימים',
+      one: 'להגשה מחר',
+      zero: 'להגשה היום',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assignmentsOverdue => 'המועד עבר';
+
+  @override
+  String get assignmentsSubmitted => 'הוגשה';
+
+  @override
+  String assignmentsMarkedSubmitted(String title) {
+    return '$title סומנה כהוגשה';
+  }
+
+  @override
+  String assignmentsUnmarked(String title) {
+    return 'הסימון של $title בוטל';
+  }
+
+  @override
+  String get assignmentsUndo => 'ביטול';
+
+  @override
+  String get assignmentsSaveFailed => 'לא הצלחנו לשמור. כדאי לנסות שוב';
+
+  @override
+  String get assignmentsEmpty => 'אין מטלות כרגע';
+
+  @override
+  String get assignmentsEmptyHelp => 'כשיהיו מטלות בקורסים שלך, הן יופיעו כאן.';
+
+  @override
+  String get assignmentsPersonalNote =>
+      'הסימון \"הוגשה\" הוא תזכורת אישית ב-ahead בלבד. ahead לא מגישה דבר למודל.';
 }

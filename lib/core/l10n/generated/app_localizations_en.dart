@@ -301,4 +301,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get myDayRefreshFailed =>
       'No connection, so nothing was refreshed. Showing saved data.';
+
+  @override
+  String assignmentsDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String assignmentsDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: 'Due tomorrow',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assignmentsOverdue => 'Past due';
+
+  @override
+  String get assignmentsSubmitted => 'Submitted';
+
+  @override
+  String assignmentsMarkedSubmitted(String title) {
+    return '$title marked as submitted';
+  }
+
+  @override
+  String assignmentsUnmarked(String title) {
+    return '$title unmarked';
+  }
+
+  @override
+  String get assignmentsUndo => 'Undo';
+
+  @override
+  String get assignmentsSaveFailed => 'Couldn\'t save. Please try again';
+
+  @override
+  String get assignmentsEmpty => 'No assignments right now';
+
+  @override
+  String get assignmentsEmptyHelp =>
+      'Assignments from your courses will show up here.';
+
+  @override
+  String get assignmentsPersonalNote =>
+      '\"Submitted\" is a personal reminder in ahead only. ahead never submits anything to Moodle.';
 }

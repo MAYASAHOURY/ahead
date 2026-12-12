@@ -107,5 +107,20 @@
   "@myDayNotifications": {"description": "Bell button tooltip and screen-reader label.", "placeholders": {"count": {"type": "int"}}},
   "myDayNotificationsOffTitle": "התראות כבויות",
   "myDayNotificationsOffBody": "לא יגיעו תזכורות להגשות ולסיכומים. אפשר להפעיל אותן בהגדרות המכשיר.",
-  "myDayRefreshFailed": "אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים."
+  "myDayRefreshFailed": "אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.",
+  "assignmentsDueOn": "עד {date}",
+  "@assignmentsDueOn": {"description": "D2 Assignments (Dina, PRD D2). All assignments* keys belong to lib/features/assignments.", "placeholders": {"date": {"type": "String"}}},
+  "assignmentsDaysLeft": "{days, plural, =0{להגשה היום} =1{להגשה מחר} other{עוד {days} ימים}}",
+  "@assignmentsDaysLeft": {"placeholders": {"days": {"type": "int"}}},
+  "assignmentsOverdue": "המועד עבר",
+  "assignmentsSubmitted": "הוגשה",
+  "assignmentsMarkedSubmitted": "{title} סומנה כהוגשה",
+  "@assignmentsMarkedSubmitted": {"placeholders": {"title": {"type": "String"}}},
+  "assignmentsUnmarked": "הסימון של {title} בוטל",
+  "@assignmentsUnmarked": {"placeholders": {"title": {"type": "String"}}},
+  "assignmentsUndo": "ביטול",
+  "assignmentsSaveFailed": "לא הצלחנו לשמור. כדאי לנסות שוב",
+  "assignmentsEmpty": "אין מטלות כרגע",
+  "assignmentsEmptyHelp": "כשיהיו מטלות בקורסים שלך, הן יופיעו כאן.",
+  "assignmentsPersonalNote": "הסימון \"הוגשה\" הוא תזכורת אישית ב-ahead בלבד. ahead לא מגישה דבר למודל."
 }
