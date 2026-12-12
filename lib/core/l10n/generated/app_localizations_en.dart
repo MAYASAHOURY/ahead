@@ -12,6 +12,357 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'ahead';
 
   @override
+  String get authSignInTitle => 'Sign in';
+
+  @override
+  String get authSignUpTitle => 'Sign up';
+
+  @override
+  String get authWelcome => 'Welcome to ahead';
+
+  @override
+  String get authSignUpIntro =>
+      'Create an account and start preparing for lectures.';
+
+  @override
+  String get authNameLabel => 'Name';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authPasswordHint => 'At least 8 characters, a letter and a digit';
+
+  @override
+  String get authSignInAction => 'Sign in';
+
+  @override
+  String get authSignUpAction => 'Create account';
+
+  @override
+  String get authSigningIn => 'Signing in…';
+
+  @override
+  String get authSigningUp => 'Creating account…';
+
+  @override
+  String get authGoToSignUp => 'No account? Sign up';
+
+  @override
+  String get authGoToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get authSignOut => 'Sign out';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authDemoModeTitle => 'Demo mode';
+
+  @override
+  String get authDemoModeBody =>
+      'The account is kept only on this device until the app closes; this is not real secure authentication.';
+
+  @override
+  String get authNameInvalid => 'Enter a name of 2 to 50 characters';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authPasswordWeak =>
+      'The password needs at least 8 characters, a letter and a digit';
+
+  @override
+  String get authPasswordRequired => 'Enter your password';
+
+  @override
+  String get authPasswordsDontMatch => 'The passwords don\'t match';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'The email or password is incorrect';
+
+  @override
+  String get authErrorEmailInUse => 'An account with this email already exists';
+
+  @override
+  String get authErrorNetwork =>
+      'No internet connection. Check your connection and try again';
+
+  @override
+  String get authErrorUnavailable =>
+      'The service is unavailable right now. Try again in a moment';
+
+  @override
+  String get authErrorUnknown => 'Something went wrong. Try again';
+
+  @override
+  String get coursesConnectTitle => 'Connect Moodle';
+
+  @override
+  String get coursesConnectIntro =>
+      'Paste your personal Moodle token here. ahead only reads with it and never asks for your Moodle password.';
+
+  @override
+  String get coursesTokenLabel => 'Personal Moodle token';
+
+  @override
+  String get coursesShowToken => 'Show token';
+
+  @override
+  String get coursesHideToken => 'Hide token';
+
+  @override
+  String get coursesCheckToken => 'Check token';
+
+  @override
+  String get coursesCheckingToken => 'Checking the token…';
+
+  @override
+  String get coursesTokenRequired => 'Paste a token';
+
+  @override
+  String get coursesHelpTitle => 'How do I get a token?';
+
+  @override
+  String get coursesHelpSteps =>
+      '1. Open your college\'s Moodle site.\n2. Open the user menu → Preferences → Security keys.\n3. Copy the key of the app service (Moodle mobile web service).\n4. Paste it here. Never paste a password.';
+
+  @override
+  String coursesDemoBody(String okToken, String emptyToken) {
+    return 'There is no real Moodle connection. For the demo, type $okToken (two courses) or $emptyToken (no courses). Do not paste a real token.';
+  }
+
+  @override
+  String get coursesTokenInvalid => 'The token is not valid';
+
+  @override
+  String get coursesTokenInvalidHelp =>
+      'It may be wrong or expired. Copy it again from Moodle.';
+
+  @override
+  String get coursesNoActiveCourses => 'No active courses found';
+
+  @override
+  String get coursesNoActiveCoursesHelp =>
+      'The token is valid, but you have no active courses in Moodle right now.';
+
+  @override
+  String get coursesTryAgain => 'Try again';
+
+  @override
+  String get coursesChooseTitle => 'Which courses to import?';
+
+  @override
+  String get coursesChooseHelp =>
+      'Choose one or more courses; you can add more later.';
+
+  @override
+  String get coursesImportAction => 'Import courses';
+
+  @override
+  String get coursesImporting => 'Importing…';
+
+  @override
+  String get coursesMyCoursesTitle => 'My courses';
+
+  @override
+  String get coursesAddCourses => 'Add courses';
+
+  @override
+  String get coursesNotConnectedTitle => 'You haven\'t connected Moodle yet';
+
+  @override
+  String get coursesNotConnectedMessage =>
+      'Connect Moodle with a personal token and choose which courses to see here.';
+
+  @override
+  String get coursesConnectAction => 'Connect Moodle';
+
+  @override
+  String get coursesCoursePageTitle => 'Course page';
+
+  @override
+  String get coursesLecturesHeader => 'Lectures';
+
+  @override
+  String get coursesMaterialsHeader => 'Materials';
+
+  @override
+  String get coursesAssignmentsHeader => 'Assignments';
+
+  @override
+  String get coursesNoLectures => 'No lectures in this course yet.';
+
+  @override
+  String get coursesNoMaterials => 'No materials in this course yet.';
+
+  @override
+  String get coursesNoAssignments => 'No assignments in this course.';
+
+  @override
+  String get coursesSubmitted => 'Submitted';
+
+  @override
+  String get coursesCourseNotFoundTitle => 'Course not found';
+
+  @override
+  String get coursesCourseNotFoundMessage =>
+      'The course may not have been imported from Moodle, or Moodle was disconnected.';
+
+  @override
+  String get coursesErrorNetwork =>
+      'No internet connection. Check your connection and try again';
+
+  @override
+  String get coursesErrorUnavailable =>
+      'Moodle is unavailable right now. Try again in a moment';
+
+  @override
+  String get coursesErrorUnknown => 'Something went wrong. Try again';
+
+  @override
+  String coursesSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses selected',
+      one: '1 course selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coursesLectureTitle(int number, String topic) {
+    return 'Lecture $number · $topic';
+  }
+
+  @override
+  String coursesUpdatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String coursesDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get settingsTitle => 'Settings & privacy';
+
+  @override
+  String get settingsNotificationsHeader => 'Notifications';
+
+  @override
+  String get settingsNotifyAssignments => 'Assignments and deadlines';
+
+  @override
+  String get settingsNotifyAssignmentsHelp =>
+      'A reminder 48 hours before a deadline';
+
+  @override
+  String get settingsNotifySummaryReady => 'Summary ready before a lecture';
+
+  @override
+  String get settingsNotifySummaryReadyHelp =>
+      'When the next lecture\'s summary is ready';
+
+  @override
+  String get settingsNotifyMoodleChanges => 'Moodle changes';
+
+  @override
+  String get settingsNotifyMoodleChangesHelp => 'For example, a moved deadline';
+
+  @override
+  String get settingsNotificationsNote =>
+      'In demo mode your choices are saved, but no notifications are sent yet.';
+
+  @override
+  String get settingsSaveFailed => 'Couldn\'t save. Try again';
+
+  @override
+  String get settingsConnectionsHeader => 'Connections';
+
+  @override
+  String get settingsMoodle => 'Moodle';
+
+  @override
+  String get settingsNotConnected => 'Not connected';
+
+  @override
+  String get settingsDisconnect => 'Disconnect';
+
+  @override
+  String get settingsConnectMoodle => 'Connect Moodle';
+
+  @override
+  String get settingsDisconnectTitle => 'Disconnect Moodle?';
+
+  @override
+  String get settingsDisconnectBody =>
+      'Courses imported from Moodle will be removed from ahead. You can reconnect at any time.';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsDisconnectFailed => 'Disconnecting failed. Try again';
+
+  @override
+  String get settingsAccountHeader => 'Account';
+
+  @override
+  String get settingsDeleteAll => 'Delete all data';
+
+  @override
+  String get settingsDeleteAllSubtitle => 'Account, connections and marks';
+
+  @override
+  String get settingsDeleteExplain =>
+      'Your account, the Moodle connection, imported courses and \"submitted\" marks will be deleted. This cannot be undone.';
+
+  @override
+  String get settingsDeleteDemoBody =>
+      'In demo mode only this session\'s demo data on this device is deleted. There is no server, so nothing is deleted from a server.';
+
+  @override
+  String get settingsDeleteWord => 'delete';
+
+  @override
+  String get settingsDeleteAction => 'Delete permanently';
+
+  @override
+  String get settingsDeleting => 'Deleting…';
+
+  @override
+  String get settingsDeleteOffline =>
+      'No internet connection, so nothing was deleted. You can try again when the connection is back.';
+
+  @override
+  String get settingsDeleteFailed => 'Deleting failed. Try again.';
+
+  @override
+  String settingsConnectedSince(String time) {
+    return 'Connected · last updated $time';
+  }
+
+  @override
+  String settingsDeleteConfirmLabel(String word) {
+    return 'To confirm, type $word';
+  }
+
+  @override
   String get navHome => 'Home';
 
   @override
