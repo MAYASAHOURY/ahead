@@ -9,7 +9,7 @@ Course project, Kinneret College (Smart Mobile App Development with AI). **Team:
 | # | Feature | Responsible | Feature PRD (Hebrew) | Pull requests |
 |---|---|---|---|---|
 | M1 | Sign-up, sign-in, sign-out and auth gate | **Maya Sahoury** | [M1](docs/features/M1-authentication.md) | [#34](https://github.com/MAYASAHOURY/ahead/pull/34), [#42](https://github.com/MAYASAHOURY/ahead/pull/42) |
-| M2 | Moodle connection (demo), my courses, course page | **Maya Sahoury** | [M2](docs/features/M2-moodle-courses.md) | [#36](https://github.com/MAYASAHOURY/ahead/pull/36) |
+| M2 | Moodle connection (demo), my courses, course page | **Maya Sahoury** | [M2](docs/features/M2-moodle-courses.md) | [#36](https://github.com/MAYASAHOURY/ahead/pull/36), [#42](https://github.com/MAYASAHOURY/ahead/pull/42) |
 | M3 | Settings and privacy: notification switches, disconnect, delete all data | **Maya Sahoury** | [M3](docs/features/M3-settings-privacy.md) | [#37](https://github.com/MAYASAHOURY/ahead/pull/37), [#42](https://github.com/MAYASAHOURY/ahead/pull/42) |
 | D1 | "My Day" dashboard | **Dina Nash** | [D1](docs/features/D1-my-day.md) | [#39](https://github.com/MAYASAHOURY/ahead/pull/39) |
 | D2 | Assignments: list, mark as submitted, undo | **Dina Nash** | [D2](docs/features/D2-assignments.md) | [#40](https://github.com/MAYASAHOURY/ahead/pull/40) |
