@@ -1,4 +1,5 @@
 import 'package:ahead/data/fake/fake_store.dart';
+import 'package:ahead/data/fake/fake_assignments_repository.dart';
 import 'package:ahead/data/fake/noa_scenario.dart';
 import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
@@ -112,11 +113,12 @@ class FakeMyDayRepository implements MyDayRepository {
       summaryStatus: summaries[lecture.id]?.status ?? SummaryStatus.preparing,
     );
 
-    AssignmentItem item(Assignment assignment) => AssignmentItem(
-      assignment: assignment,
-      courseName: NoaScenario.courseName(assignment.courseId),
-      submitted: submitted?.call(assignment.id) ?? false,
-    );
+    // Same items as the Assignments fake, incl. the moved deadline (v0.2).
+    final items = {
+      for (final i in noaAssignmentItems(s, submitted: submitted))
+        i.assignment.id: i,
+    };
+    AssignmentItem item(Assignment assignment) => items[assignment.id]!;
 
     if (emptyDay) {
       return MyDay(
@@ -147,8 +149,11 @@ class FakeMyDayRepository implements MyDayRepository {
             .where((a) => a.dueAt.isAfter(now) && !a.dueAt.isAfter(weekEnd))
             .toList()
           ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
-    final allDue = s.assignments.where((a) => a.dueAt.isAfter(now)).toList()
-      ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
+    final allDue =
+        s.assignments
+            .where((a) => a.dueAt.isAfter(now) && !item(a).submitted)
+            .toList()
+          ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
     final unread = s.notifications.where((n) => !n.read).toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 

@@ -69,8 +69,8 @@ void main() {
         final snapshot = await settled(courses.watchCoursePage('course-ds'));
         final page = (snapshot as Ready<CoursePage>).data;
         expect(page.course.name, 'מבני נתונים');
-        expect(page.lectures.map((l) => l.number), [6, 7]);
-        expect(page.materials, hasLength(2));
+        expect(page.lectures.map((l) => l.number), [5, 6, 7]);
+        expect(page.materials, hasLength(3));
         expect(page.assignments.map((a) => a.assignment.title), [
           'מטלה 2',
           'פרויקט סופי',
