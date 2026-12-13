@@ -108,6 +108,157 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorUnknown => 'Something went wrong. Try again';
 
   @override
+  String get coursesConnectTitle => 'Connect Moodle';
+
+  @override
+  String get coursesConnectIntro =>
+      'Paste your personal Moodle token here. ahead only reads with it and never asks for your Moodle password.';
+
+  @override
+  String get coursesTokenLabel => 'Personal Moodle token';
+
+  @override
+  String get coursesShowToken => 'Show token';
+
+  @override
+  String get coursesHideToken => 'Hide token';
+
+  @override
+  String get coursesCheckToken => 'Check token';
+
+  @override
+  String get coursesCheckingToken => 'Checking the token…';
+
+  @override
+  String get coursesTokenRequired => 'Paste a token';
+
+  @override
+  String get coursesHelpTitle => 'How do I get a token?';
+
+  @override
+  String get coursesHelpSteps =>
+      '1. Open your college\'s Moodle site.\n2. Open the user menu → Preferences → Security keys.\n3. Copy the key of the app service (Moodle mobile web service).\n4. Paste it here. Never paste a password.';
+
+  @override
+  String coursesDemoBody(String okToken, String emptyToken) {
+    return 'There is no real Moodle connection. For the demo, type $okToken (two courses) or $emptyToken (no courses). Do not paste a real token.';
+  }
+
+  @override
+  String get coursesTokenInvalid => 'The token is not valid';
+
+  @override
+  String get coursesTokenInvalidHelp =>
+      'It may be wrong or expired. Copy it again from Moodle.';
+
+  @override
+  String get coursesNoActiveCourses => 'No active courses found';
+
+  @override
+  String get coursesNoActiveCoursesHelp =>
+      'The token is valid, but you have no active courses in Moodle right now.';
+
+  @override
+  String get coursesTryAgain => 'Try again';
+
+  @override
+  String get coursesChooseTitle => 'Which courses to import?';
+
+  @override
+  String get coursesChooseHelp =>
+      'Choose one or more courses; you can add more later.';
+
+  @override
+  String get coursesImportAction => 'Import courses';
+
+  @override
+  String get coursesImporting => 'Importing…';
+
+  @override
+  String get coursesMyCoursesTitle => 'My courses';
+
+  @override
+  String get coursesAddCourses => 'Add courses';
+
+  @override
+  String get coursesNotConnectedTitle => 'You haven\'t connected Moodle yet';
+
+  @override
+  String get coursesNotConnectedMessage =>
+      'Connect Moodle with a personal token and choose which courses to see here.';
+
+  @override
+  String get coursesConnectAction => 'Connect Moodle';
+
+  @override
+  String get coursesCoursePageTitle => 'Course page';
+
+  @override
+  String get coursesLecturesHeader => 'Lectures';
+
+  @override
+  String get coursesMaterialsHeader => 'Materials';
+
+  @override
+  String get coursesAssignmentsHeader => 'Assignments';
+
+  @override
+  String get coursesNoLectures => 'No lectures in this course yet.';
+
+  @override
+  String get coursesNoMaterials => 'No materials in this course yet.';
+
+  @override
+  String get coursesNoAssignments => 'No assignments in this course.';
+
+  @override
+  String get coursesSubmitted => 'Submitted';
+
+  @override
+  String get coursesCourseNotFoundTitle => 'Course not found';
+
+  @override
+  String get coursesCourseNotFoundMessage =>
+      'The course may not have been imported from Moodle, or Moodle was disconnected.';
+
+  @override
+  String get coursesErrorNetwork =>
+      'No internet connection. Check your connection and try again';
+
+  @override
+  String get coursesErrorUnavailable =>
+      'Moodle is unavailable right now. Try again in a moment';
+
+  @override
+  String get coursesErrorUnknown => 'Something went wrong. Try again';
+
+  @override
+  String coursesSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses selected',
+      one: '1 course selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coursesLectureTitle(int number, String topic) {
+    return 'Lecture $number · $topic';
+  }
+
+  @override
+  String coursesUpdatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String coursesDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
   String get navHome => 'Home';
 
   @override

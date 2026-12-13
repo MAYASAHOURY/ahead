@@ -284,6 +284,258 @@ abstract class AppLocalizations {
   /// **'משהו השתבש. כדאי לנסות שוב'**
   String get authErrorUnknown;
 
+  /// M2 Moodle connection and courses (Maya, PRD M2). All courses* keys belong to lib/features/courses.
+  ///
+  /// In he, this message translates to:
+  /// **'חיבור למודל'**
+  String get coursesConnectTitle;
+
+  /// No description provided for @coursesConnectIntro.
+  ///
+  /// In he, this message translates to:
+  /// **'מדביקים כאן את הטוקן האישי שלך ממודל. ahead קוראת ממנו בלבד, ולעולם לא מבקשת את סיסמת המודל.'**
+  String get coursesConnectIntro;
+
+  /// No description provided for @coursesTokenLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'טוקן אישי של מודל'**
+  String get coursesTokenLabel;
+
+  /// No description provided for @coursesShowToken.
+  ///
+  /// In he, this message translates to:
+  /// **'הצגת הטוקן'**
+  String get coursesShowToken;
+
+  /// No description provided for @coursesHideToken.
+  ///
+  /// In he, this message translates to:
+  /// **'הסתרת הטוקן'**
+  String get coursesHideToken;
+
+  /// No description provided for @coursesCheckToken.
+  ///
+  /// In he, this message translates to:
+  /// **'בדיקת הטוקן'**
+  String get coursesCheckToken;
+
+  /// No description provided for @coursesCheckingToken.
+  ///
+  /// In he, this message translates to:
+  /// **'בודקים את הטוקן…'**
+  String get coursesCheckingToken;
+
+  /// No description provided for @coursesTokenRequired.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להדביק טוקן'**
+  String get coursesTokenRequired;
+
+  /// No description provided for @coursesHelpTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'איך משיגים טוקן?'**
+  String get coursesHelpTitle;
+
+  /// No description provided for @coursesHelpSteps.
+  ///
+  /// In he, this message translates to:
+  /// **'1. נכנסים לאתר המודל של המכללה.\n2. פותחים את תפריט המשתמש ← העדפות ← מפתחות אבטחה.\n3. מעתיקים את המפתח של שירות האפליקציה (Moodle mobile web service).\n4. מדביקים אותו כאן. לא מדביקים סיסמה.'**
+  String get coursesHelpSteps;
+
+  /// okToken/emptyToken are the demo Moodle tokens, passed wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור אמיתי למודל. להדגמה מקלידים {okToken} (שני קורסים) או {emptyToken} (בלי קורסים). לא להדביק טוקן אמיתי.'**
+  String coursesDemoBody(String okToken, String emptyToken);
+
+  /// No description provided for @coursesTokenInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'הטוקן לא תקין'**
+  String get coursesTokenInvalid;
+
+  /// No description provided for @coursesTokenInvalidHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'ייתכן שהוא שגוי או שפג תוקפו. אפשר להעתיק אותו שוב ממודל.'**
+  String get coursesTokenInvalidHelp;
+
+  /// No description provided for @coursesNoActiveCourses.
+  ///
+  /// In he, this message translates to:
+  /// **'לא נמצאו קורסים פעילים'**
+  String get coursesNoActiveCourses;
+
+  /// No description provided for @coursesNoActiveCoursesHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'הטוקן תקין, אבל אין לך כרגע קורסים פעילים במודל.'**
+  String get coursesNoActiveCoursesHelp;
+
+  /// No description provided for @coursesTryAgain.
+  ///
+  /// In he, this message translates to:
+  /// **'לנסות שוב'**
+  String get coursesTryAgain;
+
+  /// No description provided for @coursesChooseTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אילו קורסים לייבא?'**
+  String get coursesChooseTitle;
+
+  /// No description provided for @coursesChooseHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לבחור קורס אחד או יותר, ולהוסיף עוד בהמשך.'**
+  String get coursesChooseHelp;
+
+  /// No description provided for @coursesImportAction.
+  ///
+  /// In he, this message translates to:
+  /// **'ייבוא קורסים'**
+  String get coursesImportAction;
+
+  /// No description provided for @coursesImporting.
+  ///
+  /// In he, this message translates to:
+  /// **'מייבאים…'**
+  String get coursesImporting;
+
+  /// No description provided for @coursesMyCoursesTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הקורסים שלי'**
+  String get coursesMyCoursesTitle;
+
+  /// No description provided for @coursesAddCourses.
+  ///
+  /// In he, this message translates to:
+  /// **'הוספת קורסים'**
+  String get coursesAddCourses;
+
+  /// No description provided for @coursesNotConnectedTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'עוד לא חיברת את מודל'**
+  String get coursesNotConnectedTitle;
+
+  /// No description provided for @coursesNotConnectedMessage.
+  ///
+  /// In he, this message translates to:
+  /// **'מחברים את מודל עם טוקן אישי ובוחרים אילו קורסים לראות כאן.'**
+  String get coursesNotConnectedMessage;
+
+  /// No description provided for @coursesConnectAction.
+  ///
+  /// In he, this message translates to:
+  /// **'חיבור למודל'**
+  String get coursesConnectAction;
+
+  /// No description provided for @coursesCoursePageTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'דף קורס'**
+  String get coursesCoursePageTitle;
+
+  /// No description provided for @coursesLecturesHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאות'**
+  String get coursesLecturesHeader;
+
+  /// No description provided for @coursesMaterialsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'חומרים'**
+  String get coursesMaterialsHeader;
+
+  /// No description provided for @coursesAssignmentsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'מטלות'**
+  String get coursesAssignmentsHeader;
+
+  /// No description provided for @coursesNoLectures.
+  ///
+  /// In he, this message translates to:
+  /// **'אין עדיין הרצאות בקורס הזה.'**
+  String get coursesNoLectures;
+
+  /// No description provided for @coursesNoMaterials.
+  ///
+  /// In he, this message translates to:
+  /// **'אין עדיין חומרים בקורס הזה.'**
+  String get coursesNoMaterials;
+
+  /// No description provided for @coursesNoAssignments.
+  ///
+  /// In he, this message translates to:
+  /// **'אין מטלות בקורס הזה.'**
+  String get coursesNoAssignments;
+
+  /// No description provided for @coursesSubmitted.
+  ///
+  /// In he, this message translates to:
+  /// **'הוגש'**
+  String get coursesSubmitted;
+
+  /// No description provided for @coursesCourseNotFoundTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הקורס לא נמצא'**
+  String get coursesCourseNotFoundTitle;
+
+  /// No description provided for @coursesCourseNotFoundMessage.
+  ///
+  /// In he, this message translates to:
+  /// **'אולי הקורס לא יובא ממודל, או שהחיבור למודל נותק.'**
+  String get coursesCourseNotFoundMessage;
+
+  /// No description provided for @coursesErrorNetwork.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב'**
+  String get coursesErrorNetwork;
+
+  /// No description provided for @coursesErrorUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'מודל לא זמין כרגע. כדאי לנסות שוב בעוד רגע'**
+  String get coursesErrorUnavailable;
+
+  /// No description provided for @coursesErrorUnknown.
+  ///
+  /// In he, this message translates to:
+  /// **'משהו השתבש. כדאי לנסות שוב'**
+  String get coursesErrorUnknown;
+
+  /// No description provided for @coursesSelectedCount.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =1{נבחר קורס אחד} other{נבחרו {count} קורסים}}'**
+  String coursesSelectedCount(int count);
+
+  /// No description provided for @coursesLectureTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String coursesLectureTitle(int number, String topic);
+
+  /// No description provided for @coursesUpdatedOn.
+  ///
+  /// In he, this message translates to:
+  /// **'עודכן ב-{date}'**
+  String coursesUpdatedOn(String date);
+
+  /// No description provided for @coursesDueOn.
+  ///
+  /// In he, this message translates to:
+  /// **'להגשה עד {date}'**
+  String coursesDueOn(String date);
+
   /// Bottom navigation tab: My Day (S-2).
   ///
   /// In he, this message translates to:
