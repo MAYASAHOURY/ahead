@@ -1,31 +1,30 @@
 # Code owners for ahead. Authoritative description: docs/OWNERSHIP.md
 # NOTE: GitHub Free doesn't enforce CODEOWNERS on private repositories; it takes
 # effect automatically if the repo moves to GitHub Pro/Team.
-# TODO(Maya): replace @DINA_GITHUB with Dina Nash's GitHub username once she
-# accepts the invitation, then uncomment her lines.
+# Dina Nash = @DeenaNash93 (collaborator, Write role).
 
 # Default: repository owner
 *                                   @MAYASAHOURY
 
 # Dina: Flutter UI, navigation, design system, dashboard, calendar, course and lecture UI
-# /lib/app/                         @DINA_GITHUB
-# /lib/core/theme/                  @DINA_GITHUB
-# /lib/core/widgets/                @DINA_GITHUB
-# /lib/core/l10n/                   @DINA_GITHUB @MAYASAHOURY
-# /lib/features/                    @DINA_GITHUB
+/lib/app/                         @DeenaNash93
+/lib/core/theme/                  @DeenaNash93
+/lib/core/widgets/                @DeenaNash93
+/lib/core/l10n/                   @DeenaNash93 @MAYASAHOURY
+/lib/features/                    @DeenaNash93
 
 # Contract: Maya owns, Dina must review
-# /lib/domain/                      @MAYASAHOURY @DINA_GITHUB
-# /test/fakes/                      @MAYASAHOURY @DINA_GITHUB
-# /docs/api/                        @MAYASAHOURY @DINA_GITHUB
+/lib/domain/                      @MAYASAHOURY @DeenaNash93
+/test/fakes/                      @MAYASAHOURY @DeenaNash93
+/docs/api/                        @MAYASAHOURY @DeenaNash93
 
 # Shared process + requirements: both
-# /docs/PRD.md                      @MAYASAHOURY @DINA_GITHUB
-# /docs/prd/                        @MAYASAHOURY @DINA_GITHUB
-# /docs/ROADMAP.md                  @MAYASAHOURY @DINA_GITHUB
-# /scripts/github/backlog.json      @MAYASAHOURY @DINA_GITHUB
-# /CLAUDE.md                        @MAYASAHOURY @DINA_GITHUB
-# /pubspec.yaml                     @MAYASAHOURY @DINA_GITHUB
+/docs/PRD.md                      @MAYASAHOURY @DeenaNash93
+/docs/prd/                        @MAYASAHOURY @DeenaNash93
+/docs/ROADMAP.md                  @MAYASAHOURY @DeenaNash93
+/scripts/github/backlog.json      @MAYASAHOURY @DeenaNash93
+/CLAUDE.md                        @MAYASAHOURY @DeenaNash93
+/pubspec.yaml                     @MAYASAHOURY @DeenaNash93
 
 # Maya: security, auth, backend, database, integrations, AI infra, CI
 /lib/data/                          @MAYASAHOURY
