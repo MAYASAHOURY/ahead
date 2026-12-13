@@ -12,8 +12,13 @@ abstract final class AppRoutes {
   /// S-6 Notifications (1 tap from My Day).
   static const notifications = '/notifications';
 
-  /// S-7 Pre-lecture summary (1 tap from My Day).
+  /// S-7 Pre-lecture summary (1 tap from My Day). Without a lecture id this
+  /// is only the placeholder of the bare shell (no dependencies).
   static const summary = '/summary';
+
+  /// S-7 for [lectureId] (D3). Full screen above the tab shell: open it with
+  /// `push`, so "back" returns to the tab it was opened from.
+  static String lectureSummary(String lectureId) => '$summary/$lectureId';
 
   /// S-8 Lecture mode (1 tap from My Day).
   static const lectureMode = '/lecture-mode';
