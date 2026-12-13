@@ -20,6 +20,9 @@ import 'package:ahead/features/auth/sign_up_screen.dart';
 /// )
 /// ```
 /// and `SignOutTile(auth: deps.auth)` in the More tab.
+///
+/// Sign-up sits under sign-in, so Back (system or app bar) returns to sign-in
+/// instead of closing the app.
 List<GoRoute> authRoutes(AppDependencies deps) => [
   GoRoute(
     path: AppRoutes.signIn,
@@ -27,12 +30,14 @@ List<GoRoute> authRoutes(AppDependencies deps) => [
       auth: deps.auth,
       onGoToSignUp: () => context.go(signUpPath),
     ),
-  ),
-  GoRoute(
-    path: signUpPath,
-    builder: (context, state) => SignUpScreen(
-      auth: deps.auth,
-      onGoToSignIn: () => context.go(AppRoutes.signIn),
-    ),
+    routes: [
+      GoRoute(
+        path: signUpSegment,
+        builder: (context, state) => SignUpScreen(
+          auth: deps.auth,
+          onGoToSignIn: () => context.go(AppRoutes.signIn),
+        ),
+      ),
+    ],
   ),
 ];
