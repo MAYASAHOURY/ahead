@@ -536,6 +536,192 @@ abstract class AppLocalizations {
   /// **'להגשה עד {date}'**
   String coursesDueOn(String date);
 
+  /// M3 settings and privacy (Maya, PRD M3). All settings* keys belong to lib/features/settings.
+  ///
+  /// In he, this message translates to:
+  /// **'הגדרות ופרטיות'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsNotificationsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'התראות'**
+  String get settingsNotificationsHeader;
+
+  /// No description provided for @settingsNotifyAssignments.
+  ///
+  /// In he, this message translates to:
+  /// **'מטלות ומועדי הגשה'**
+  String get settingsNotifyAssignments;
+
+  /// No description provided for @settingsNotifyAssignmentsHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'תזכורת 48 שעות לפני מועד ההגשה'**
+  String get settingsNotifyAssignmentsHelp;
+
+  /// No description provided for @settingsNotifySummaryReady.
+  ///
+  /// In he, this message translates to:
+  /// **'סיכום מוכן לפני הרצאה'**
+  String get settingsNotifySummaryReady;
+
+  /// No description provided for @settingsNotifySummaryReadyHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'כשהסיכום של ההרצאה הבאה מוכן'**
+  String get settingsNotifySummaryReadyHelp;
+
+  /// No description provided for @settingsNotifyMoodleChanges.
+  ///
+  /// In he, this message translates to:
+  /// **'שינויים במודל'**
+  String get settingsNotifyMoodleChanges;
+
+  /// No description provided for @settingsNotifyMoodleChangesHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'למשל מועד הגשה שהשתנה'**
+  String get settingsNotifyMoodleChangesHelp;
+
+  /// No description provided for @settingsNotificationsNote.
+  ///
+  /// In he, this message translates to:
+  /// **'במצב הדגמה ההעדפות נשמרות, אבל עוד לא נשלחות התראות.'**
+  String get settingsNotificationsNote;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לשמור. כדאי לנסות שוב'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @settingsConnectionsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'חיבורים'**
+  String get settingsConnectionsHeader;
+
+  /// No description provided for @settingsMoodle.
+  ///
+  /// In he, this message translates to:
+  /// **'מודל'**
+  String get settingsMoodle;
+
+  /// No description provided for @settingsNotConnected.
+  ///
+  /// In he, this message translates to:
+  /// **'לא מחובר'**
+  String get settingsNotConnected;
+
+  /// No description provided for @settingsDisconnect.
+  ///
+  /// In he, this message translates to:
+  /// **'ניתוק'**
+  String get settingsDisconnect;
+
+  /// No description provided for @settingsConnectMoodle.
+  ///
+  /// In he, this message translates to:
+  /// **'חיבור למודל'**
+  String get settingsConnectMoodle;
+
+  /// No description provided for @settingsDisconnectTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'לנתק את מודל?'**
+  String get settingsDisconnectTitle;
+
+  /// No description provided for @settingsDisconnectBody.
+  ///
+  /// In he, this message translates to:
+  /// **'הקורסים שיובאו ממודל יוסרו מ-ahead. אפשר לחבר שוב בכל זמן.'**
+  String get settingsDisconnectBody;
+
+  /// No description provided for @settingsCancel.
+  ///
+  /// In he, this message translates to:
+  /// **'ביטול'**
+  String get settingsCancel;
+
+  /// No description provided for @settingsDisconnectFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'הניתוק לא הצליח. כדאי לנסות שוב'**
+  String get settingsDisconnectFailed;
+
+  /// No description provided for @settingsAccountHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'חשבון'**
+  String get settingsAccountHeader;
+
+  /// No description provided for @settingsDeleteAll.
+  ///
+  /// In he, this message translates to:
+  /// **'מחיקת כל הנתונים'**
+  String get settingsDeleteAll;
+
+  /// No description provided for @settingsDeleteAllSubtitle.
+  ///
+  /// In he, this message translates to:
+  /// **'החשבון, החיבורים והסימונים'**
+  String get settingsDeleteAllSubtitle;
+
+  /// No description provided for @settingsDeleteExplain.
+  ///
+  /// In he, this message translates to:
+  /// **'יימחקו החשבון, החיבור למודל, הקורסים שיובאו וסימוני \"הוגש\". אי אפשר לבטל את המחיקה.'**
+  String get settingsDeleteExplain;
+
+  /// No description provided for @settingsDeleteDemoBody.
+  ///
+  /// In he, this message translates to:
+  /// **'במצב הדגמה נמחקים רק נתוני ההדגמה של ההפעלה הזו במכשיר. אין שרת, ולכן אין כאן מחיקה משרת.'**
+  String get settingsDeleteDemoBody;
+
+  /// No description provided for @settingsDeleteWord.
+  ///
+  /// In he, this message translates to:
+  /// **'מחק'**
+  String get settingsDeleteWord;
+
+  /// No description provided for @settingsDeleteAction.
+  ///
+  /// In he, this message translates to:
+  /// **'מחיקה לצמיתות'**
+  String get settingsDeleteAction;
+
+  /// No description provided for @settingsDeleting.
+  ///
+  /// In he, this message translates to:
+  /// **'מוחקים…'**
+  String get settingsDeleting;
+
+  /// No description provided for @settingsDeleteOffline.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור לאינטרנט, ולכן שום דבר לא נמחק. אפשר לנסות שוב כשהחיבור יחזור.'**
+  String get settingsDeleteOffline;
+
+  /// No description provided for @settingsDeleteFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'המחיקה לא הצליחה. כדאי לנסות שוב.'**
+  String get settingsDeleteFailed;
+
+  /// No description provided for @settingsConnectedSince.
+  ///
+  /// In he, this message translates to:
+  /// **'מחובר · עודכן לאחרונה {time}'**
+  String settingsConnectedSince(String time);
+
+  /// No description provided for @settingsDeleteConfirmLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'כדי לאשר, מקלידים {word}'**
+  String settingsDeleteConfirmLabel(String word);
+
   /// Bottom navigation tab: My Day (S-2).
   ///
   /// In he, this message translates to:

@@ -259,6 +259,110 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsTitle => 'Settings & privacy';
+
+  @override
+  String get settingsNotificationsHeader => 'Notifications';
+
+  @override
+  String get settingsNotifyAssignments => 'Assignments and deadlines';
+
+  @override
+  String get settingsNotifyAssignmentsHelp =>
+      'A reminder 48 hours before a deadline';
+
+  @override
+  String get settingsNotifySummaryReady => 'Summary ready before a lecture';
+
+  @override
+  String get settingsNotifySummaryReadyHelp =>
+      'When the next lecture\'s summary is ready';
+
+  @override
+  String get settingsNotifyMoodleChanges => 'Moodle changes';
+
+  @override
+  String get settingsNotifyMoodleChangesHelp => 'For example, a moved deadline';
+
+  @override
+  String get settingsNotificationsNote =>
+      'In demo mode your choices are saved, but no notifications are sent yet.';
+
+  @override
+  String get settingsSaveFailed => 'Couldn\'t save. Try again';
+
+  @override
+  String get settingsConnectionsHeader => 'Connections';
+
+  @override
+  String get settingsMoodle => 'Moodle';
+
+  @override
+  String get settingsNotConnected => 'Not connected';
+
+  @override
+  String get settingsDisconnect => 'Disconnect';
+
+  @override
+  String get settingsConnectMoodle => 'Connect Moodle';
+
+  @override
+  String get settingsDisconnectTitle => 'Disconnect Moodle?';
+
+  @override
+  String get settingsDisconnectBody =>
+      'Courses imported from Moodle will be removed from ahead. You can reconnect at any time.';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsDisconnectFailed => 'Disconnecting failed. Try again';
+
+  @override
+  String get settingsAccountHeader => 'Account';
+
+  @override
+  String get settingsDeleteAll => 'Delete all data';
+
+  @override
+  String get settingsDeleteAllSubtitle => 'Account, connections and marks';
+
+  @override
+  String get settingsDeleteExplain =>
+      'Your account, the Moodle connection, imported courses and \"submitted\" marks will be deleted. This cannot be undone.';
+
+  @override
+  String get settingsDeleteDemoBody =>
+      'In demo mode only this session\'s demo data on this device is deleted. There is no server, so nothing is deleted from a server.';
+
+  @override
+  String get settingsDeleteWord => 'delete';
+
+  @override
+  String get settingsDeleteAction => 'Delete permanently';
+
+  @override
+  String get settingsDeleting => 'Deleting…';
+
+  @override
+  String get settingsDeleteOffline =>
+      'No internet connection, so nothing was deleted. You can try again when the connection is back.';
+
+  @override
+  String get settingsDeleteFailed => 'Deleting failed. Try again.';
+
+  @override
+  String settingsConnectedSince(String time) {
+    return 'Connected · last updated $time';
+  }
+
+  @override
+  String settingsDeleteConfirmLabel(String word) {
+    return 'To confirm, type $word';
+  }
+
+  @override
   String get navHome => 'Home';
 
   @override
