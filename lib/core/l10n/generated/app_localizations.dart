@@ -104,6 +104,186 @@ abstract class AppLocalizations {
   /// **'ahead'**
   String get appTitle;
 
+  /// M1 authentication (Maya, PRD M1). All auth* keys belong to lib/features/auth.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get authSignInTitle;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'הרשמה'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In he, this message translates to:
+  /// **'ברוכים הבאים ל-ahead'**
+  String get authWelcome;
+
+  /// No description provided for @authSignUpIntro.
+  ///
+  /// In he, this message translates to:
+  /// **'יוצרים חשבון ומתחילים להתכונן להרצאות.'**
+  String get authSignUpIntro;
+
+  /// No description provided for @authNameLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'שם'**
+  String get authNameLabel;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'אימייל'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'סיסמה'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'אימות סיסמה'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In he, this message translates to:
+  /// **'לפחות 8 תווים, אות וספרה'**
+  String get authPasswordHint;
+
+  /// No description provided for @authSignInAction.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get authSignInAction;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In he, this message translates to:
+  /// **'יצירת חשבון'**
+  String get authSignUpAction;
+
+  /// No description provided for @authSigningIn.
+  ///
+  /// In he, this message translates to:
+  /// **'מתבצעת כניסה…'**
+  String get authSigningIn;
+
+  /// No description provided for @authSigningUp.
+  ///
+  /// In he, this message translates to:
+  /// **'יוצרים חשבון…'**
+  String get authSigningUp;
+
+  /// No description provided for @authGoToSignUp.
+  ///
+  /// In he, this message translates to:
+  /// **'אין לך חשבון? להרשמה'**
+  String get authGoToSignUp;
+
+  /// No description provided for @authGoToSignIn.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר יש לך חשבון? לכניסה'**
+  String get authGoToSignIn;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In he, this message translates to:
+  /// **'יציאה מהחשבון'**
+  String get authSignOut;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In he, this message translates to:
+  /// **'הצגת הסיסמה'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In he, this message translates to:
+  /// **'הסתרת הסיסמה'**
+  String get authHidePassword;
+
+  /// No description provided for @authDemoModeTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב הדגמה'**
+  String get authDemoModeTitle;
+
+  /// No description provided for @authDemoModeBody.
+  ///
+  /// In he, this message translates to:
+  /// **'החשבון נשמר רק במכשיר עד סגירת האפליקציה, ואין כאן אימות מאובטח אמיתי.'**
+  String get authDemoModeBody;
+
+  /// No description provided for @authNameInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך למלא שם בין 2 ל-50 תווים'**
+  String get authNameInvalid;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להזין כתובת אימייל תקינה'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authPasswordWeak.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיסמה צריכה לכלול לפחות 8 תווים, אות וספרה'**
+  String get authPasswordWeak;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להזין סיסמה'**
+  String get authPasswordRequired;
+
+  /// No description provided for @authPasswordsDontMatch.
+  ///
+  /// In he, this message translates to:
+  /// **'הסיסמאות לא תואמות'**
+  String get authPasswordsDontMatch;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In he, this message translates to:
+  /// **'האימייל או הסיסמה שגויים'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר קיים חשבון עם האימייל הזה'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In he, this message translates to:
+  /// **'אין חיבור לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'השירות לא זמין כרגע. כדאי לנסות שוב בעוד רגע'**
+  String get authErrorUnavailable;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In he, this message translates to:
+  /// **'משהו השתבש. כדאי לנסות שוב'**
+  String get authErrorUnknown;
+
   /// Bottom navigation tab: My Day (S-2).
   ///
   /// In he, this message translates to:
