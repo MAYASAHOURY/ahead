@@ -12,11 +12,15 @@ class CoursePageScreen extends StatefulWidget {
   const CoursePageScreen({
     required this.courses,
     required this.courseId,
+    this.onOpenLecture,
     super.key,
   });
 
   final CoursesRepository courses;
   final String courseId;
+
+  /// Opens a lecture's summary (D3) by lecture id. Null: lectures are text.
+  final ValueChanged<String>? onOpenLecture;
 
   @override
   State<CoursePageScreen> createState() => _CoursePageScreenState();
@@ -72,6 +76,7 @@ class _CoursePageScreenState extends State<CoursePageScreen> {
   Widget _page(BuildContext context, CoursePage page, SyncInfo sync) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
+    final onOpenLecture = widget.onOpenLecture;
     Widget none(String text) => Padding(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: tokens.spaceMd,
@@ -95,6 +100,7 @@ class _CoursePageScreenState extends State<CoursePageScreen> {
               context,
             ).coursesLectureTitle(l.number, l.topic),
             subtitle: formatDateTime(context, l.start),
+            onTap: onOpenLecture == null ? null : () => onOpenLecture(l.id),
           ),
         AheadSectionHeader(
           title: AppLocalizations.of(context).coursesMaterialsHeader,
