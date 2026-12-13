@@ -35,7 +35,7 @@ Android and iOS are the product targets. The browser build is only for previewin
 
 1. **Sign up** with any made-up name, an address such as `noa@example.com` and a made-up password (8+ characters, a letter and a digit).
 2. **My Day** opens with today's lectures and this week's assignments.
-3. **קורסים → חיבור למודל**: enter the demo token `noa-ok`, choose courses, import, open a course. (`noa-empty` shows "no active courses"; anything else is rejected.)
+3. **קורסים → חיבור למודל**: enter the demo token `noa-ok`, choose courses, import, open a course and tap a lecture to see its summary. (`noa-empty` shows "no active courses"; anything else is rejected.)
 4. **בית**: open lecture 6 to read its summary and rate it.
 5. **מטלות**: mark an assignment as submitted, then undo.
 6. **עוד → הגדרות ופרטיות**: switch a notification type off, disconnect Moodle, then delete all data by typing `מחק`. You are back at sign-in.
