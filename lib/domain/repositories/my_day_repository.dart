@@ -12,6 +12,8 @@ import 'package:ahead/domain/models/my_day.dart';
 /// * [Ready] whose `MyDay.isEmptyDay` is true: show "אין היום הרצאות. המטלה
 ///   הבאה: …" (US-2 edge case), never an empty screen.
 /// * [Failed]: no connection and nothing cached.
+/// * **Never [Empty]** (v0.2): an empty day is [Ready] with
+///   `MyDay.isEmptyDay == true`, so the UI can still show the next assignment.
 abstract interface class MyDayRepository {
   /// Emits the current state immediately on listen, then every change
   /// (hourly sync, pull-to-refresh, notification read, …).

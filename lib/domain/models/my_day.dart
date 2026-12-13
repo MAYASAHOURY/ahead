@@ -90,10 +90,13 @@ final class MyDay {
   /// Today's lectures in time order.
   final List<LectureCard> todayLectures;
 
-  /// Not-submitted assignments due within the next 7 days, by due date.
+  /// Assignments due within the next 7 days, by due date, **including** ones
+  /// the student marked submitted (`submitted: true`), so the UI can show
+  /// them as done.
   final List<AssignmentItem> upcomingAssignments;
 
-  /// The nearest not-submitted assignment even if it's more than 7 days away,
+  /// The nearest assignment that is **not** marked submitted, even if it's
+  /// more than 7 days away,
   /// for the empty-day message "אין היום הרצאות. המטלה הבאה: …" (US-2 edge).
   final AssignmentItem? nextAssignment;
 
