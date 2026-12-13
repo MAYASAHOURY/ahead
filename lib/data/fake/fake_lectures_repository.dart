@@ -1,5 +1,6 @@
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/data/fake/noa_scenario.dart';
+import 'package:ahead/data/fake/per_account.dart';
 import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
 import 'package:ahead/domain/core/snapshot.dart';
@@ -12,15 +13,20 @@ class FakeLecturesRepository implements LecturesRepository {
   FakeLecturesRepository({
     DateTime Function()? clock,
     Duration latency = Duration.zero,
-  }) : _store = FakeStore(clock: clock, latency: latency) {
+    String? Function()? accountId,
+  }) : _store = FakeStore(clock: clock, latency: latency),
+       _ratings = PerAccount(() => <String, Rating>{}, accountId: accountId) {
     final scenario = NoaScenario(_store.clock());
     _lectures = {for (final l in scenario.lectures) l.id: l};
-    _summaries = Map.of(scenario.summaries);
+    _summaries = scenario.summaries;
     _materials = scenario.materials;
     _syncedAt = _store.clock();
   }
 
   final FakeStore _store;
+
+  /// Summary id → the account's 👍/👎 (FR-18).
+  final PerAccount<Map<String, Rating>> _ratings;
   late final Map<String, Lecture> _lectures;
   late final Map<String, LectureSummary> _summaries;
   late final Map<String, List<CourseMaterial>> _materials;
@@ -46,7 +52,10 @@ class FakeLecturesRepository implements LecturesRepository {
         final summary = _summaries[lectureId];
         return summary == null
             ? const Failed(DomainError(DomainErrorKind.notFound))
-            : Ready(summary, sync: _sync);
+            : Ready(
+                summary.copyWith(myRating: _ratings.current[summary.id]),
+                sync: _sync,
+              );
       });
 
   @override
@@ -62,15 +71,18 @@ class FakeLecturesRepository implements LecturesRepository {
   @override
   Future<Result<void>> rateSummary(String summaryId, Rating rating) async {
     await _store.delay();
-    final entry = _summaries.entries
-        .where((e) => e.value.id == summaryId)
-        .firstOrNull;
-    if (entry == null) {
+    if (!_summaries.values.any((s) => s.id == summaryId)) {
       return Err(_notFound.error);
     }
-    _summaries[entry.key] = entry.value.copyWith(myRating: rating);
+    _ratings.current[summaryId] = rating;
     _store.notify();
     return const Ok(null);
+  }
+
+  /// Clears the account's ratings (used by the fake "delete all data").
+  void clearAll() {
+    _ratings.clearCurrent();
+    _store.notify();
   }
 
   Future<void> dispose() => _store.dispose();

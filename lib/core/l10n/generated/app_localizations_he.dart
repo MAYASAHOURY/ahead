@@ -209,7 +209,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get coursesNoAssignments => 'אין מטלות בקורס הזה.';
 
   @override
-  String get coursesSubmitted => 'הוגש';
+  String get coursesSubmitted => 'הוגשה';
 
   @override
   String get coursesCourseNotFoundTitle => 'הקורס לא נמצא';
@@ -325,7 +325,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get settingsDeleteExplain =>
-      'יימחקו החשבון, החיבור למודל, הקורסים שיובאו וסימוני \"הוגש\". אי אפשר לבטל את המחיקה.';
+      'יימחקו החשבון, החיבור למודל, הקורסים שיובאו, סימוני \"הוגשה\" ודירוגי הסיכומים. אי אפשר לבטל את המחיקה.';
 
   @override
   String get settingsDeleteDemoBody =>
