@@ -109,7 +109,7 @@
 |---|---|---|
 | <img src="M2-screenshots/m2-04-choose-courses.png" width="200" alt="בחירת קורסים"> | <img src="M2-screenshots/m2-05-my-courses.png" width="200" alt="הקורסים שלי"> | <img src="M2-screenshots/m2-06-course-page.png" width="200" alt="דף קורס"> |
 
- כולם בתוך לשונית "קורסים", ודף קורס נמצא 2 הקשות מ"היום שלי" (NFR-12).
+כל המסכים נמצאים בתוך לשונית "קורסים", ודף קורס נמצא 2 הקשות מ"היום שלי" (NFR-12).
 
 ## 7. מצב הדגמה: מה אמיתי ומה לא
 - אין חיבור אמיתי למודל. `FakeConnectionsRepository` מקבל רק **טוקני הדגמה**: `noa-ok` (שני קורסים) ו-`noa-empty` (בלי קורסים פעילים). כל קלט אחר נחשב "טוקן לא תקין".
