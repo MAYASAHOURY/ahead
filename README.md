@@ -15,7 +15,7 @@ Course project, Kinneret College (Smart Mobile App Development with AI). **Team:
 | D2 | Assignments: list, mark as submitted, undo | **Dina Nash** | [D2](docs/features/D2-assignments.md) | [#40](https://github.com/MAYASAHOURY/ahead/pull/40) |
 | D3 | Lecture preparation: summary before the lecture, rating | **Dina Nash** | [D3](docs/features/D3-lecture-prep.md) | [#41](https://github.com/MAYASAHOURY/ahead/pull/41) |
 
-Shared foundation: data contract and demo data (Maya, [#2](https://github.com/MAYASAHOURY/ahead/pull/2), [#35](https://github.com/MAYASAHOURY/ahead/pull/35)); app shell, theme, navigation and wiring (Dina, [#27](https://github.com/MAYASAHOURY/ahead/pull/27), [#38](https://github.com/MAYASAHOURY/ahead/pull/38)). The whole-product PRD is [`docs/prd/Ahead_PRD_v1.0.pdf`](docs/prd/Ahead_PRD_v1.0.pdf).
+Shared foundation: data contract and demo data (Maya, [#2](https://github.com/MAYASAHOURY/ahead/pull/2), [#35](https://github.com/MAYASAHOURY/ahead/pull/35)); app shell, theme, navigation and wiring (Dina, [#27](https://github.com/MAYASAHOURY/ahead/pull/27), [#38](https://github.com/MAYASAHOURY/ahead/pull/38), [#45](https://github.com/MAYASAHOURY/ahead/pull/45)). The whole-product PRD is [`docs/prd/Ahead_PRD_v1.0.pdf`](docs/prd/Ahead_PRD_v1.0.pdf).
 
 ## Run it
 
