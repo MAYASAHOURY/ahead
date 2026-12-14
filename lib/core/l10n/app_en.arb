@@ -103,7 +103,7 @@
   "settingsAccountHeader": "Account",
   "settingsDeleteAll": "Delete all data",
   "settingsDeleteAllSubtitle": "Account, connections and marks",
-  "settingsDeleteExplain": "Your account, the Moodle connection, imported courses and \"submitted\" marks will be deleted. This cannot be undone.",
+  "settingsDeleteExplain": "Your account, the Moodle connection, imported courses, \"submitted\" marks and summary ratings will be deleted. This cannot be undone.",
   "settingsDeleteDemoBody": "In demo mode only this session's demo data on this device is deleted. There is no server, so nothing is deleted from a server.",
   "settingsDeleteWord": "delete",
   "settingsDeleteAction": "Delete permanently",

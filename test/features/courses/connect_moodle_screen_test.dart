@@ -112,6 +112,8 @@ void main() {
       );
       expect(input().obscureText, isTrue);
       expect(input().textDirection, TextDirection.ltr);
+      // Never offered to the phone's password manager.
+      expect(input().autofillHints, isNull);
       await tapVisible(tester, find.byTooltip(he.coursesShowToken));
       await tester.pump();
       expect(input().obscureText, isFalse);

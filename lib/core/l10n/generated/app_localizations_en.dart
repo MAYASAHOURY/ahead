@@ -330,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDeleteExplain =>
-      'Your account, the Moodle connection, imported courses and \"submitted\" marks will be deleted. This cannot be undone.';
+      'Your account, the Moodle connection, imported courses, \"submitted\" marks and summary ratings will be deleted. This cannot be undone.';
 
   @override
   String get settingsDeleteDemoBody =>
