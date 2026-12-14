@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -39,6 +41,9 @@ List<GoRoute> coursesRoutes(AppDependencies deps) => [
           key: ValueKey(state.pathParameters['courseId']),
           courses: deps.courses,
           courseId: state.pathParameters['courseId']!,
+          // Pushed above the tabs, so Back returns to this course.
+          onOpenLecture: (id) =>
+              unawaited(context.push<void>(AppRoutes.lectureSummary(id))),
         ),
       ),
     ],
