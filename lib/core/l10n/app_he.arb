@@ -142,6 +142,9 @@
 
   "placeholderTitle": "המסך בבנייה",
   "placeholderMessage": "התוכן של המסך הזה יתווסף בהמשך.",
+  "plannedTitle": "מתוכנן לספרינט הבא",
+  "@plannedTitle": {"description": "App shell (Dina): screens that are not in the Sprint 01 demo (calendar, notifications, S-8, S-9)."},
+  "plannedMessage": "המסך הזה עוד לא זמין בגרסת ההדגמה. הוא מתוכנן לספרינט הבא.",
   "homeShortcutsHeader": "מעבר מהיר למסכים",
   "sampleCourse": "קורס לדוגמה",
   "@sampleCourse": {"description": "Placeholder course in the courses tab until real data exists."},

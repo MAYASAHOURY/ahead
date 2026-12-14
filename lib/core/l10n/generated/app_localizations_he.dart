@@ -415,6 +415,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get placeholderMessage => 'התוכן של המסך הזה יתווסף בהמשך.';
 
   @override
+  String get plannedTitle => 'מתוכנן לספרינט הבא';
+
+  @override
+  String get plannedMessage =>
+      'המסך הזה עוד לא זמין בגרסת ההדגמה. הוא מתוכנן לספרינט הבא.';
+
+  @override
   String get homeShortcutsHeader => 'מעבר מהיר למסכים';
 
   @override
