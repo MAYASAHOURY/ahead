@@ -30,6 +30,10 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
   /// id is here its checkbox is disabled, so a double tap sends one request.
   final Map<String, bool> _saving = {};
 
+  /// This screen's own SnackBar host: its messages belong to S-5 and don't
+  /// follow the student to other tabs or screens (Maya's review on #40).
+  final GlobalKey<ScaffoldMessengerState> _messenger = GlobalKey();
+
   DateTime _now() => (widget.clock ?? DateTime.now)();
 
   void _retry() =>
@@ -61,13 +65,18 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
     if (!mounted) return;
     setState(() => _saving.remove(id));
     final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    final messenger = _messenger.currentState;
+    if (messenger == null) return;
+    messenger.hideCurrentSnackBar();
     switch (result) {
       case Ok():
         if (!offerUndo) return;
         final title = item.assignment.title;
         messenger.showSnackBar(
           SnackBar(
+            // With an action, a SnackBar stays until dismissed by default;
+            // "ביטול" is offered only for the SnackBar's normal duration.
+            persist: false,
             content: Text(
               submitted
                   ? l10n.assignmentsMarkedSubmitted(title)
@@ -90,22 +99,25 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.screenAssignments)),
-      body: SafeArea(
-        child: StreamBuilder<Snapshot<List<AssignmentItem>>>(
-          stream: _stream,
-          builder: (context, snap) =>
-              switch (snap.data ?? const Loading<List<AssignmentItem>>()) {
-                Loading() => const AheadLoadingState(),
-                Empty() => AheadEmptyState(
-                  icon: Icons.assignment_turned_in_outlined,
-                  title: l10n.assignmentsEmpty,
-                  message: l10n.assignmentsEmptyHelp,
-                ),
-                Failed() => AheadErrorState(onRetry: _retry),
-                Ready(:final data, :final sync) => _list(context, data, sync),
-              },
+    return ScaffoldMessenger(
+      key: _messenger,
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.screenAssignments)),
+        body: SafeArea(
+          child: StreamBuilder<Snapshot<List<AssignmentItem>>>(
+            stream: _stream,
+            builder: (context, snap) =>
+                switch (snap.data ?? const Loading<List<AssignmentItem>>()) {
+                  Loading() => const AheadLoadingState(),
+                  Empty() => AheadEmptyState(
+                    icon: Icons.assignment_turned_in_outlined,
+                    title: l10n.assignmentsEmpty,
+                    message: l10n.assignmentsEmptyHelp,
+                  ),
+                  Failed() => AheadErrorState(onRetry: _retry),
+                  Ready(:final data, :final sync) => _list(context, data, sync),
+                },
+          ),
         ),
       ),
     );

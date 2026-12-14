@@ -29,6 +29,33 @@ void main() {
     expect(find.byType(AssignmentRow), findsNWidgets(3));
   });
 
+  testWidgets('the "ביטול" SnackBar stays on S-5: not on other tabs', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(tab(he.navAssignments));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(AssignmentRow, 'מטלה 2'),
+        matching: find.byType(Checkbox),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(he.assignmentsUndo), findsOneWidget);
+
+    // Switching tabs leaves the message behind.
+    await tester.tap(tab(he.navHome));
+    await tester.pumpAndSettle();
+    expect(find.text(he.assignmentsUndo), findsNothing);
+
+    // Back on S-5 after its duration: it has closed.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(tab(he.navAssignments));
+    await tester.pumpAndSettle();
+    expect(find.text(he.assignmentsUndo), findsNothing);
+  });
+
   testWidgets('1 tap: "לכל המטלות" on My Day opens it too', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text(he.myDayAllAssignments));

@@ -214,6 +214,20 @@ void main() {
   });
 
   group('Mark submitted and undo (US-D2-2, FR-13), Hebrew RTL', () {
+    // Maya's review on #40: with an action, the SnackBar used to stay open.
+    testWidgets('the "ביטול" SnackBar goes away by itself', (tester) async {
+      final deps = demo();
+      await pumpAssignments(tester, deps.assignments);
+      await tester.tap(checkboxOf('מטלה 2'));
+      await tester.pumpAndSettle();
+      expect(find.text(he.assignmentsUndo), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.text(he.assignmentsUndo), findsNothing);
+      expect(isChecked(tester, 'מטלה 2'), isTrue);
+    });
+
     testWidgets('mark → "הוגשה", stays in the list, SnackBar with "ביטול"', (
       tester,
     ) async {
