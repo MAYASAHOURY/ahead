@@ -1,5 +1,6 @@
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/data/fake/noa_scenario.dart';
+import 'package:ahead/data/fake/per_account.dart';
 import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
 import 'package:ahead/domain/core/snapshot.dart';
@@ -21,39 +22,42 @@ class FakeConnectionsRepository implements ConnectionsRepository {
     Duration latency = Duration.zero,
     this.calendarConsentGiven = true,
     FakeStore? store,
+    String? Function()? accountId,
   }) : _ownsStore = store == null,
-       _store = store ?? FakeStore(clock: clock, latency: latency);
+       _store = store ?? FakeStore(clock: clock, latency: latency),
+       _account = PerAccount(_MoodleState.new, accountId: accountId);
 
   static const String validDemoInput = 'noa-ok';
   static const String noCoursesDemoInput = 'noa-empty';
 
   final FakeStore _store;
   final bool _ownsStore;
-  final Map<ConnectionType, Connection> _connections = {};
-  List<MoodleCourseOption>? _offered;
-  List<String> _importedCourseIds = const [];
+  final PerAccount<_MoodleState> _account;
+
+  _MoodleState get _state => _account.current;
 
   /// False simulates the user cancelling the calendar consent screen.
   final bool calendarConsentGiven;
 
   /// Moodle course ids the student imported (for tests and demos).
-  List<String> get importedCourseIds => List.unmodifiable(_importedCourseIds);
+  List<String> get importedCourseIds =>
+      List.unmodifiable(_state.importedCourseIds);
 
   /// True while Moodle is connected (read by the other fakes).
-  bool get isMoodleConnected => _connections.containsKey(ConnectionType.moodle);
+  bool get isMoodleConnected =>
+      _state.connections.containsKey(ConnectionType.moodle);
 
-  /// Removes every connection at once (used by the fake "delete all data").
+  /// Removes every connection of the account (used by the fake "delete all
+  /// data").
   void clearAll() {
-    _connections.clear();
-    _offered = null;
-    _importedCourseIds = const [];
+    _account.clearCurrent();
     _store.notify();
   }
 
   @override
   Stream<Snapshot<List<Connection>>> watchConnections() => _store.watch(() {
     final sync = SyncInfo(lastUpdated: _store.clock());
-    final list = _connections.values.toList(growable: false);
+    final list = _state.connections.values.toList(growable: false);
     return list.isEmpty ? Empty(sync: sync) : Ready(list, sync: sync);
   });
 
@@ -66,13 +70,13 @@ class FakeConnectionsRepository implements ConnectionsRepository {
           for (final c in NoaScenario.courses)
             MoodleCourseOption(moodleId: c.moodleId, name: c.name),
         ];
-        _offered = options;
+        _state.offered = options;
         return Ok(options);
       case noCoursesDemoInput:
-        _offered = const [];
+        _state.offered = const [];
         return const Ok([]);
       default:
-        _offered = null;
+        _state.offered = null;
         return const Err(DomainError(DomainErrorKind.invalidMoodleToken));
     }
   }
@@ -80,7 +84,7 @@ class FakeConnectionsRepository implements ConnectionsRepository {
   @override
   Future<Result<void>> importCourses(List<String> moodleCourseIds) async {
     await _store.delay();
-    final offered = _offered;
+    final offered = _state.offered;
     if (offered == null) {
       return const Err(DomainError(DomainErrorKind.invalidMoodleToken));
     }
@@ -88,7 +92,7 @@ class FakeConnectionsRepository implements ConnectionsRepository {
     if (!moodleCourseIds.every(allowed.contains)) {
       return const Err(DomainError(DomainErrorKind.permissionDenied));
     }
-    _importedCourseIds = List.of(moodleCourseIds);
+    _state.importedCourseIds = List.of(moodleCourseIds);
     _upsert(ConnectionType.moodle);
     return const Ok(null);
   }
@@ -106,10 +110,10 @@ class FakeConnectionsRepository implements ConnectionsRepository {
   @override
   Future<Result<void>> disconnect(ConnectionType type) async {
     await _store.delay();
-    _connections.remove(type);
+    _state.connections.remove(type);
     if (type == ConnectionType.moodle) {
-      _offered = null;
-      _importedCourseIds = const [];
+      _state.offered = null;
+      _state.importedCourseIds = const [];
     }
     _store.notify();
     return const Ok(null);
@@ -120,7 +124,7 @@ class FakeConnectionsRepository implements ConnectionsRepository {
   }
 
   void _upsert(ConnectionType type) {
-    _connections[type] = Connection(
+    _state.connections[type] = Connection(
       id: 'connection-${type.name}',
       userId: NoaScenario.userId,
       type: type,
@@ -129,4 +133,13 @@ class FakeConnectionsRepository implements ConnectionsRepository {
     );
     _store.notify();
   }
+}
+
+/// One account's connections.
+class _MoodleState {
+  final Map<ConnectionType, Connection> connections = {};
+
+  /// The courses offered by the last accepted token. Never the token itself.
+  List<MoodleCourseOption>? offered;
+  List<String> importedCourseIds = const [];
 }

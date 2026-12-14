@@ -5,8 +5,11 @@ import 'package:flutter/foundation.dart';
 import 'package:ahead/app/routes.dart';
 import 'package:ahead/domain/domain.dart';
 
-/// Path of the S-1 sign-up screen (outside the tab shell, like sign-in).
-const String signUpPath = '/sign-up';
+/// Relative path of the S-1 sign-up screen, a child of sign-in.
+const String signUpSegment = 'sign-up';
+
+/// Full path of the S-1 sign-up screen (outside the tab shell, like sign-in).
+const String signUpPath = '${AppRoutes.signIn}/$signUpSegment';
 
 /// The auth gate (PRD M1 US-M1-3), as a pure decision for go_router's
 /// `redirect`: signed-out users may only see sign-in and sign-up; signed-in

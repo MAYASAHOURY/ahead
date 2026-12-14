@@ -126,6 +126,25 @@ void main() {
       expect(find.text(he.settingsNotConnected), findsOneWidget);
     });
 
+    testWidgets('disconnect error: Moodle stays connected and it says so', (
+      tester,
+    ) async {
+      connections = _FailingDisconnect();
+      settings = FakeSettingsRepository(auth: auth, connections: connections);
+      await tester.runAsync(() async {
+        await signIn();
+        await connectMoodle();
+      });
+      await pumpSettings(tester);
+      await tapVisible(tester, find.text(he.settingsDisconnect));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(he.settingsDisconnect).last);
+      await tester.pumpAndSettle();
+      expect(find.text(he.settingsDisconnectFailed), findsOneWidget);
+      expect(connections.isMoodleConnected, isTrue);
+      expect(find.textContaining('מחובר ·'), findsOneWidget);
+    });
+
     testWidgets('account: sign-out and the delete entry point', (tester) async {
       await tester.runAsync(signIn);
       await pumpSettings(tester);
@@ -240,4 +259,11 @@ class AheadButtonState {
   final WidgetTester tester;
   final Finder finder;
   bool get enabled => tester.widget<ButtonStyleButton>(finder).enabled;
+}
+
+/// Moodle can't be disconnected now (no network).
+class _FailingDisconnect extends FakeConnectionsRepository {
+  @override
+  Future<Result<void>> disconnect(ConnectionType type) async =>
+      const Err(DomainError(DomainErrorKind.network));
 }

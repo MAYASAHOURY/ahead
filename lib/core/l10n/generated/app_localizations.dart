@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @coursesSubmitted.
   ///
   /// In he, this message translates to:
-  /// **'הוגש'**
+  /// **'הוגשה'**
   String get coursesSubmitted;
 
   /// No description provided for @coursesCourseNotFoundTitle.
@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDeleteExplain.
   ///
   /// In he, this message translates to:
-  /// **'יימחקו החשבון, החיבור למודל, הקורסים שיובאו וסימוני \"הוגש\". אי אפשר לבטל את המחיקה.'**
+  /// **'יימחקו החשבון, החיבור למודל, הקורסים שיובאו, סימוני \"הוגשה\" ודירוגי הסיכומים. אי אפשר לבטל את המחיקה.'**
   String get settingsDeleteExplain;
 
   /// No description provided for @settingsDeleteDemoBody.
