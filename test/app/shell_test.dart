@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ahead/app/app.dart';
+import 'package:ahead/app/planned_screen.dart';
 import 'package:ahead/app/routes.dart';
 
 import '../helpers/pump_he.dart';
@@ -41,6 +42,9 @@ class _TooltipTap extends _Tap {
   @override
   Finder get finder => find.byTooltip(tooltip);
 }
+
+/// Screens outside the Sprint 01 demo: they say "planned for next sprint".
+const _planned = {'S-3', 'S-6', 'S-8', 'S-9'};
 
 /// Every PRD screen: how to reach it from My Day, and its title.
 const _screens = <({String id, String title, List<_Tap> taps})>[
@@ -130,6 +134,10 @@ void main() {
             await tester.pumpAndSettle();
           }
           expect(_screenTitle(screen.title), findsOneWidget);
+          expect(
+            find.byType(PlannedScreen),
+            _planned.contains(screen.id) ? findsOneWidget : findsNothing,
+          );
         },
       );
     }

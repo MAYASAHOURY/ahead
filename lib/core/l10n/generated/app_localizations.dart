@@ -836,6 +836,18 @@ abstract class AppLocalizations {
   /// **'התוכן של המסך הזה יתווסף בהמשך.'**
   String get placeholderMessage;
 
+  /// App shell (Dina): screens that are not in the Sprint 01 demo (calendar, notifications, S-8, S-9).
+  ///
+  /// In he, this message translates to:
+  /// **'מתוכנן לספרינט הבא'**
+  String get plannedTitle;
+
+  /// No description provided for @plannedMessage.
+  ///
+  /// In he, this message translates to:
+  /// **'המסך הזה עוד לא זמין בגרסת ההדגמה. הוא מתוכנן לספרינט הבא.'**
+  String get plannedMessage;
+
   /// No description provided for @homeShortcutsHeader.
   ///
   /// In he, this message translates to:

@@ -421,6 +421,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This screen\'s content will be added later.';
 
   @override
+  String get plannedTitle => 'Planned for the next sprint';
+
+  @override
+  String get plannedMessage =>
+      'This screen isn\'t available in the demo yet. It\'s planned for the next sprint.';
+
+  @override
   String get homeShortcutsHeader => 'Quick access to screens';
 
   @override
