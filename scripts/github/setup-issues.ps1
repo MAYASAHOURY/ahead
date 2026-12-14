@@ -25,6 +25,16 @@ $ErrorActionPreference = 'Stop'
 $gh = (Get-Command gh -ErrorAction SilentlyContinue).Source
 if (-not $gh) { $gh = 'C:\Program Files\GitHub CLI\gh.exe' }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+
+# Runs gh and STOPS on any failure. PowerShell 5.1 doesn't stop on a native command's
+# non-zero exit code, so without this a failed create could be skipped silently.
+function Invoke-Gh {
+  $out = & $gh @args
+  if ($LASTEXITCODE -ne 0) {
+    throw "gh $($args[0]) $($args[1]) failed (exit code $LASTEXITCODE). Nothing after this point was created; fix the error and re-run (existing items are skipped)."
+  }
+  return $out
+}
 $data = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'backlog.json'), $utf8) | ConvertFrom-Json
 $repo = $data.repo
 $mayaLogin = $data.people.maya.login
@@ -39,18 +49,18 @@ $weekList = @($data.weeks | Where-Object { $Weeks.Count -eq 0 -or $Weeks -contai
 Write-Host "`n== Labels ($($data.labels.Count))"
 foreach ($l in $data.labels) {
   Write-Host "  label    $($l.name)"
-  if ($Apply) { & $gh label create $l.name --repo $repo --color $l.color --description $l.description --force | Out-Null }
+  if ($Apply) { Invoke-Gh label create $l.name --repo $repo --color $l.color --description $l.description --force | Out-Null }
 }
 
 # --- milestones (one per Friday) ------------------------------------------------------
 Write-Host "`n== Milestones ($($weekList.Count))"
-$existingMs = @(& $gh api "repos/$repo/milestones?state=all&per_page=100" --jq '.[].title')
+$existingMs = @(Invoke-Gh api "repos/$repo/milestones?state=all&per_page=100" --jq '.[].title')
 foreach ($w in $weekList) {
   $t = MilestoneTitle $w
   if ($existingMs -contains $t) { Write-Host "  exists   $t"; continue }
   Write-Host "  create   $t"
   if ($Apply) {
-    & $gh api -X POST "repos/$repo/milestones" -f "title=$t" -f "due_on=$($w.friday)T21:00:00Z" `
+    Invoke-Gh api -X POST "repos/$repo/milestones" -f "title=$t" -f "due_on=$($w.friday)T21:00:00Z" `
       -f "description=Friday delivery: one Maya feature + one Dina feature, each tested, reviewed and merged." | Out-Null
   }
 }
@@ -58,7 +68,7 @@ foreach ($w in $weekList) {
 # --- issues ---------------------------------------------------------------------------
 $issues = @($data.issues | Where-Object { $Weeks.Count -eq 0 -or $Weeks -contains [int]$_.week })
 Write-Host "`n== Issues ($($issues.Count))"
-$existingIssues = @(& $gh issue list --repo $repo --state all --limit 500 --json title --jq '.[].title')
+$existingIssues = @(Invoke-Gh issue list --repo $repo --state all --limit 500 --json title --jq '.[].title')
 $tmp = Join-Path ([IO.Path]::GetTempPath()) 'ahead-issue-body.md'
 
 foreach ($i in $issues) {
@@ -111,7 +121,8 @@ Tested (``flutter analyze``, ``flutter test``, ``scripts/security-scan.ps1`` / C
   $ghArgs = @('issue', 'create', '--repo', $repo, '--title', $title, '--body-file', $tmp, '--milestone', $ms)
   foreach ($lb in $labels) { $ghArgs += @('--label', $lb) }
   if ($assignee) { $ghArgs += @('--assignee', $assignee) }
-  & $gh @ghArgs | Out-Null
+  $url = Invoke-Gh @ghArgs
+  Write-Host "           created: $url" -ForegroundColor Green
 }
 if (Test-Path $tmp) { Remove-Item $tmp }
 Write-Host "`nDone ($mode)." -ForegroundColor Cyan
