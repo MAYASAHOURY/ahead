@@ -1,6 +1,7 @@
 import 'package:ahead/data/fake/fake_assignments_repository.dart';
 import 'package:ahead/data/fake/fake_auth_repository.dart';
 import 'package:ahead/data/fake/fake_connections_repository.dart';
+import 'package:ahead/data/fake/fake_lectures_repository.dart';
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
@@ -11,7 +12,7 @@ import 'package:ahead/domain/repositories/settings_repository.dart';
 /// Fake [SettingsRepository] (FR-15, FR-17, US-7).
 ///
 /// **Demo only:** [deleteAllData] clears the in-memory demo data of this app
-/// session (account, connections, marks). There is no server, so the PRD's
+/// session (account, connections, marks, ratings). There is no server, so the PRD's
 /// server-side deletion and its 24-hour guarantee (NFR-6) are **not**
 /// implemented here.
 class FakeSettingsRepository implements SettingsRepository {
@@ -19,6 +20,7 @@ class FakeSettingsRepository implements SettingsRepository {
     required this.auth,
     this.connections,
     this.assignments,
+    this.lectures,
     this.offline = false,
     DateTime Function()? clock,
     Duration latency = Duration.zero,
@@ -29,6 +31,7 @@ class FakeSettingsRepository implements SettingsRepository {
   final FakeAuthRepository auth;
   final FakeConnectionsRepository? connections;
   final FakeAssignmentsRepository? assignments;
+  final FakeLecturesRepository? lectures;
 
   /// Simulates no connection (US-7 error: deletion can't complete now).
   bool offline;
@@ -66,6 +69,7 @@ class FakeSettingsRepository implements SettingsRepository {
     if (offline) return const Err(DomainError(DomainErrorKind.network));
     connections?.clearAll();
     assignments?.clearAll();
+    lectures?.clearAll();
     await auth.deleteCurrentAccount();
     _store.notify();
     return const Ok(null);

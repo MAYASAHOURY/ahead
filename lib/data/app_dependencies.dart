@@ -29,8 +29,21 @@ class AppDependencies {
   }) {
     final store = FakeStore(clock: clock, latency: latency);
     final auth = FakeAuthRepository(latency: latency);
-    final connections = FakeConnectionsRepository(store: store);
-    final assignments = FakeAssignmentsRepository(store: store);
+    // Connections, marks and ratings belong to the signed-in account.
+    String? accountId() => auth.currentUser?.id;
+    final connections = FakeConnectionsRepository(
+      store: store,
+      accountId: accountId,
+    );
+    final assignments = FakeAssignmentsRepository(
+      store: store,
+      accountId: accountId,
+    );
+    final lectures = FakeLecturesRepository(
+      clock: clock,
+      latency: latency,
+      accountId: accountId,
+    );
     return AppDependencies(
       auth: auth,
       connections: connections,
@@ -43,12 +56,13 @@ class AppDependencies {
         store: store,
         submitted: assignments.isSubmitted,
       ),
-      lectures: FakeLecturesRepository(clock: clock, latency: latency),
+      lectures: lectures,
       assignments: assignments,
       settings: FakeSettingsRepository(
         auth: auth,
         connections: connections,
         assignments: assignments,
+        lectures: lectures,
         store: store,
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/data/fake/noa_scenario.dart';
+import 'package:ahead/data/fake/per_account.dart';
 import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
 import 'package:ahead/domain/core/snapshot.dart';
@@ -14,19 +15,22 @@ class FakeAssignmentsRepository implements AssignmentsRepository {
     DateTime Function()? clock,
     Duration latency = Duration.zero,
     FakeStore? store,
+    String? Function()? accountId,
   }) : _ownsStore = store == null,
-       _store = store ?? FakeStore(clock: clock, latency: latency);
+       _store = store ?? FakeStore(clock: clock, latency: latency),
+       _submitted = PerAccount(() => <String>{}, accountId: accountId);
 
   final FakeStore _store;
   final bool _ownsStore;
-  final Set<String> _submitted = {};
+  final PerAccount<Set<String>> _submitted;
 
   /// Whether the student marked [assignmentId] as submitted.
-  bool isSubmitted(String assignmentId) => _submitted.contains(assignmentId);
+  bool isSubmitted(String assignmentId) =>
+      _submitted.current.contains(assignmentId);
 
-  /// Clears every mark (used by the fake "delete all data").
+  /// Clears the account's marks (used by the fake "delete all data").
   void clearAll() {
-    _submitted.clear();
+    _submitted.clearCurrent();
     _store.notify();
   }
 
@@ -48,9 +52,9 @@ class FakeAssignmentsRepository implements AssignmentsRepository {
     ).assignments.any((a) => a.id == assignmentId);
     if (!exists) return const Err(DomainError(DomainErrorKind.notFound));
     if (submitted) {
-      _submitted.add(assignmentId);
+      _submitted.current.add(assignmentId);
     } else {
-      _submitted.remove(assignmentId);
+      _submitted.current.remove(assignmentId);
     }
     _store.notify();
     return const Ok(null);
