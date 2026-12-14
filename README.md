@@ -9,7 +9,7 @@ Course project, Kinneret College (Smart Mobile App Development with AI). **Team:
 | # | Feature | Responsible | Feature PRD (Hebrew) | Pull requests |
 |---|---|---|---|---|
 | M1 | Sign-up, sign-in, sign-out and auth gate | **Maya Sahoury** | [M1](docs/features/M1-authentication.md) | [#34](https://github.com/MAYASAHOURY/ahead/pull/34), [#42](https://github.com/MAYASAHOURY/ahead/pull/42) |
-| M2 | Moodle connection (demo), my courses, course page | **Maya Sahoury** | [M2](docs/features/M2-moodle-courses.md) | [#36](https://github.com/MAYASAHOURY/ahead/pull/36), [#42](https://github.com/MAYASAHOURY/ahead/pull/42) |
+| M2 | Moodle connection (demo), my courses, course page | **Maya Sahoury** | [M2](docs/features/M2-moodle-courses.md) | [#36](https://github.com/MAYASAHOURY/ahead/pull/36), [#42](https://github.com/MAYASAHOURY/ahead/pull/42), [#44](https://github.com/MAYASAHOURY/ahead/pull/44) |
 | M3 | Settings and privacy: notification switches, disconnect, delete all data | **Maya Sahoury** | [M3](docs/features/M3-settings-privacy.md) | [#37](https://github.com/MAYASAHOURY/ahead/pull/37), [#42](https://github.com/MAYASAHOURY/ahead/pull/42) |
 | D1 | "My Day" dashboard | **Dina Nash** | [D1](docs/features/D1-my-day.md) | [#39](https://github.com/MAYASAHOURY/ahead/pull/39) |
 | D2 | Assignments: list, mark as submitted, undo | **Dina Nash** | [D2](docs/features/D2-assignments.md) | [#40](https://github.com/MAYASAHOURY/ahead/pull/40) |
@@ -29,14 +29,14 @@ flutter run              # connected Android device or emulator
 flutter run -d chrome    # quick preview in the browser
 ```
 
-Android and iOS are the product targets. The browser build is only for previewing.
+Android and iOS are the product targets. The browser build is only for previewing. Android builds need Android SDK Platform 36; Gradle downloads the NDK on the first build.
 
 ### Try the full flow
 
 1. **Sign up** with any made-up name, an address such as `noa@example.com` and a made-up password (8+ characters, a letter and a digit).
 2. **My Day** opens with today's lectures and this week's assignments.
 3. **קורסים → חיבור למודל**: enter the demo token `noa-ok`, choose courses, import, open a course and tap a lecture to see its summary. (`noa-empty` shows "no active courses"; anything else is rejected.)
-4. **בית**: open lecture 6 to read its summary and rate it.
+4. **בית**: under **הרצאות היום**, open **מבני נתונים · הרצאה 6** to read its summary and rate it.
 5. **מטלות**: mark an assignment as submitted, then undo.
 6. **עוד → הגדרות ופרטיות**: switch a notification type off, disconnect Moodle, then delete all data by typing `מחק`. You are back at sign-in.
 
@@ -49,7 +49,7 @@ Sprint 01 runs on fictional data in memory. There is no server yet.
 - There is no connection to a real Moodle site. The courses, lectures and assignments belong to a fictional student, Noa.
 - "Delete all data" clears this session's demo data only. Nothing is deleted from a server, because there isn't one.
 - Lecture summaries are hand-written samples and are labelled that way. They are not AI output.
-- My Day and Assignments show Noa's demo data even when Moodle is not connected.
+- My Day, Assignments and the lecture summaries show Noa's demo data even when Moodle is not connected. The summary's header names the course only after the courses are imported.
 - Notification switches are saved, but no notifications are sent. The calendar tab is planned for a later sprint.
 
 ## Tests and checks
