@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/theme/app_tokens.dart';
@@ -190,6 +191,10 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
             enableSuggestions: false,
             autocorrect: false,
             enableIMEPersonalizedLearning: false,
+            // Chrome ignores autocomplete="off" on hidden fields and fills in
+            // the saved account password; "new-password" stops it. On phones
+            // the token is kept out of the password manager altogether.
+            autofillHints: kIsWeb ? const [AutofillHints.newPassword] : null,
             keyboardType: TextInputType.visiblePassword,
             textDirection: TextDirection.ltr,
             textInputAction: TextInputAction.done,
