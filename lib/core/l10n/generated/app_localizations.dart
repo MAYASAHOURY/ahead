@@ -884,6 +884,12 @@ abstract class AppLocalizations {
   /// **'אין חיבור · עודכן לאחרונה {time}'**
   String offlineLastUpdated(String time);
 
+  /// Moved-deadline tag (US-6), shared by D1 and D2. Dates are dd.MM, each passed wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'מועד ההגשה השתנה: {from} ← {to}'**
+  String deadlineChangedTag(String from, String to);
+
   /// No description provided for @aiGeneratedLabel.
   ///
   /// In he, this message translates to:
@@ -1016,12 +1022,6 @@ abstract class AppLocalizations {
   /// **'הוגשה'**
   String get myDaySubmitted;
 
-  /// Dates are dd.MM, each passed wrapped in bidi isolates.
-  ///
-  /// In he, this message translates to:
-  /// **'מועד ההגשה השתנה: {from} ← {to}'**
-  String myDayDeadlineChanged(String from, String to);
-
   /// Bell button tooltip and screen-reader label.
   ///
   /// In he, this message translates to:
@@ -1045,6 +1045,72 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.'**
   String get myDayRefreshFailed;
+
+  /// D2 Assignments (Dina, PRD D2). All assignments* keys belong to lib/features/assignments.
+  ///
+  /// In he, this message translates to:
+  /// **'עד {date}'**
+  String assignmentsDueOn(String date);
+
+  /// No description provided for @assignmentsDaysLeft.
+  ///
+  /// In he, this message translates to:
+  /// **'{days, plural, =0{להגשה היום} =1{להגשה מחר} other{עוד {days} ימים}}'**
+  String assignmentsDaysLeft(int days);
+
+  /// No description provided for @assignmentsOverdue.
+  ///
+  /// In he, this message translates to:
+  /// **'המועד עבר'**
+  String get assignmentsOverdue;
+
+  /// No description provided for @assignmentsSubmitted.
+  ///
+  /// In he, this message translates to:
+  /// **'הוגשה'**
+  String get assignmentsSubmitted;
+
+  /// No description provided for @assignmentsMarkedSubmitted.
+  ///
+  /// In he, this message translates to:
+  /// **'{title} סומנה כהוגשה'**
+  String assignmentsMarkedSubmitted(String title);
+
+  /// No description provided for @assignmentsUnmarked.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימון של {title} בוטל'**
+  String assignmentsUnmarked(String title);
+
+  /// No description provided for @assignmentsUndo.
+  ///
+  /// In he, this message translates to:
+  /// **'ביטול'**
+  String get assignmentsUndo;
+
+  /// No description provided for @assignmentsSaveFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לשמור. כדאי לנסות שוב'**
+  String get assignmentsSaveFailed;
+
+  /// No description provided for @assignmentsEmpty.
+  ///
+  /// In he, this message translates to:
+  /// **'אין מטלות כרגע'**
+  String get assignmentsEmpty;
+
+  /// No description provided for @assignmentsEmptyHelp.
+  ///
+  /// In he, this message translates to:
+  /// **'כשיהיו מטלות בקורסים שלך, הן יופיעו כאן.'**
+  String get assignmentsEmptyHelp;
+
+  /// No description provided for @assignmentsPersonalNote.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימון \"הוגשה\" הוא תזכורת אישית ב-ahead בלבד. ahead לא מגישה דבר למודל.'**
+  String get assignmentsPersonalNote;
 }
 
 class _AppLocalizationsDelegate

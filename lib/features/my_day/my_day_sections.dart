@@ -94,7 +94,7 @@ class TodayLectureTile extends StatelessWidget {
     final line = l10n.myDayLectureLine(lecture.number, lecture.topic);
     return AheadListTile(
       leadingIcon: Icons.co_present_outlined,
-      title: '${ltr(formatTime(lecture.start))} · ${card.courseName}',
+      title: '${ltrIsolate(formatTime24(lecture.start))} · ${card.courseName}',
       subtitle: location == null ? line : '$line · $location',
       onTap: onTap,
     );
@@ -117,7 +117,7 @@ class NoLecturesMessage extends StatelessWidget {
     final next = this.next;
     final text = next == null
         ? l10n.myDayNoLecturesToday
-        : '${l10n.myDayNoLecturesToday}. ${l10n.myDayNextAssignment(next.assignment.title, next.courseName, formatDue(next.assignment.dueAt))}';
+        : '${l10n.myDayNoLecturesToday}. ${l10n.myDayNextAssignment(next.assignment.title, next.courseName, formatDueDate(next.assignment.dueAt))}';
     return Padding(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: tokens.spaceMd,
@@ -156,11 +156,11 @@ class AssignmentTile extends StatelessWidget {
     final due = item.assignment.dueAt;
     final parts = [
       item.courseName,
-      l10n.myDayDueOn(formatDue(due)),
+      l10n.myDayDueOn(formatDueDate(due)),
       if (item.submitted)
         l10n.myDaySubmitted
       else
-        l10n.myDayDaysLeft(daysFrom(today, due)),
+        l10n.myDayDaysLeft(calendarDaysBetween(today, due)),
     ];
     final previous = item.previousDueAt;
     return Column(
@@ -183,59 +183,10 @@ class AssignmentTile extends StatelessWidget {
             ),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: DeadlineChangedTag(from: previous, to: due),
+              child: AheadDeadlineChangedTag(from: previous, to: due),
             ),
           ),
       ],
-    );
-  }
-}
-
-/// "מועד ההגשה השתנה: 12.12 ← 15.12".
-class DeadlineChangedTag extends StatelessWidget {
-  const DeadlineChangedTag({required this.from, required this.to, super.key});
-
-  final DateTime from;
-  final DateTime to;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final tokens = context.tokens;
-    final colors = theme.colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.tertiaryContainer,
-        borderRadius: BorderRadius.circular(tokens.radiusSm),
-      ),
-      child: Padding(
-        padding: EdgeInsetsDirectional.symmetric(
-          horizontal: tokens.spaceSm,
-          vertical: tokens.spaceXs,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.event_repeat,
-              size: 18,
-              color: colors.onTertiaryContainer,
-            ),
-            SizedBox(width: tokens.spaceXs),
-            Flexible(
-              child: Text(
-                AppLocalizations.of(context).myDayDeadlineChanged(
-                  ltr(formatShortDate(from)),
-                  ltr(formatShortDate(to)),
-                ),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

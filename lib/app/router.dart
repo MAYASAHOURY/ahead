@@ -10,6 +10,7 @@ import 'package:ahead/app/shell_scaffold.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/data/app_dependencies.dart';
+import 'package:ahead/features/assignments/assignments_routes.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
 import 'package:ahead/features/auth/sign_out_tile.dart';
@@ -92,13 +93,16 @@ GoRouter createAppRouter({
             ],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.assignments,
-                builder: (context, state) =>
-                    _Placeholder(title: (l10n) => l10n.screenAssignments),
-              ),
-            ],
+            routes: dependencies != null
+                // D2: the real assignments screen (repository from AppScope).
+                ? assignmentsRoutes()
+                : [
+                    GoRoute(
+                      path: AppRoutes.assignments,
+                      builder: (context, state) =>
+                          _Placeholder(title: (l10n) => l10n.screenAssignments),
+                    ),
+                  ],
           ),
           StatefulShellBranch(
             routes: [

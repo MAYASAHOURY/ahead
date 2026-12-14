@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/theme/app_tokens.dart';
-
-/// Unicode isolates so a left-to-right snippet (time, code) keeps its order
-/// inside a Hebrew sentence (LRI … PDI).
-String _ltrIsolate(String text) => '\u2066$text\u2069';
+import 'package:ahead/core/widgets/ahead_format.dart';
 
 /// Shown while async content loads.
 class AheadLoadingState extends StatelessWidget {
@@ -98,11 +95,8 @@ class AheadOfflineBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    // Always HH:MM, 24-hour (PRD: "עודכן לאחרונה 07:15"); the Hebrew
-    // Material format would drop the leading zero (7:15).
-    final time =
-        '${lastUpdated.hour.toString().padLeft(2, '0')}:'
-        '${lastUpdated.minute.toString().padLeft(2, '0')}';
+    // Always HH:MM, 24-hour (PRD: "עודכן לאחרונה 07:15").
+    final time = formatTime24(lastUpdated);
     return Semantics(
       liveRegion: true,
       child: Material(
@@ -123,7 +117,7 @@ class AheadOfflineBanner extends StatelessWidget {
                 child: Text(
                   AppLocalizations.of(
                     context,
-                  ).offlineLastUpdated(_ltrIsolate(time)),
+                  ).offlineLastUpdated(ltrIsolate(time)),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSecondaryContainer,
                   ),
