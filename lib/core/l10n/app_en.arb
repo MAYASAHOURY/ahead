@@ -136,6 +136,8 @@
 
   "placeholderTitle": "Screen under construction",
   "placeholderMessage": "This screen's content will be added later.",
+  "plannedTitle": "Planned for the next sprint",
+  "plannedMessage": "This screen isn't available in the demo yet. It's planned for the next sprint.",
   "homeShortcutsHeader": "Quick access to screens",
   "sampleCourse": "Sample course",
 

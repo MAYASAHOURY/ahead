@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:ahead/app/app_scope.dart';
+import 'package:ahead/app/more_screen.dart';
 import 'package:ahead/app/placeholder_screen.dart';
+import 'package:ahead/app/planned_screen.dart';
 import 'package:ahead/app/routes.dart';
 import 'package:ahead/app/shell_scaffold.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
@@ -13,20 +14,24 @@ import 'package:ahead/data/app_dependencies.dart';
 import 'package:ahead/features/assignments/assignments_routes.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
-import 'package:ahead/features/auth/sign_out_tile.dart';
+import 'package:ahead/features/courses/courses_routes.dart';
 import 'package:ahead/features/lecture_prep/lecture_prep_routes.dart';
 import 'package:ahead/features/my_day/my_day_routes.dart';
+import 'package:ahead/features/settings/settings_routes.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
 const String kSampleCourseId = 'sample';
 
 /// Builds the app router. My Day (`/`) is home; every screen S-1…S-10 has a
-/// route. Real screens replace the placeholders feature by feature: each
-/// feature exports a `List<GoRoute>` that is added here, under the right
-/// branch (Sprint 01 plan §3).
+/// route. Each feature exports a `List<GoRoute>` that is added here, under
+/// the right branch (Sprint 01 plan §3).
 ///
-/// With [dependencies], M1 is on: S-1 is Maya's real sign-in/sign-up
-/// ([authRoutes]) and [authRedirect] keeps signed-out users on S-1.
+/// With [dependencies] all six Sprint 01 features are real: M1 sign-in and
+/// sign-up ([authRoutes], with [authRedirect] keeping signed-out users on
+/// S-1), D1 My Day, M2 courses ([coursesRoutes]), D2 assignments, D3 the
+/// lecture summary and M3 settings ([settingsRoutes]). Calendar (S-3),
+/// notifications (S-6), lecture mode (S-8) and practice (S-9) are not in the
+/// demo: they show [PlannedScreen].
 /// [authChanges] re-runs the redirect on sign-in/sign-out; the caller owns
 /// and disposes it. Without dependencies (shell tests) there is no gate and
 /// S-1 is a placeholder.
@@ -83,24 +88,27 @@ GoRouter createAppRouter({
               GoRoute(
                 path: AppRoutes.calendar,
                 builder: (context, state) =>
-                    _Placeholder(title: (l10n) => l10n.screenCalendar),
+                    _Planned(title: (l10n) => l10n.screenCalendar),
               ),
             ],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.courses,
-                builder: (context, state) => const _CoursesPlaceholder(),
-                routes: [
-                  GoRoute(
-                    path: ':courseId',
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenCourse),
-                  ),
-                ],
-              ),
-            ],
+            routes: dependencies != null
+                // M2: my courses, connect Moodle and the course page.
+                ? coursesRoutes(dependencies)
+                : [
+                    GoRoute(
+                      path: AppRoutes.courses,
+                      builder: (context, state) => const _CoursesPlaceholder(),
+                      routes: [
+                        GoRoute(
+                          path: ':courseId',
+                          builder: (context, state) =>
+                              _Placeholder(title: (l10n) => l10n.screenCourse),
+                        ),
+                      ],
+                    ),
+                  ],
           ),
           StatefulShellBranch(
             routes: dependencies != null
@@ -116,17 +124,26 @@ GoRouter createAppRouter({
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: AppRoutes.more,
-                builder: (context, state) => const _MorePlaceholder(),
-                routes: [
-                  GoRoute(
-                    path: 'settings',
-                    builder: (context, state) =>
-                        _Placeholder(title: (l10n) => l10n.screenSettings),
-                  ),
-                ],
-              ),
+              if (dependencies != null)
+                // M3: S-10 settings and delete-all-data under "עוד".
+                GoRoute(
+                  path: AppRoutes.more,
+                  builder: (context, state) =>
+                      MoreScreen(auth: dependencies.auth),
+                  routes: settingsRoutes(dependencies),
+                )
+              else
+                GoRoute(
+                  path: AppRoutes.more,
+                  builder: (context, state) => const _MorePlaceholder(),
+                  routes: [
+                    GoRoute(
+                      path: 'settings',
+                      builder: (context, state) =>
+                          _Placeholder(title: (l10n) => l10n.screenSettings),
+                    ),
+                  ],
+                ),
             ],
           ),
         ],
@@ -135,14 +152,15 @@ GoRouter createAppRouter({
   );
 }
 
-/// Screens opened from My Day (S-6…S-9), one tap each. Placeholders until
-/// their features land. The S-7 placeholder is only for the bare shell
-/// ([withSummary]); with dependencies S-7 is D3's `/summary/:lectureId`.
+/// Screens opened from My Day (S-6…S-9), one tap each. S-6, S-8 and S-9 are
+/// planned for the next sprint ([PlannedScreen]). The S-7 placeholder is
+/// only for the bare shell ([withSummary]); with dependencies S-7 is D3's
+/// `/summary/:lectureId`.
 List<RouteBase> _myDayChildren({required bool withSummary}) => [
   GoRoute(
     path: _child(AppRoutes.notifications),
     builder: (context, state) =>
-        _Placeholder(title: (l10n) => l10n.screenNotifications),
+        _Planned(title: (l10n) => l10n.screenNotifications),
   ),
   if (withSummary)
     GoRoute(
@@ -153,12 +171,11 @@ List<RouteBase> _myDayChildren({required bool withSummary}) => [
   GoRoute(
     path: _child(AppRoutes.lectureMode),
     builder: (context, state) =>
-        _Placeholder(title: (l10n) => l10n.screenLectureMode),
+        _Planned(title: (l10n) => l10n.screenLectureMode),
   ),
   GoRoute(
     path: _child(AppRoutes.practice),
-    builder: (context, state) =>
-        _Placeholder(title: (l10n) => l10n.screenPractice),
+    builder: (context, state) => _Planned(title: (l10n) => l10n.screenPractice),
   ),
 ];
 
@@ -174,6 +191,17 @@ class _Placeholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PlaceholderScreen(title: title(AppLocalizations.of(context)));
+  }
+}
+
+class _Planned extends StatelessWidget {
+  const _Planned({required this.title});
+
+  final String Function(AppLocalizations l10n) title;
+
+  @override
+  Widget build(BuildContext context) {
+    return PlannedScreen(title: title(AppLocalizations.of(context)));
   }
 }
 
@@ -235,13 +263,14 @@ class _CoursesPlaceholder extends StatelessWidget {
   }
 }
 
+/// The bare shell's "עוד" (no dependencies): settings and a shortcut to the
+/// S-1 placeholder. With dependencies the tab is [MoreScreen].
 class _MorePlaceholder extends StatelessWidget {
   const _MorePlaceholder();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dependencies = AppScope.maybeOf(context);
     return PlaceholderScreen(
       title: l10n.screenMore,
       children: [
@@ -250,17 +279,12 @@ class _MorePlaceholder extends StatelessWidget {
           title: l10n.screenSettings,
           onTap: () => context.go(AppRoutes.settings),
         ),
-        // M1: signed-in users sign out here; the auth gate then shows S-1.
-        // Without dependencies (bare shell) S-1 is a placeholder shortcut.
-        if (dependencies != null)
-          SignOutTile(auth: dependencies.auth)
-        else
-          AheadListTile(
-            leadingIcon: Icons.login,
-            title: l10n.screenSignIn,
-            // The sign-in screen returns no result; nothing to await.
-            onTap: () => unawaited(context.push<void>(AppRoutes.signIn)),
-          ),
+        AheadListTile(
+          leadingIcon: Icons.login,
+          title: l10n.screenSignIn,
+          // The sign-in screen returns no result; nothing to await.
+          onTap: () => unawaited(context.push<void>(AppRoutes.signIn)),
+        ),
       ],
     );
   }
