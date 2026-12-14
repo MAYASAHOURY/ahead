@@ -14,6 +14,7 @@ import 'package:ahead/features/assignments/assignments_routes.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
 import 'package:ahead/features/auth/sign_out_tile.dart';
+import 'package:ahead/features/lecture_prep/lecture_prep_routes.dart';
 import 'package:ahead/features/my_day/my_day_routes.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
@@ -34,7 +35,11 @@ GoRouter createAppRouter({
   AppDependencies? dependencies,
   Listenable? authChanges,
 }) {
+  // One key per router: full-screen routes above the shell (D3's S-7) name
+  // it as their parentNavigatorKey.
+  final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: initialLocation,
     refreshListenable: authChanges,
     redirect: dependencies == null
@@ -52,6 +57,10 @@ GoRouter createAppRouter({
           builder: (context, state) =>
               _Placeholder(title: (l10n) => l10n.screenSignIn),
         ),
+      // D3: S-7 per lecture, full screen above the shell, reachable from any
+      // tab with push.
+      if (dependencies != null)
+        ...lecturePrepRoutes(parentNavigatorKey: rootNavigatorKey),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             ShellScaffold(navigationShell: navigationShell),
@@ -59,12 +68,13 @@ GoRouter createAppRouter({
           StatefulShellBranch(
             routes: dependencies != null
                 // D1: the real My Day; its repository comes from AppScope.
-                ? myDayRoutes(routes: _myDayChildren())
+                // S-7 is D3's root route (above), not a child here.
+                ? myDayRoutes(routes: _myDayChildren(withSummary: false))
                 : [
                     GoRoute(
                       path: AppRoutes.myDay,
                       builder: (context, state) => const _MyDayPlaceholder(),
-                      routes: _myDayChildren(),
+                      routes: _myDayChildren(withSummary: true),
                     ),
                   ],
           ),
@@ -126,18 +136,20 @@ GoRouter createAppRouter({
 }
 
 /// Screens opened from My Day (S-6…S-9), one tap each. Placeholders until
-/// their features land.
-List<RouteBase> _myDayChildren() => [
+/// their features land. The S-7 placeholder is only for the bare shell
+/// ([withSummary]); with dependencies S-7 is D3's `/summary/:lectureId`.
+List<RouteBase> _myDayChildren({required bool withSummary}) => [
   GoRoute(
     path: _child(AppRoutes.notifications),
     builder: (context, state) =>
         _Placeholder(title: (l10n) => l10n.screenNotifications),
   ),
-  GoRoute(
-    path: _child(AppRoutes.summary),
-    builder: (context, state) =>
-        _Placeholder(title: (l10n) => l10n.screenSummary),
-  ),
+  if (withSummary)
+    GoRoute(
+      path: _child(AppRoutes.summary),
+      builder: (context, state) =>
+          _Placeholder(title: (l10n) => l10n.screenSummary),
+    ),
   GoRoute(
     path: _child(AppRoutes.lectureMode),
     builder: (context, state) =>
