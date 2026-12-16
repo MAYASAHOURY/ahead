@@ -4,6 +4,8 @@
 
 Course project, Kinneret College (Smart Mobile App Development with AI). **Team:** Maya Sahoury ([@MAYASAHOURY](https://github.com/MAYASAHOURY)) and Dina Nash ([@DeenaNash93](https://github.com/DeenaNash93)).
 
+**Try it in the browser:** [mayasahoury.github.io/ahead](https://mayasahoury.github.io/ahead/), a web build of `main` with demo data only. Nothing you enter leaves your browser, and reloading the page starts over. The steps are in [Try the full flow](#try-the-full-flow).
+
 ## Sprint 01: six features
 
 | # | Feature | Responsible | Feature PRD (Hebrew) | Pull requests |
@@ -32,6 +34,8 @@ flutter run -d chrome    # quick preview in the browser
 Android and iOS are the product targets. The browser build is only for previewing. Android builds need Android SDK Platform 36; Gradle downloads the NDK on the first build.
 
 ### Try the full flow
+
+Works the same in the [live demo](https://mayasahoury.github.io/ahead/) and in a local run.
 
 1. **Sign up** with any made-up name, an address such as `noa@example.com` and a made-up password (8+ characters, a letter and a digit).
 2. **My Day** opens with today's lectures and this week's assignments.
