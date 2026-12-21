@@ -21,6 +21,7 @@ class PlannedScreen extends StatelessWidget {
         children: [
           AheadEmptyState(
             icon: Icons.event_note_outlined,
+            emoji: '🌿',
             title: l10n.plannedTitle,
             message: l10n.plannedMessage,
           ),

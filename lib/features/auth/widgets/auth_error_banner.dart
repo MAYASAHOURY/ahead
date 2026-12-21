@@ -20,7 +20,7 @@ class AuthErrorBanner extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.errorContainer,
-          borderRadius: BorderRadius.circular(tokens.radiusMd),
+          borderRadius: BorderRadius.circular(tokens.radiusLg),
         ),
         child: Padding(
           padding: EdgeInsetsDirectional.all(tokens.spaceMd),

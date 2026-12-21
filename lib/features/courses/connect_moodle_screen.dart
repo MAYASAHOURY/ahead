@@ -214,13 +214,29 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
               ),
             ),
           ),
-          SizedBox(height: tokens.spaceSm),
-          ExpansionTile(
-            tilePadding: EdgeInsetsDirectional.zero,
-            leading: const Icon(Icons.help_outline),
-            title: Text(AppLocalizations.of(context).coursesHelpTitle),
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
-            children: [Text(AppLocalizations.of(context).coursesHelpSteps)],
+          SizedBox(height: tokens.spaceMd),
+          AheadGroup(
+            margin: EdgeInsetsDirectional.zero,
+            children: [
+              ExpansionTile(
+                tilePadding: EdgeInsetsDirectional.symmetric(
+                  horizontal: tokens.spaceMd,
+                ),
+                childrenPadding: EdgeInsetsDirectional.fromSTEB(
+                  tokens.spaceMd,
+                  0,
+                  tokens.spaceMd,
+                  tokens.spaceMd,
+                ),
+                leading: const AheadIconTile(
+                  icon: Icons.help_outline,
+                  tone: AheadTone.powder,
+                ),
+                title: Text(AppLocalizations.of(context).coursesHelpTitle),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                children: [Text(AppLocalizations.of(context).coursesHelpSteps)],
+              ),
+            ],
           ),
           SizedBox(height: tokens.spaceMd),
           AheadPrimaryButton(
@@ -249,24 +265,30 @@ class _ConnectMoodleScreenState extends State<ConnectMoodleScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AheadSectionHeader(
+          emoji: '📚',
           title: AppLocalizations.of(context).coursesChooseTitle,
         ),
         Text(AppLocalizations.of(context).coursesChooseHelp),
         SizedBox(height: tokens.spaceSm),
-        for (final o in options)
-          CheckboxListTile(
-            value: _selected.contains(o.moodleId),
-            title: Text(o.name),
-            controlAffinity: ListTileControlAffinity.leading,
-            onChanged: _busy
-                ? null
-                : (checked) => setState(() {
-                    checked == true
-                        ? _selected.add(o.moodleId)
-                        : _selected.remove(o.moodleId);
-                  }),
-          ),
-        SizedBox(height: tokens.spaceSm),
+        AheadGroup(
+          margin: EdgeInsetsDirectional.zero,
+          children: [
+            for (final o in options)
+              CheckboxListTile(
+                value: _selected.contains(o.moodleId),
+                title: Text(o.name),
+                controlAffinity: ListTileControlAffinity.leading,
+                onChanged: _busy
+                    ? null
+                    : (checked) => setState(() {
+                        checked == true
+                            ? _selected.add(o.moodleId)
+                            : _selected.remove(o.moodleId);
+                      }),
+              ),
+          ],
+        ),
+        SizedBox(height: tokens.spaceMd),
         Semantics(
           liveRegion: true,
           child: Text(

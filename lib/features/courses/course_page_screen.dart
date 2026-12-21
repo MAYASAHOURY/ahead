@@ -89,49 +89,67 @@ class _CoursePageScreenState extends State<CoursePageScreen> {
       children: [
         if (sync.isOffline) AheadOfflineBanner(lastUpdated: sync.lastUpdated),
         AheadSectionHeader(
+          emoji: '📅',
           title: AppLocalizations.of(context).coursesLecturesHeader,
         ),
         if (page.lectures.isEmpty)
           none(AppLocalizations.of(context).coursesNoLectures),
-        for (final l in page.lectures)
-          AheadListTile(
-            leadingIcon: Icons.co_present_outlined,
-            title: AppLocalizations.of(
-              context,
-            ).coursesLectureTitle(l.number, l.topic),
-            subtitle: formatDateTime(context, l.start),
-            onTap: onOpenLecture == null ? null : () => onOpenLecture(l.id),
-          ),
+        AheadGroup(
+          children: [
+            for (final l in page.lectures)
+              AheadListTile(
+                leadingIcon: Icons.co_present_outlined,
+                tone: AheadTone.blush,
+                title: AppLocalizations.of(
+                  context,
+                ).coursesLectureTitle(l.number, l.topic),
+                subtitle: formatDateTime(context, l.start),
+                onTap: onOpenLecture == null ? null : () => onOpenLecture(l.id),
+              ),
+          ],
+        ),
         AheadSectionHeader(
+          emoji: '📚',
           title: AppLocalizations.of(context).coursesMaterialsHeader,
         ),
         if (page.materials.isEmpty)
           none(AppLocalizations.of(context).coursesNoMaterials),
-        for (final m in page.materials)
-          AheadListTile(
-            leadingIcon: Icons.description_outlined,
-            title: m.title,
-            subtitle: AppLocalizations.of(
-              context,
-            ).coursesUpdatedOn(formatDate(context, m.updatedAt)),
-          ),
+        AheadGroup(
+          children: [
+            for (final m in page.materials)
+              AheadListTile(
+                leadingIcon: Icons.description_outlined,
+                tone: AheadTone.powder,
+                title: m.title,
+                subtitle: AppLocalizations.of(
+                  context,
+                ).coursesUpdatedOn(formatDate(context, m.updatedAt)),
+              ),
+          ],
+        ),
         AheadSectionHeader(
+          emoji: '📝',
           title: AppLocalizations.of(context).coursesAssignmentsHeader,
         ),
         if (page.assignments.isEmpty)
           none(AppLocalizations.of(context).coursesNoAssignments),
-        for (final a in page.assignments)
-          AheadListTile(
-            leadingIcon: a.submitted
-                ? Icons.check_circle_outline
-                : Icons.assignment_outlined,
-            title: a.assignment.title,
-            subtitle: a.submitted
-                ? '${AppLocalizations.of(context).coursesDueOn(formatDateTime(context, a.assignment.dueAt))} · ${AppLocalizations.of(context).coursesSubmitted}'
-                : AppLocalizations.of(
-                    context,
-                  ).coursesDueOn(formatDateTime(context, a.assignment.dueAt)),
-          ),
+        AheadGroup(
+          children: [
+            for (final a in page.assignments)
+              AheadListTile(
+                leadingIcon: a.submitted
+                    ? Icons.check_circle_outline
+                    : Icons.assignment_outlined,
+                tone: a.submitted ? AheadTone.sage : AheadTone.butter,
+                title: a.assignment.title,
+                subtitle: a.submitted
+                    ? '${AppLocalizations.of(context).coursesDueOn(formatDateTime(context, a.assignment.dueAt))} · ${AppLocalizations.of(context).coursesSubmitted}'
+                    : AppLocalizations.of(context).coursesDueOn(
+                        formatDateTime(context, a.assignment.dueAt),
+                      ),
+              ),
+          ],
+        ),
       ],
     );
   }

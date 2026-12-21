@@ -45,24 +45,47 @@ class LectureHeader extends StatelessWidget {
     final when = formatLectureWhen(l10n, now, lecture.start);
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
-        tokens.spaceMd,
-        tokens.spaceMd,
-        tokens.spaceMd,
-        tokens.spaceXs,
+        tokens.spaceMd + 4,
+        tokens.spaceSm,
+        tokens.spaceMd + 4,
+        tokens.spaceSm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const AheadEmoji('🧠', size: 30),
+          SizedBox(height: tokens.spaceSm),
           Semantics(
             header: true,
-            child: Text(title, style: theme.textTheme.titleLarge),
-          ),
-          SizedBox(height: tokens.spaceXs),
-          Text(
-            location == null ? when : '$when · $location',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            child: Text(
+              title,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                fontVariations: const [FontVariation.weight(800)],
+                letterSpacing: -0.4,
+              ),
             ),
+          ),
+          SizedBox(height: tokens.spaceSm),
+          Row(
+            children: [
+              ExcludeSemantics(
+                child: Icon(
+                  Icons.schedule,
+                  size: 18,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              SizedBox(width: tokens.spaceXs + 2),
+              Expanded(
+                child: Text(
+                  location == null ? when : '$when · $location',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -77,37 +100,10 @@ class SampleSummaryLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final theme = Theme.of(context);
-    final foreground = theme.colorScheme.onSecondaryContainer;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(tokens.radiusSm),
-      ),
-      child: Padding(
-        padding: EdgeInsetsDirectional.symmetric(
-          horizontal: tokens.spaceSm,
-          vertical: tokens.spaceXs,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.edit_note_outlined,
-              size: theme.textTheme.labelMedium?.fontSize,
-              color: foreground,
-            ),
-            SizedBox(width: tokens.spaceXs),
-            Flexible(
-              child: Text(
-                AppLocalizations.of(context).lecturePrepSampleLabel,
-                style: theme.textTheme.labelMedium?.copyWith(color: foreground),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return AheadPill(
+      label: AppLocalizations.of(context).lecturePrepSampleLabel,
+      icon: Icons.edit_note_outlined,
+      tone: AheadTone.powder,
     );
   }
 }
@@ -127,27 +123,30 @@ class PartialSummaryNote extends StatelessWidget {
           horizontal: tokens.spaceMd,
           vertical: tokens.spaceSm,
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.info_outline, color: theme.colorScheme.primary),
-            SizedBox(width: tokens.spaceSm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.lecturePrepPartialLabel,
-                    style: theme.textTheme.titleSmall,
-                  ),
-                  Text(
-                    l10n.lecturePrepPartialHelp,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ],
+        child: AheadCard(
+          tone: AheadTone.butter,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline, color: context.palette.onButter),
+              SizedBox(width: tokens.spaceSm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.lecturePrepPartialLabel,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    Text(
+                      l10n.lecturePrepPartialHelp,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -165,29 +164,117 @@ class SummaryParts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.tokens;
-    final theme = Theme.of(context);
+    // Before → today → how they connect: each its own card and colour,
+    // joined by a quiet connector so the progression reads at a glance.
     final parts = [
-      (l10n.lecturePrepPrevious, summary.previous),
-      (l10n.lecturePrepTodayPart, summary.today),
-      (l10n.lecturePrepLink, summary.link),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (heading, text) in parts)
-          if (text != null) ...[
-            AheadSectionHeader(title: heading),
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                tokens.spaceMd,
-                0,
-                tokens.spaceMd,
-                tokens.spaceSm,
-              ),
-              child: Text(text, style: theme.textTheme.bodyLarge),
+      (l10n.lecturePrepPrevious, summary.previous, AheadTone.neutral, 1),
+      (l10n.lecturePrepTodayPart, summary.today, AheadTone.blush, 2),
+      (l10n.lecturePrepLink, summary.link, AheadTone.lilac, 3),
+    ].where((part) => part.$2 != null).toList();
+    return Padding(
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: tokens.spaceMd,
+        vertical: tokens.spaceSm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < parts.length; i++) ...[
+            if (i > 0) const _PartConnector(),
+            _SummaryPartCard(
+              number: parts[i].$4,
+              heading: parts[i].$1,
+              text: parts[i].$2!,
+              tone: parts[i].$3,
             ),
           ],
-      ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One part of the summary: a numbered heading and the text, in [tone].
+class _SummaryPartCard extends StatelessWidget {
+  const _SummaryPartCard({
+    required this.number,
+    required this.heading,
+    required this.text,
+    required this.tone,
+  });
+
+  final int number;
+  final String heading;
+  final String text;
+  final AheadTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    final palette = context.palette;
+    final accent = tone == AheadTone.neutral
+        ? palette.onPowder
+        : palette.tone(tone).foreground;
+    return AheadCard(
+      tone: tone,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExcludeSemantics(
+                child: Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '$number',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: tokens.spaceSm),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    heading,
+                    style: theme.textTheme.titleSmall?.copyWith(color: accent),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: tokens.spaceSm),
+          Text(text, style: theme.textTheme.bodyLarge),
+        ],
+      ),
+    );
+  }
+}
+
+/// The quiet arrow between two summary parts. Decorative.
+class _PartConnector extends StatelessWidget {
+  const _PartConnector();
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: 28,
+        child: Icon(
+          Icons.arrow_downward_rounded,
+          size: 18,
+          color: context.palette.inkSoft.withValues(alpha: 0.6),
+        ),
+      ),
     );
   }
 }
@@ -229,10 +316,11 @@ class SummaryStatusMessage extends StatelessWidget {
         vertical: tokens.spaceSm,
       ),
       child: AheadCard(
+        tone: AheadTone.powder,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: theme.colorScheme.primary),
+            AheadIconTile(icon: icon),
             SizedBox(width: tokens.spaceMd),
             Expanded(
               child: Column(
@@ -276,8 +364,24 @@ class SummaryRating extends StatelessWidget {
 
     Widget button(Rating value, IconData icon, IconData selected, String tip) {
       final isSelected = rating == value;
+      final palette = context.palette;
       return IconButton(
         isSelected: isSelected,
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(52, 52)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? (value == Rating.up ? palette.sage : palette.blush)
+                : palette.canvas,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.disabled)
+                ? palette.inkSoft.withValues(alpha: 0.5)
+                : s.contains(WidgetState.selected)
+                ? (value == Rating.up ? palette.onSage : palette.onBlush)
+                : palette.ink,
+          ),
+        ),
         icon: Icon(icon),
         selectedIcon: Icon(selected),
         tooltip: tip,
@@ -295,28 +399,36 @@ class SummaryRating extends StatelessWidget {
         horizontal: tokens.spaceMd,
         vertical: tokens.spaceSm,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              l10n.lecturePrepRateQuestion,
-              style: theme.textTheme.titleSmall,
+      child: AheadCard(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          tokens.spaceMd,
+          tokens.spaceSm,
+          tokens.spaceSm,
+          tokens.spaceSm,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.lecturePrepRateQuestion,
+                style: theme.textTheme.titleMedium,
+              ),
             ),
-          ),
-          button(
-            Rating.up,
-            Icons.thumb_up_outlined,
-            Icons.thumb_up,
-            l10n.lecturePrepRateUp,
-          ),
-          SizedBox(width: tokens.spaceXs),
-          button(
-            Rating.down,
-            Icons.thumb_down_outlined,
-            Icons.thumb_down,
-            l10n.lecturePrepRateDown,
-          ),
-        ],
+            button(
+              Rating.up,
+              Icons.thumb_up_outlined,
+              Icons.thumb_up,
+              l10n.lecturePrepRateUp,
+            ),
+            SizedBox(width: tokens.spaceXs),
+            button(
+              Rating.down,
+              Icons.thumb_down_outlined,
+              Icons.thumb_down,
+              l10n.lecturePrepRateDown,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -335,15 +447,20 @@ class MaterialsList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AheadSectionHeader(title: l10n.lecturePrepMaterialsHeader),
-        for (final material in materials)
-          AheadListTile(
-            leadingIcon: Icons.description_outlined,
-            title: material.title,
-            subtitle: l10n.lecturePrepMaterialUpdated(
-              ltrIsolate(formatShortDate(material.updatedAt)),
-            ),
-          ),
+        AheadSectionHeader(emoji: '📚', title: l10n.lecturePrepMaterialsHeader),
+        AheadGroup(
+          children: [
+            for (final material in materials)
+              AheadListTile(
+                leadingIcon: Icons.description_outlined,
+                tone: AheadTone.powder,
+                title: material.title,
+                subtitle: l10n.lecturePrepMaterialUpdated(
+                  ltrIsolate(formatShortDate(material.updatedAt)),
+                ),
+              ),
+          ],
+        ),
       ],
     );
   }

@@ -121,7 +121,7 @@ class _MyDayScreenState extends State<MyDayScreen> {
         if (sync.isOffline) AheadOfflineBanner(lastUpdated: sync.lastUpdated),
         if (!day.notificationsEnabled) const NotificationsOffBanner(),
         if (next != null) ...[
-          AheadSectionHeader(title: l10n.myDayNextLectureHeader),
+          AheadSectionHeader(emoji: '🎯', title: l10n.myDayNextLectureHeader),
           Padding(
             padding: EdgeInsetsDirectional.symmetric(
               horizontal: tokens.spaceMd,
@@ -133,16 +133,21 @@ class _MyDayScreenState extends State<MyDayScreen> {
             ),
           ),
         ],
-        AheadSectionHeader(title: l10n.myDayTodayHeader),
+        AheadSectionHeader(emoji: '📅', title: l10n.myDayTodayHeader),
         if (day.todayLectures.isEmpty)
           NoLecturesMessage(next: day.nextAssignment)
         else
-          for (final card in day.todayLectures)
-            TodayLectureTile(
-              card: card,
-              onTap: () => widget.onOpenSummary(card.lecture),
-            ),
+          AheadGroup(
+            children: [
+              for (final card in day.todayLectures)
+                TodayLectureTile(
+                  card: card,
+                  onTap: () => widget.onOpenSummary(card.lecture),
+                ),
+            ],
+          ),
         AheadSectionHeader(
+          emoji: '📝',
           title: l10n.myDayWeekHeader,
           actionLabel: l10n.myDayAllAssignments,
           onAction: widget.onOpenAssignments,
@@ -153,15 +158,33 @@ class _MyDayScreenState extends State<MyDayScreen> {
               horizontal: tokens.spaceMd,
               vertical: tokens.spaceSm,
             ),
-            child: Text(l10n.myDayNothingDueThisWeek),
+            child: AheadCard(
+              tone: AheadTone.sage,
+              child: Row(
+                children: [
+                  const AheadEmoji('✨', size: 22),
+                  SizedBox(width: tokens.spaceMd),
+                  Expanded(
+                    child: Text(
+                      l10n.myDayNothingDueThisWeek,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           )
         else
-          for (final item in day.upcomingAssignments)
-            AssignmentTile(
-              item: item,
-              today: day.date,
-              onTap: widget.onOpenAssignments,
-            ),
+          AheadGroup(
+            children: [
+              for (final item in day.upcomingAssignments)
+                AssignmentTile(
+                  item: item,
+                  today: day.date,
+                  onTap: widget.onOpenAssignments,
+                ),
+            ],
+          ),
       ],
     );
   }

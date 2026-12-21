@@ -38,40 +38,60 @@ class NextLectureCard extends StatelessWidget {
       status,
       l10n.myDayOpenSummary,
     ].join('. ');
+    final palette = context.palette;
     return AheadCard(
       onTap: onTap,
       semanticLabel: semantics,
+      tone: AheadTone.blush,
+      padding: EdgeInsetsDirectional.all(tokens.spaceLg - 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(card.courseName, style: theme.textTheme.titleLarge),
-          SizedBox(height: tokens.spaceXs),
-          Text(line, style: theme.textTheme.bodyLarge),
-          SizedBox(height: tokens.spaceXs),
-          Text(
-            location == null ? when : '$when · $location',
-            style: theme.textTheme.bodyMedium,
-          ),
-          SizedBox(height: tokens.spaceSm),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                card.summaryStatus == SummaryStatus.ready
-                    ? Icons.menu_book
-                    : Icons.hourglass_empty,
-                size: 20,
-                color: theme.colorScheme.primary,
-              ),
-              SizedBox(width: tokens.spaceXs),
               Expanded(
                 child: Text(
-                  status,
+                  location == null ? when : '$when · $location',
                   style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.primary,
+                    color: palette.onBlush,
                   ),
                 ),
               ),
+              SizedBox(width: tokens.spaceSm),
+              // Decorative "open" affordance; the whole card is the button.
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: palette.ink,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.arrow_forward,
+                  size: 18,
+                  color: Colors.white,
+                ),
+              ),
             ],
+          ),
+          SizedBox(height: tokens.spaceSm),
+          Text(
+            card.courseName,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              fontVariations: const [FontVariation.weight(800)],
+            ),
+          ),
+          SizedBox(height: tokens.spaceXs),
+          Text(line, style: theme.textTheme.bodyLarge),
+          SizedBox(height: tokens.spaceMd),
+          AheadPill(
+            label: status,
+            icon: card.summaryStatus == SummaryStatus.ready
+                ? Icons.auto_stories_outlined
+                : Icons.hourglass_empty,
+            emphasized: card.summaryStatus == SummaryStatus.ready,
           ),
         ],
       ),
@@ -94,6 +114,7 @@ class TodayLectureTile extends StatelessWidget {
     final line = l10n.myDayLectureLine(lecture.number, lecture.topic);
     return AheadListTile(
       leadingIcon: Icons.co_present_outlined,
+      tone: AheadTone.blush,
       title: '${ltrIsolate(formatTime24(lecture.start))} · ${card.courseName}',
       subtitle: location == null ? line : '$line · $location',
       onTap: onTap,
@@ -121,15 +142,18 @@ class NoLecturesMessage extends StatelessWidget {
     return Padding(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: tokens.spaceMd,
-        vertical: tokens.spaceSm,
+        vertical: tokens.spaceXs,
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.event_available, color: theme.colorScheme.primary),
-          SizedBox(width: tokens.spaceSm),
-          Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
-        ],
+      child: AheadCard(
+        tone: AheadTone.sage,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const AheadEmoji('🌿', size: 26),
+            SizedBox(width: tokens.spaceMd),
+            Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+          ],
+        ),
       ),
     );
   }
@@ -170,6 +194,7 @@ class AssignmentTile extends StatelessWidget {
           leadingIcon: item.submitted
               ? Icons.check_circle_outline
               : Icons.assignment_outlined,
+          tone: item.submitted ? AheadTone.sage : AheadTone.butter,
           title: item.assignment.title,
           subtitle: parts.join(' · '),
           onTap: onTap,
@@ -177,9 +202,9 @@ class AssignmentTile extends StatelessWidget {
         if (item.deadlineChanged && previous != null)
           Padding(
             padding: EdgeInsetsDirectional.only(
-              start: tokens.spaceMd,
+              start: tokens.spaceMd + 54,
               end: tokens.spaceMd,
-              bottom: tokens.spaceSm,
+              bottom: tokens.spaceMd,
             ),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
@@ -207,41 +232,50 @@ class NotificationsOffBanner extends StatelessWidget {
       label:
           '${l10n.myDayNotificationsOffTitle}. ${l10n.myDayNotificationsOffBody}',
       excludeSemantics: true,
-      child: Material(
-        color: colors.errorContainer,
-        child: Padding(
-          padding: EdgeInsetsDirectional.symmetric(
-            horizontal: tokens.spaceMd,
-            vertical: tokens.spaceSm,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.notifications_off_outlined,
-                color: colors.onErrorContainer,
-              ),
-              SizedBox(width: tokens.spaceSm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.myDayNotificationsOffTitle,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: colors.onErrorContainer,
-                      ),
-                    ),
-                    Text(
-                      l10n.myDayNotificationsOffBody,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.onErrorContainer,
-                      ),
-                    ),
-                  ],
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          tokens.spaceMd,
+          tokens.spaceSm,
+          tokens.spaceMd,
+          0,
+        ),
+        child: Material(
+          color: colors.errorContainer,
+          borderRadius: BorderRadius.circular(tokens.radiusMd),
+          child: Padding(
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: tokens.spaceMd,
+              vertical: tokens.spaceSm,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.notifications_off_outlined,
+                  color: colors.onErrorContainer,
                 ),
-              ),
-            ],
+                SizedBox(width: tokens.spaceSm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.myDayNotificationsOffTitle,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: colors.onErrorContainer,
+                        ),
+                      ),
+                      Text(
+                        l10n.myDayNotificationsOffBody,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.onErrorContainer,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

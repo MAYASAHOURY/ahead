@@ -105,6 +105,7 @@ class _DeleteDataScreenState extends State<DeleteDataScreen> {
             AheadPrimaryButton(
               label: _busy ? l10n.settingsDeleting : l10n.settingsDeleteAction,
               icon: Icons.delete_forever,
+              destructive: true,
               onPressed: (_busy || !_confirmed(l10n)) ? null : _delete,
             ),
           ],

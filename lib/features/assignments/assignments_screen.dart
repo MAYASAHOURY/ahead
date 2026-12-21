@@ -111,6 +111,7 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
                   Loading() => const AheadLoadingState(),
                   Empty() => AheadEmptyState(
                     icon: Icons.assignment_turned_in_outlined,
+                    emoji: '📝',
                     title: l10n.assignmentsEmpty,
                     message: l10n.assignmentsEmptyHelp,
                   ),
@@ -200,38 +201,76 @@ class AssignmentRow extends StatelessWidget {
         ? l10n.assignmentsOverdue
         : l10n.assignmentsDaysLeft(calendarDaysBetween(now, due));
     final previous = item.previousDueAt;
-    return CheckboxListTile(
-      value: shownSubmitted,
-      onChanged: saving ? null : (value) => onChanged(value ?? false),
-      controlAffinity: ListTileControlAffinity.leading,
-      contentPadding: EdgeInsetsDirectional.symmetric(
+    final daysLeft = calendarDaysBetween(now, due);
+    // Colour = state at a glance: done, late, due within 3 days, later.
+    final tone = shownSubmitted
+        ? AheadTone.sage
+        : overdue
+        ? AheadTone.blush
+        : daysLeft <= 3
+        ? AheadTone.butter
+        : AheadTone.neutral;
+    final palette = context.palette;
+    final radius = BorderRadius.circular(tokens.radiusLg);
+    return Padding(
+      padding: EdgeInsetsDirectional.symmetric(
         horizontal: tokens.spaceMd,
+        vertical: tokens.spaceXs + 2,
       ),
-      title: Text(item.assignment.title),
-      secondary: overdue
-          ? Icon(Icons.warning_amber_rounded, color: colors.error)
-          : null,
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${item.courseName} · ${l10n.assignmentsDueOn(formatDueDate(due))}',
-          ),
-          Text(
-            status,
-            style: overdue
-                ? theme.textTheme.bodyMedium?.copyWith(
-                    color: colors.error,
-                    fontWeight: FontWeight.w600,
-                  )
-                : null,
-          ),
-          if (item.deadlineChanged && previous != null)
-            Padding(
-              padding: EdgeInsetsDirectional.only(top: tokens.spaceXs),
-              child: AheadDeadlineChangedTag(from: previous, to: due),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: tone == AheadTone.neutral ? palette.softShadow : null,
+        ),
+        child: Material(
+          color: palette.tone(tone).background,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: CheckboxListTile(
+            value: shownSubmitted,
+            onChanged: saving ? null : (value) => onChanged(value ?? false),
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: EdgeInsetsDirectional.fromSTEB(
+              tokens.spaceSm,
+              tokens.spaceSm,
+              tokens.spaceMd,
+              tokens.spaceSm,
             ),
-        ],
+            title: Text(
+              item.assignment.title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                fontVariations: const [FontVariation.weight(700)],
+              ),
+            ),
+            secondary: overdue
+                ? Icon(Icons.warning_amber_rounded, color: colors.error)
+                : null,
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${item.courseName} · ${l10n.assignmentsDueOn(formatDueDate(due))}',
+                ),
+                Text(
+                  status,
+                  style: overdue
+                      ? theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.error,
+                          fontWeight: FontWeight.w600,
+                        )
+                      : null,
+                ),
+                if (item.deadlineChanged && previous != null)
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(top: tokens.spaceSm),
+                    child: AheadDeadlineChangedTag(from: previous, to: due),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

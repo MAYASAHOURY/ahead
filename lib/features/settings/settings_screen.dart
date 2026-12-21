@@ -93,7 +93,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: ListView(
           padding: EdgeInsetsDirectional.only(bottom: tokens.spaceLg),
           children: [
-            AheadSectionHeader(title: l10n.settingsNotificationsHeader),
+            AheadSectionHeader(
+              emoji: '🔔',
+              title: l10n.settingsNotificationsHeader,
+            ),
             StreamBuilder<Snapshot<UserSettings>>(
               stream: _settings,
               builder: (context, snap) =>
@@ -120,13 +123,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 return _moodleRow(context, moodle);
               },
             ),
-            AheadSectionHeader(title: l10n.settingsAccountHeader),
-            SignOutTile(auth: widget.auth),
-            AheadListTile(
-              leadingIcon: Icons.delete_forever_outlined,
-              title: l10n.settingsDeleteAll,
-              subtitle: l10n.settingsDeleteAllSubtitle,
-              onTap: widget.onDeleteData,
+            AheadSectionHeader(emoji: '🔐', title: l10n.settingsAccountHeader),
+            AheadGroup(
+              children: [
+                SignOutTile(auth: widget.auth),
+                AheadListTile(
+                  leadingIcon: Icons.delete_forever_outlined,
+                  tone: AheadTone.blush,
+                  title: l10n.settingsDeleteAll,
+                  subtitle: l10n.settingsDeleteAllSubtitle,
+                  onTap: widget.onDeleteData,
+                ),
+              ],
             ),
           ],
         ),
@@ -148,28 +156,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        tile(
-          l10n.settingsNotifyAssignments,
-          l10n.settingsNotifyAssignmentsHelp,
-          s.notifyAssignments,
-          s.copyWith(notifyAssignments: !s.notifyAssignments),
-        ),
-        tile(
-          l10n.settingsNotifySummaryReady,
-          l10n.settingsNotifySummaryReadyHelp,
-          s.notifySummaryReady,
-          s.copyWith(notifySummaryReady: !s.notifySummaryReady),
-        ),
-        tile(
-          l10n.settingsNotifyMoodleChanges,
-          l10n.settingsNotifyMoodleChangesHelp,
-          s.notifyMoodleChanges,
-          s.copyWith(notifyMoodleChanges: !s.notifyMoodleChanges),
+        AheadGroup(
+          children: [
+            tile(
+              l10n.settingsNotifyAssignments,
+              l10n.settingsNotifyAssignmentsHelp,
+              s.notifyAssignments,
+              s.copyWith(notifyAssignments: !s.notifyAssignments),
+            ),
+            tile(
+              l10n.settingsNotifySummaryReady,
+              l10n.settingsNotifySummaryReadyHelp,
+              s.notifySummaryReady,
+              s.copyWith(notifySummaryReady: !s.notifySummaryReady),
+            ),
+            tile(
+              l10n.settingsNotifyMoodleChanges,
+              l10n.settingsNotifyMoodleChangesHelp,
+              s.notifyMoodleChanges,
+              s.copyWith(notifyMoodleChanges: !s.notifyMoodleChanges),
+            ),
+          ],
         ),
         Padding(
           padding: EdgeInsetsDirectional.symmetric(
-            horizontal: tokens.spaceMd,
-            vertical: tokens.spaceXs,
+            horizontal: tokens.spaceMd + 4,
+            vertical: tokens.spaceSm,
           ),
           child: Text(
             l10n.settingsNotificationsNote,
@@ -193,13 +205,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AheadListTile(
-          leadingIcon: connected ? Icons.link : Icons.link_off,
-          title: l10n.settingsMoodle,
-          subtitle: status,
+        AheadGroup(
+          children: [
+            AheadListTile(
+              leadingIcon: connected ? Icons.link : Icons.link_off,
+              tone: connected ? AheadTone.powder : AheadTone.neutral,
+              title: l10n.settingsMoodle,
+              subtitle: status,
+            ),
+          ],
         ),
         Padding(
-          padding: EdgeInsetsDirectional.symmetric(horizontal: tokens.spaceMd),
+          padding: EdgeInsetsDirectional.fromSTEB(
+            tokens.spaceMd,
+            tokens.spaceSm,
+            tokens.spaceMd,
+            0,
+          ),
           child: connected
               ? AheadSecondaryButton(
                   label: l10n.settingsDisconnect,

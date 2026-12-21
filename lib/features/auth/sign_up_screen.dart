@@ -77,7 +77,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       children: [
         Text(
           AppLocalizations.of(context).authSignUpIntro,
-          style: Theme.of(context).textTheme.titleMedium,
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
         const DemoModeNotice(),
         AutofillGroup(

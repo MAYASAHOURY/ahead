@@ -25,7 +25,7 @@ class DemoModeNotice extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.tertiaryContainer,
-          borderRadius: BorderRadius.circular(tokens.radiusMd),
+          borderRadius: BorderRadius.circular(tokens.radiusLg),
         ),
         child: Padding(
           padding: EdgeInsetsDirectional.all(tokens.spaceMd),

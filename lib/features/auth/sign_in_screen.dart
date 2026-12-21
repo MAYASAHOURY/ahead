@@ -70,9 +70,21 @@ class _SignInScreenState extends State<SignInScreen> {
     return AuthFormScaffold(
       title: AppLocalizations.of(context).authSignInTitle,
       children: [
-        Text(
-          AppLocalizations.of(context).authWelcome,
-          style: Theme.of(context).textTheme.headlineSmall,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AheadEmoji(
+              '🌤️',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            SizedBox(width: context.tokens.spaceSm),
+            Expanded(
+              child: Text(
+                AppLocalizations.of(context).authWelcome,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ),
+          ],
         ),
         const DemoModeNotice(),
         AutofillGroup(

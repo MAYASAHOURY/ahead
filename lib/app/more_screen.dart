@@ -20,14 +20,20 @@ class MoreScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.screenMore)),
       body: ListView(
+        padding: const EdgeInsetsDirectional.only(top: 8),
         children: [
-          AheadListTile(
-            leadingIcon: Icons.settings_outlined,
-            title: l10n.screenSettings,
-            onTap: () => context.go(AppRoutes.settings),
+          AheadGroup(
+            children: [
+              AheadListTile(
+                leadingIcon: Icons.settings_outlined,
+                tone: AheadTone.powder,
+                title: l10n.screenSettings,
+                onTap: () => context.go(AppRoutes.settings),
+              ),
+              // M1: after sign-out the auth gate shows S-1.
+              SignOutTile(auth: auth),
+            ],
           ),
-          // M1: after sign-out the auth gate shows S-1.
-          SignOutTile(auth: auth),
         ],
       ),
     );
