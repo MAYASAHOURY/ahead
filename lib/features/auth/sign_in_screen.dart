@@ -70,21 +70,10 @@ class _SignInScreenState extends State<SignInScreen> {
     return AuthFormScaffold(
       title: AppLocalizations.of(context).authSignInTitle,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AheadEmoji(
-              '🌤️',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            SizedBox(width: context.tokens.spaceSm),
-            Expanded(
-              child: Text(
-                AppLocalizations.of(context).authWelcome,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-            ),
-          ],
+        Text(
+          AppLocalizations.of(context).authWelcome,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
         const DemoModeNotice(),
         AutofillGroup(
@@ -128,7 +117,6 @@ class _SignInScreenState extends State<SignInScreen> {
           label: _busy
               ? AppLocalizations.of(context).authSigningIn
               : AppLocalizations.of(context).authSignInAction,
-          icon: Icons.login,
           onPressed: _busy ? null : _submit,
         ),
         if (_busy) const LinearProgressIndicator(),

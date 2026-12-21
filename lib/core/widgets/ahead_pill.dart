@@ -35,29 +35,103 @@ class AheadPill extends StatelessWidget {
     final foreground = emphasized
         ? (neutral ? Colors.white : colors.background)
         : colors.foreground;
-    final style = theme.textTheme.labelMedium?.copyWith(color: foreground);
+    final style = theme.textTheme.labelMedium?.copyWith(
+      fontSize: 12.5,
+      letterSpacing: 0,
+      color: foreground,
+    );
     final icon = this.icon;
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(999),
-      ),
+      // A capsule on one line, a neat rounded box when the text wraps.
+      decoration: ShapeDecoration(shape: aheadShape(14), color: background),
       child: Padding(
         padding: EdgeInsetsDirectional.symmetric(
-          horizontal: tokens.spaceSm + 2,
-          vertical: tokens.spaceXs + 1,
+          horizontal: tokens.spaceSm + 3,
+          vertical: tokens.spaceXs + 2,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
               Icon(icon, size: (style?.fontSize ?? 12) + 3, color: foreground),
-              SizedBox(width: tokens.spaceXs),
+              SizedBox(width: tokens.spaceXs + 1),
             ],
-            Flexible(child: Text(label, style: style)),
+            Flexible(child: _BalancedText(label, style: style)),
           ],
         ),
       ),
     );
+  }
+}
+
+/// Text that, when it needs more than one line, breaks into lines of similar
+/// length, so a date is never left alone on the last one.
+class _BalancedText extends StatefulWidget {
+  const _BalancedText(this.text, {this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  State<_BalancedText> createState() => _BalancedTextState();
+}
+
+class _BalancedTextState extends State<_BalancedText> {
+  @override
+  void initState() {
+    super.initState();
+    // A fallback font (the arrow, on the web) can arrive after the first
+    // layout and change the text's width: measure again then.
+    PaintingBinding.instance.systemFonts.addListener(_measureAgain);
+  }
+
+  @override
+  void dispose() {
+    PaintingBinding.instance.systemFonts.removeListener(_measureAgain);
+    super.dispose();
+  }
+
+  void _measureAgain() => setState(() {});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: _balancedWidth(context, constraints.maxWidth),
+        ),
+        child: Text(widget.text, style: widget.style),
+      ),
+    );
+  }
+
+  /// The narrowest width that keeps the same number of lines as [maxWidth].
+  double _balancedWidth(BuildContext context, double maxWidth) {
+    if (!maxWidth.isFinite) return maxWidth;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: widget.text,
+        style: DefaultTextStyle.of(context).style.merge(widget.style),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    )..layout(maxWidth: maxWidth);
+    final lines = painter.computeLineMetrics().length;
+    var width = maxWidth;
+    if (lines > 1) {
+      var low = maxWidth / 2;
+      while (width - low > 1) {
+        final middle = (low + width) / 2;
+        painter.layout(maxWidth: middle);
+        if (painter.computeLineMetrics().length > lines) {
+          low = middle;
+        } else {
+          width = middle;
+        }
+      }
+    }
+    painter.dispose();
+    return width.ceilToDouble().clamp(0, maxWidth);
   }
 }

@@ -43,31 +43,30 @@ class _CoursePageScreenState extends State<CoursePageScreen> {
         final title = snapshot is Ready<CoursePage>
             ? snapshot.data.course.name
             : AppLocalizations.of(context).coursesCoursePageTitle;
-        return Scaffold(
-          appBar: AppBar(title: Text(title)),
-          body: SafeArea(
-            child: switch (snapshot) {
-              Loading() => const AheadLoadingState(),
-              Empty() ||
-              Failed(
-                error: DomainError(kind: DomainErrorKind.notFound),
-              ) => AheadEmptyState(
-                icon: Icons.search_off,
-                title: AppLocalizations.of(context).coursesCourseNotFoundTitle,
-                message: AppLocalizations.of(
-                  context,
-                ).coursesCourseNotFoundMessage,
+        return AheadScaffold(
+          title: title,
+          glow: AheadTone.powder,
+          body: switch (snapshot) {
+            Loading() => const AheadLoadingState(),
+            Empty() ||
+            Failed(
+              error: DomainError(kind: DomainErrorKind.notFound),
+            ) => AheadEmptyState(
+              icon: AheadIcons.notFound,
+              title: AppLocalizations.of(context).coursesCourseNotFoundTitle,
+              message: AppLocalizations.of(
+                context,
+              ).coursesCourseNotFoundMessage,
+            ),
+            Failed(:final error) => AheadErrorState(
+              message: coursesErrorText(
+                AppLocalizations.of(context),
+                error.kind,
               ),
-              Failed(:final error) => AheadErrorState(
-                message: coursesErrorText(
-                  AppLocalizations.of(context),
-                  error.kind,
-                ),
-                onRetry: _retry,
-              ),
-              Ready(:final data, :final sync) => _page(context, data, sync),
-            },
-          ),
+              onRetry: _retry,
+            ),
+            Ready(:final data, :final sync) => _page(context, data, sync),
+          },
         );
       },
     );
@@ -85,69 +84,76 @@ class _CoursePageScreenState extends State<CoursePageScreen> {
       child: Text(text, style: theme.textTheme.bodyMedium),
     );
     return ListView(
-      padding: EdgeInsetsDirectional.only(bottom: tokens.spaceLg),
+      padding: EdgeInsetsDirectional.only(bottom: context.scrollEnd),
       children: [
         if (sync.isOffline) AheadOfflineBanner(lastUpdated: sync.lastUpdated),
-        AheadSectionHeader(
-          emoji: '📅',
+        AheadSection(
           title: AppLocalizations.of(context).coursesLecturesHeader,
-        ),
-        if (page.lectures.isEmpty)
-          none(AppLocalizations.of(context).coursesNoLectures),
-        AheadGroup(
           children: [
-            for (final l in page.lectures)
-              AheadListTile(
-                leadingIcon: Icons.co_present_outlined,
-                tone: AheadTone.blush,
-                title: AppLocalizations.of(
-                  context,
-                ).coursesLectureTitle(l.number, l.topic),
-                subtitle: formatDateTime(context, l.start),
-                onTap: onOpenLecture == null ? null : () => onOpenLecture(l.id),
-              ),
+            if (page.lectures.isEmpty)
+              none(AppLocalizations.of(context).coursesNoLectures),
+            AheadGroup(
+              children: [
+                for (final l in page.lectures)
+                  AheadListTile(
+                    leading: AheadDateTile(
+                      date: l.start,
+                      tone: AheadTone.blush,
+                    ),
+                    title: AppLocalizations.of(
+                      context,
+                    ).coursesLectureTitle(l.number, l.topic),
+                    subtitle: formatDateTime(context, l.start),
+                    onTap: onOpenLecture == null
+                        ? null
+                        : () => onOpenLecture(l.id),
+                  ),
+              ],
+            ),
           ],
         ),
-        AheadSectionHeader(
-          emoji: '📚',
+        AheadSection(
           title: AppLocalizations.of(context).coursesMaterialsHeader,
-        ),
-        if (page.materials.isEmpty)
-          none(AppLocalizations.of(context).coursesNoMaterials),
-        AheadGroup(
           children: [
-            for (final m in page.materials)
-              AheadListTile(
-                leadingIcon: Icons.description_outlined,
-                tone: AheadTone.powder,
-                title: m.title,
-                subtitle: AppLocalizations.of(
-                  context,
-                ).coursesUpdatedOn(formatDate(context, m.updatedAt)),
-              ),
+            if (page.materials.isEmpty)
+              none(AppLocalizations.of(context).coursesNoMaterials),
+            AheadGroup(
+              children: [
+                for (final m in page.materials)
+                  AheadListTile(
+                    leadingIcon: AheadIcons.material,
+                    tone: AheadTone.powder,
+                    title: m.title,
+                    subtitle: AppLocalizations.of(
+                      context,
+                    ).coursesUpdatedOn(formatDate(context, m.updatedAt)),
+                  ),
+              ],
+            ),
           ],
         ),
-        AheadSectionHeader(
-          emoji: '📝',
+        AheadSection(
           title: AppLocalizations.of(context).coursesAssignmentsHeader,
-        ),
-        if (page.assignments.isEmpty)
-          none(AppLocalizations.of(context).coursesNoAssignments),
-        AheadGroup(
           children: [
-            for (final a in page.assignments)
-              AheadListTile(
-                leadingIcon: a.submitted
-                    ? Icons.check_circle_outline
-                    : Icons.assignment_outlined,
-                tone: a.submitted ? AheadTone.sage : AheadTone.butter,
-                title: a.assignment.title,
-                subtitle: a.submitted
-                    ? '${AppLocalizations.of(context).coursesDueOn(formatDateTime(context, a.assignment.dueAt))} · ${AppLocalizations.of(context).coursesSubmitted}'
-                    : AppLocalizations.of(context).coursesDueOn(
-                        formatDateTime(context, a.assignment.dueAt),
-                      ),
-              ),
+            if (page.assignments.isEmpty)
+              none(AppLocalizations.of(context).coursesNoAssignments),
+            AheadGroup(
+              children: [
+                for (final a in page.assignments)
+                  AheadListTile(
+                    leading: AheadDateTile(
+                      date: a.assignment.dueAt,
+                      tone: a.submitted ? AheadTone.sage : AheadTone.butter,
+                    ),
+                    title: a.assignment.title,
+                    subtitle: a.submitted
+                        ? '${AppLocalizations.of(context).coursesDueOn(formatDateTime(context, a.assignment.dueAt))} · ${AppLocalizations.of(context).coursesSubmitted}'
+                        : AppLocalizations.of(context).coursesDueOn(
+                            formatDateTime(context, a.assignment.dueAt),
+                          ),
+                  ),
+              ],
+            ),
           ],
         ),
       ],

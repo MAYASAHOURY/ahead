@@ -73,43 +73,54 @@ class _DeleteDataScreenState extends State<DeleteDataScreen> {
     final l10n = AppLocalizations.of(context);
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsDeleteAll)),
-      body: SafeArea(
-        child: ListView(
-          padding: EdgeInsetsDirectional.all(tokens.spaceMd),
-          children: [
-            if (_busy) const LinearProgressIndicator(),
-            DemoModeNotice(body: l10n.settingsDeleteDemoBody),
+    return AheadScaffold(
+      title: l10n.settingsDeleteAll,
+      body: ListView(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          tokens.spaceMd,
+          tokens.spaceSm,
+          tokens.spaceMd,
+          context.scrollEnd,
+        ),
+        children: [
+          if (_busy) const LinearProgressIndicator(),
+          DemoModeNotice(body: l10n.settingsDeleteDemoBody),
+          SizedBox(height: tokens.spaceMd),
+          if (_error case final error?) ...[
+            AuthErrorBanner(message: error),
             SizedBox(height: tokens.spaceMd),
-            if (_error case final error?) ...[
-              AuthErrorBanner(message: error),
-              SizedBox(height: tokens.spaceMd),
-            ],
-            Text(l10n.settingsDeleteExplain, style: theme.textTheme.bodyLarge),
-            SizedBox(height: tokens.spaceMd),
-            TextField(
-              controller: _confirm,
-              enabled: !_busy,
-              autocorrect: false,
-              enableSuggestions: false,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _delete(),
-              decoration: InputDecoration(
-                labelText: l10n.settingsDeleteConfirmLabel(
-                  l10n.settingsDeleteWord,
-                ),
+          ],
+          Padding(
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: tokens.spaceSm,
+            ),
+            child: Text(
+              l10n.settingsDeleteExplain,
+              style: theme.textTheme.bodyLarge,
+            ),
+          ),
+          SizedBox(height: tokens.spaceMd),
+          TextField(
+            controller: _confirm,
+            enabled: !_busy,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _delete(),
+            decoration: InputDecoration(
+              labelText: l10n.settingsDeleteConfirmLabel(
+                l10n.settingsDeleteWord,
               ),
             ),
-            SizedBox(height: tokens.spaceMd),
-            AheadPrimaryButton(
-              label: _busy ? l10n.settingsDeleting : l10n.settingsDeleteAction,
-              icon: Icons.delete_forever,
-              destructive: true,
-              onPressed: (_busy || !_confirmed(l10n)) ? null : _delete,
-            ),
-          ],
-        ),
+          ),
+          SizedBox(height: tokens.spaceMd),
+          AheadPrimaryButton(
+            label: _busy ? l10n.settingsDeleting : l10n.settingsDeleteAction,
+            icon: AheadIcons.delete,
+            destructive: true,
+            onPressed: (_busy || !_confirmed(l10n)) ? null : _delete,
+          ),
+        ],
       ),
     );
   }

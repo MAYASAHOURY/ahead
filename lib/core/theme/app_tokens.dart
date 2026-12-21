@@ -13,6 +13,16 @@ const String kAheadFontFamily = 'Heebo';
 /// so body text renders slightly heavier (450) for legibility.
 const double kRegularWeightAxis = 450;
 
+/// Continuous ("squircle") corners, the smooth iOS shape, in place of plain
+/// circular ones.
+RoundedSuperellipseBorder aheadShape(
+  double radius, {
+  BorderSide side = BorderSide.none,
+}) => RoundedSuperellipseBorder(
+  side: side,
+  borderRadius: BorderRadius.circular(radius),
+);
+
 /// The colour families used to give content a meaning at a glance:
 /// lectures, assignments, done, Moodle/courses and AI-generated content.
 enum AheadTone {
@@ -41,7 +51,7 @@ enum AheadTone {
 @immutable
 class AheadPalette extends ThemeExtension<AheadPalette> {
   const AheadPalette({
-    this.canvas = const Color(0xFFF7F3EC),
+    this.canvas = const Color(0xFFF6F2EB),
     this.paper = const Color(0xFFFFFDFA),
     this.ink = const Color(0xFF1F1D1A),
     this.inkSoft = const Color(0xFF5E5850),
@@ -94,15 +104,45 @@ class AheadPalette extends ThemeExtension<AheadPalette> {
     AheadTone.lilac => (background: lilac, foreground: onLilac),
   };
 
-  /// Soft two-layer shadow for raised cards on the canvas.
-  List<BoxShadow> get softShadow => [
-    BoxShadow(color: ink.withValues(alpha: 0.04), blurRadius: 2),
-    BoxShadow(
-      color: ink.withValues(alpha: 0.06),
-      blurRadius: 18,
-      offset: const Offset(0, 6),
-    ),
-  ];
+  /// The brand accent (berry): links, the selected tab, focus, the bell.
+  Color get accent => onBlush;
+
+  /// "Done": filled check marks and switches that are on.
+  Color get done => const Color(0xFF4B7F3F);
+
+  /// A surface lit from above: a touch of white fading into [tone]'s colour.
+  Gradient surface(AheadTone tone) {
+    final base = this.tone(tone).background;
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: tone == AheadTone.neutral
+          ? [Colors.white, base]
+          : [Color.lerp(base, Colors.white, 0.5) ?? base, base],
+    );
+  }
+
+  /// Three layers: a crisp contact edge, a near shadow and a wide ambient
+  /// one. Pastel surfaces cast a shadow of their own colour.
+  List<BoxShadow> shadow(AheadTone tone) {
+    final cast = tone == AheadTone.neutral
+        ? const Color(0xFF6B5A45)
+        : this.tone(tone).foreground;
+    return [
+      BoxShadow(color: cast.withValues(alpha: 0.10), spreadRadius: 0.5),
+      BoxShadow(
+        color: cast.withValues(alpha: 0.06),
+        blurRadius: 6,
+        offset: const Offset(0, 2),
+      ),
+      BoxShadow(
+        color: cast.withValues(alpha: 0.10),
+        blurRadius: 32,
+        spreadRadius: -6,
+        offset: const Offset(0, 16),
+      ),
+    ];
+  }
 
   @override
   AheadPalette copyWith({Color? canvas, Color? paper, Color? ink}) =>
@@ -160,10 +200,10 @@ class AheadTokens extends ThemeExtension<AheadTokens> {
     this.spaceMd = 16,
     this.spaceLg = 24,
     this.spaceXl = 32,
-    this.radiusSm = 10,
-    this.radiusMd = 14,
-    this.radiusLg = 22,
-    this.radiusXl = 28,
+    this.radiusSm = 12,
+    this.radiusMd = 18,
+    this.radiusLg = 28,
+    this.radiusXl = 36,
     this.minTapTarget = 48,
     this.iconSizeLg = 48,
   });

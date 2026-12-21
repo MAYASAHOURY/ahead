@@ -77,6 +77,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       children: [
         Text(
           AppLocalizations.of(context).authSignUpIntro,
+          textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const DemoModeNotice(),
@@ -146,7 +147,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
           label: _busy
               ? AppLocalizations.of(context).authSigningUp
               : AppLocalizations.of(context).authSignUpAction,
-          icon: Icons.person_add_alt_1,
           onPressed: _busy ? null : _submit,
         ),
         if (_busy) const LinearProgressIndicator(),

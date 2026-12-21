@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/theme/app_tokens.dart';
+import 'package:ahead/core/widgets/ahead_icons.dart';
 import 'package:ahead/core/widgets/ahead_pill.dart';
 
 /// Badge required on every piece of AI-generated content (summaries,
@@ -17,7 +18,7 @@ class AiGeneratedLabel extends StatelessWidget {
       excludeSemantics: true,
       child: AheadPill(
         label: l10n.aiGeneratedLabel,
-        icon: Icons.auto_awesome_outlined,
+        icon: AheadIcons.summaryReady,
         tone: AheadTone.lilac,
       ),
     );

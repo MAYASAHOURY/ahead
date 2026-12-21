@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/core/widgets/ahead_format.dart';
+import 'package:ahead/core/widgets/ahead_icons.dart';
 import 'package:ahead/core/widgets/ahead_pill.dart';
 
 /// "מועד ההגשה השתנה: 12.12 ← 15.12" (US-6 edge), shown on an assignment
@@ -27,7 +28,7 @@ class AheadDeadlineChangedTag extends StatelessWidget {
         ltrIsolate(formatShortDate(from)),
         ltrIsolate(formatShortDate(to)),
       ),
-      icon: Icons.event_repeat,
+      icon: AheadIcons.deadlineMoved,
       tone: AheadTone.butter,
     );
   }

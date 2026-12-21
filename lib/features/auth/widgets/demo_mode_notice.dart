@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/theme/app_tokens.dart';
+import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
 
 /// Always-visible notice that a Sprint 01 feature runs in demo mode (PRD M1
@@ -22,18 +23,20 @@ class DemoModeNotice extends StatelessWidget {
       container: true,
       label: '${l10n.authDemoModeTitle}. $body',
       excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.tertiaryContainer,
-          borderRadius: BorderRadius.circular(tokens.radiusLg),
-        ),
+      child: AheadSurface(
+        tone: AheadTone.lilac,
+        radius: 24,
         child: Padding(
           padding: EdgeInsetsDirectional.all(tokens.spaceMd),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline, color: colors.onTertiaryContainer),
-              SizedBox(width: tokens.spaceSm),
+              Icon(
+                AheadIcons.info,
+                size: 22,
+                color: colors.onTertiaryContainer,
+              ),
+              SizedBox(width: tokens.spaceSm + 4),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

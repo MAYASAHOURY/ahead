@@ -45,25 +45,30 @@ class LectureHeader extends StatelessWidget {
     final when = formatLectureWhen(l10n, now, lecture.start);
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
-        tokens.spaceMd + 4,
-        tokens.spaceSm,
-        tokens.spaceMd + 4,
+        tokens.spaceLg,
+        tokens.spaceMd,
+        tokens.spaceLg,
         tokens.spaceSm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AheadEmoji('🧠', size: 30),
-          SizedBox(height: tokens.spaceSm),
+          const ExcludeSemantics(
+            child: AheadSurface(
+              tone: AheadTone.lilac,
+              radius: 21,
+              child: SizedBox.square(
+                dimension: 60,
+                child: Center(child: AheadEmoji('🧠', size: 30)),
+              ),
+            ),
+          ),
+          SizedBox(height: tokens.spaceMd),
           Semantics(
             header: true,
             child: Text(
               title,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-                fontVariations: const [FontVariation.weight(800)],
-                letterSpacing: -0.4,
-              ),
+              style: theme.textTheme.headlineMedium?.copyWith(height: 1.2),
             ),
           ),
           SizedBox(height: tokens.spaceSm),
@@ -71,7 +76,7 @@ class LectureHeader extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: Icon(
-                  Icons.schedule,
+                  AheadIcons.time,
                   size: 18,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -80,7 +85,7 @@ class LectureHeader extends StatelessWidget {
               Expanded(
                 child: Text(
                   location == null ? when : '$when · $location',
-                  style: theme.textTheme.bodyMedium?.copyWith(
+                  style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -102,7 +107,7 @@ class SampleSummaryLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return AheadPill(
       label: AppLocalizations.of(context).lecturePrepSampleLabel,
-      icon: Icons.edit_note_outlined,
+      icon: AheadIcons.sample,
       tone: AheadTone.powder,
     );
   }
@@ -128,7 +133,7 @@ class PartialSummaryNote extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline, color: context.palette.onButter),
+              Icon(AheadIcons.info, color: context.palette.onButter),
               SizedBox(width: tokens.spaceSm),
               Expanded(
                 child: Column(
@@ -164,117 +169,133 @@ class SummaryParts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.tokens;
-    // Before → today → how they connect: each its own card and colour,
-    // joined by a quiet connector so the progression reads at a glance.
+    // Before → today → how they connect: one card read as a short story,
+    // with a numbered line running through it.
     final parts = [
-      (l10n.lecturePrepPrevious, summary.previous, AheadTone.neutral, 1),
+      (l10n.lecturePrepPrevious, summary.previous, AheadTone.powder, 1),
       (l10n.lecturePrepTodayPart, summary.today, AheadTone.blush, 2),
       (l10n.lecturePrepLink, summary.link, AheadTone.lilac, 3),
     ].where((part) => part.$2 != null).toList();
     return Padding(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: tokens.spaceMd,
-        vertical: tokens.spaceSm,
+        vertical: tokens.spaceSm + 4,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < parts.length; i++) ...[
-            if (i > 0) const _PartConnector(),
-            _SummaryPartCard(
-              number: parts[i].$4,
-              heading: parts[i].$1,
-              text: parts[i].$2!,
-              tone: parts[i].$3,
-            ),
+      child: AheadCard(
+        radius: tokens.radiusXl,
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 22, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, part) in parts.indexed)
+              _SummaryStep(
+                number: part.$4,
+                heading: part.$1,
+                text: part.$2!,
+                tone: part.$3,
+                last: i == parts.length - 1,
+              ),
           ],
-        ],
+        ),
       ),
     );
   }
 }
 
-/// One part of the summary: a numbered heading and the text, in [tone].
-class _SummaryPartCard extends StatelessWidget {
-  const _SummaryPartCard({
+/// One step of the summary: a numbered marker on the running line, a heading
+/// and the text.
+class _SummaryStep extends StatelessWidget {
+  const _SummaryStep({
     required this.number,
     required this.heading,
     required this.text,
     required this.tone,
+    required this.last,
   });
 
   final int number;
   final String heading;
   final String text;
   final AheadTone tone;
+  final bool last;
+
+  static const _marker = 34.0;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final palette = context.palette;
-    final accent = tone == AheadTone.neutral
-        ? palette.onPowder
-        : palette.tone(tone).foreground;
-    return AheadCard(
-      tone: tone,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              ExcludeSemantics(
+    final colors = palette.tone(tone);
+    return Stack(
+      children: [
+        if (!last)
+          PositionedDirectional(
+            start: _marker / 2 - 1,
+            top: _marker + 6,
+            bottom: 6,
+            child: Container(
+              width: 2,
+              decoration: ShapeDecoration(
+                shape: const StadiumBorder(),
+                color: palette.hairline,
+              ),
+            ),
+          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(
+              child: MediaQuery.withNoTextScaling(
                 child: Container(
-                  width: 26,
-                  height: 26,
+                  width: _marker,
+                  height: _marker,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: accent,
-                    shape: BoxShape.circle,
+                  decoration: ShapeDecoration(
+                    shape: const CircleBorder(),
+                    color: colors.background,
                   ),
                   child: Text(
                     '$number',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: Colors.white,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: colors.foreground,
                     ),
                   ),
                 ),
               ),
-              SizedBox(width: tokens.spaceSm),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    heading,
-                    style: theme.textTheme.titleSmall?.copyWith(color: accent),
-                  ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(top: 5, bottom: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        heading,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontSize: 15,
+                          color: colors.foreground,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: tokens.spaceXs),
+                    Text(
+                      text,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: 17,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-          SizedBox(height: tokens.spaceSm),
-          Text(text, style: theme.textTheme.bodyLarge),
-        ],
-      ),
-    );
-  }
-}
-
-/// The quiet arrow between two summary parts. Decorative.
-class _PartConnector extends StatelessWidget {
-  const _PartConnector();
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox(
-        height: 28,
-        child: Icon(
-          Icons.arrow_downward_rounded,
-          size: 18,
-          color: context.palette.inkSoft.withValues(alpha: 0.6),
+            ),
+          ],
         ),
-      ),
+      ],
     );
   }
 }
@@ -293,19 +314,19 @@ class SummaryStatusMessage extends StatelessWidget {
     final theme = Theme.of(context);
     final (icon, title, body) = switch (status) {
       SummaryStatus.preparing => (
-        Icons.hourglass_top_outlined,
+        AheadIcons.summaryWaiting,
         l10n.lecturePrepPreparingTitle,
         l10n.lecturePrepPreparingBody,
       ),
       SummaryStatus.noMaterials => (
-        Icons.folder_off_outlined,
+        AheadIcons.noMaterials,
         l10n.lecturePrepNoMaterialsTitle,
         l10n.lecturePrepNoMaterialsBody,
       ),
       SummaryStatus.unavailable ||
       SummaryStatus.ready ||
       SummaryStatus.partial => (
-        Icons.cloud_off_outlined,
+        AheadIcons.offline,
         l10n.lecturePrepUnavailableTitle,
         l10n.lecturePrepUnavailableBody,
       ),
@@ -416,15 +437,15 @@ class SummaryRating extends StatelessWidget {
             ),
             button(
               Rating.up,
-              Icons.thumb_up_outlined,
-              Icons.thumb_up,
+              AheadIcons.thumbUp,
+              AheadIcons.thumbUpFilled,
               l10n.lecturePrepRateUp,
             ),
             SizedBox(width: tokens.spaceXs),
             button(
               Rating.down,
-              Icons.thumb_down_outlined,
-              Icons.thumb_down,
+              AheadIcons.thumbDown,
+              AheadIcons.thumbDownFilled,
               l10n.lecturePrepRateDown,
             ),
           ],
@@ -447,12 +468,12 @@ class MaterialsList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AheadSectionHeader(emoji: '📚', title: l10n.lecturePrepMaterialsHeader),
+        AheadSectionHeader(title: l10n.lecturePrepMaterialsHeader),
         AheadGroup(
           children: [
             for (final material in materials)
               AheadListTile(
-                leadingIcon: Icons.description_outlined,
+                leadingIcon: AheadIcons.material,
                 tone: AheadTone.powder,
                 title: material.title,
                 subtitle: l10n.lecturePrepMaterialUpdated(
@@ -488,7 +509,7 @@ class LectureModeTeaser extends StatelessWidget {
           children: [
             AheadSecondaryButton(
               label: l10n.lecturePrepLectureMode,
-              icon: Icons.co_present_outlined,
+              icon: AheadIcons.lecture,
               onPressed: null,
             ),
             SizedBox(height: tokens.spaceXs),

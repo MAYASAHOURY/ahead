@@ -101,24 +101,23 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
     final l10n = AppLocalizations.of(context);
     return ScaffoldMessenger(
       key: _messenger,
-      child: Scaffold(
-        appBar: AppBar(title: Text(l10n.screenAssignments)),
-        body: SafeArea(
-          child: StreamBuilder<Snapshot<List<AssignmentItem>>>(
-            stream: _stream,
-            builder: (context, snap) =>
-                switch (snap.data ?? const Loading<List<AssignmentItem>>()) {
-                  Loading() => const AheadLoadingState(),
-                  Empty() => AheadEmptyState(
-                    icon: Icons.assignment_turned_in_outlined,
-                    emoji: '📝',
-                    title: l10n.assignmentsEmpty,
-                    message: l10n.assignmentsEmptyHelp,
-                  ),
-                  Failed() => AheadErrorState(onRetry: _retry),
-                  Ready(:final data, :final sync) => _list(context, data, sync),
-                },
-          ),
+      child: AheadScaffold(
+        title: l10n.screenAssignments,
+        large: true,
+        glow: AheadTone.butter,
+        body: StreamBuilder<Snapshot<List<AssignmentItem>>>(
+          stream: _stream,
+          builder: (context, snap) =>
+              switch (snap.data ?? const Loading<List<AssignmentItem>>()) {
+                Loading() => const AheadLoadingState(),
+                Empty() => AheadEmptyState(
+                  emoji: '📝',
+                  title: l10n.assignmentsEmpty,
+                  message: l10n.assignmentsEmptyHelp,
+                ),
+                Failed() => AheadErrorState(onRetry: _retry),
+                Ready(:final data, :final sync) => _list(context, data, sync),
+              },
         ),
       ),
     );
@@ -133,31 +132,35 @@ class _AssignmentsScreenState extends State<AssignmentsScreen> {
     final theme = Theme.of(context);
     final now = _now();
     return ListView(
-      padding: EdgeInsetsDirectional.only(bottom: tokens.spaceLg),
+      padding: EdgeInsetsDirectional.only(bottom: context.scrollEnd),
       children: [
         if (sync.isOffline) AheadOfflineBanner(lastUpdated: sync.lastUpdated),
         Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
+            tokens.spaceLg - 4,
+            0,
+            tokens.spaceLg,
             tokens.spaceMd,
-            tokens.spaceSm,
-            tokens.spaceMd,
-            tokens.spaceXs,
           ),
           child: Text(
             AppLocalizations.of(context).assignmentsPersonalNote,
-            style: theme.textTheme.bodySmall?.copyWith(
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.45,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
-        for (final item in items)
-          AssignmentRow(
+        for (final (i, item) in items.indexed)
+          AheadEntrance(
             key: ValueKey(item.assignment.id),
-            item: item,
-            now: now,
-            shownSubmitted: _saving[item.assignment.id] ?? item.submitted,
-            saving: _saving.containsKey(item.assignment.id),
-            onChanged: (value) => _setSubmitted(item, value),
+            order: i,
+            child: AssignmentRow(
+              item: item,
+              now: now,
+              shownSubmitted: _saving[item.assignment.id] ?? item.submitted,
+              saving: _saving.containsKey(item.assignment.id),
+              onChanged: (value) => _setSubmitted(item, value),
+            ),
           ),
       ],
     );
@@ -193,7 +196,6 @@ class AssignmentRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final due = item.assignment.dueAt;
     final status = shownSubmitted
         ? l10n.assignmentsSubmitted
@@ -202,73 +204,61 @@ class AssignmentRow extends StatelessWidget {
         : l10n.assignmentsDaysLeft(calendarDaysBetween(now, due));
     final previous = item.previousDueAt;
     final daysLeft = calendarDaysBetween(now, due);
-    // Colour = state at a glance: done, late, due within 3 days, later.
+    // Colour = state at a glance: done, late, due within 3 days, later. It
+    // tints the date and the status label; the card itself stays calm.
     final tone = shownSubmitted
         ? AheadTone.sage
         : overdue
         ? AheadTone.blush
         : daysLeft <= 3
         ? AheadTone.butter
-        : AheadTone.neutral;
-    final palette = context.palette;
-    final radius = BorderRadius.circular(tokens.radiusLg);
+        : AheadTone.powder;
     return Padding(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: tokens.spaceMd,
-        vertical: tokens.spaceXs + 2,
+        vertical: 6,
       ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: radius,
-          boxShadow: tone == AheadTone.neutral ? palette.softShadow : null,
-        ),
-        child: Material(
-          color: palette.tone(tone).background,
-          borderRadius: radius,
-          clipBehavior: Clip.antiAlias,
-          child: CheckboxListTile(
-            value: shownSubmitted,
-            onChanged: saving ? null : (value) => onChanged(value ?? false),
-            controlAffinity: ListTileControlAffinity.leading,
-            contentPadding: EdgeInsetsDirectional.fromSTEB(
-              tokens.spaceSm,
-              tokens.spaceSm,
-              tokens.spaceMd,
-              tokens.spaceSm,
-            ),
-            title: Text(
-              item.assignment.title,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                fontVariations: const [FontVariation.weight(700)],
+      child: AheadSurface(
+        tone: shownSubmitted ? AheadTone.sage : AheadTone.neutral,
+        child: CheckboxListTile(
+          value: shownSubmitted,
+          onChanged: saving ? null : (value) => onChanged(value ?? false),
+          controlAffinity: ListTileControlAffinity.leading,
+          checkboxScaleFactor: 1.4,
+          contentPadding: const EdgeInsetsDirectional.fromSTEB(10, 10, 16, 10),
+          title: Text(
+            item.assignment.title,
+            style: theme.textTheme.titleMedium?.copyWith(fontSize: 18),
+          ),
+          secondary: AheadDateTile(
+            date: due,
+            tone: shownSubmitted ? AheadTone.neutral : tone,
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${item.courseName} · ${l10n.assignmentsDueOn(formatDueDate(due))}',
               ),
-            ),
-            secondary: overdue
-                ? Icon(Icons.warning_amber_rounded, color: colors.error)
-                : null,
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${item.courseName} · ${l10n.assignmentsDueOn(formatDueDate(due))}',
-                ),
-                Text(
-                  status,
-                  style: overdue
-                      ? theme.textTheme.bodyMedium?.copyWith(
-                          color: colors.error,
-                          fontWeight: FontWeight.w600,
-                        )
-                      : null,
-                ),
-                if (item.deadlineChanged && previous != null)
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(top: tokens.spaceSm),
-                    child: AheadDeadlineChangedTag(from: previous, to: due),
+              SizedBox(height: tokens.spaceSm + 2),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  AheadPill(
+                    label: status,
+                    tone: shownSubmitted ? AheadTone.neutral : tone,
+                    icon: shownSubmitted
+                        ? AheadIcons.done
+                        : overdue
+                        ? Icons.warning_amber_rounded
+                        : AheadIcons.time,
                   ),
-              ],
-            ),
+                  if (item.deadlineChanged && previous != null)
+                    AheadDeadlineChangedTag(from: previous, to: due),
+                ],
+              ),
+            ],
           ),
         ),
       ),

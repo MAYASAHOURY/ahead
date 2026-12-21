@@ -15,17 +15,15 @@ class PlannedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: ListView(
-        children: [
-          AheadEmptyState(
-            icon: Icons.event_note_outlined,
-            emoji: '🌿',
-            title: l10n.plannedTitle,
-            message: l10n.plannedMessage,
-          ),
-        ],
+    return AheadScaffold(
+      title: title,
+      // As a tab it gets a tab's large title; opened from a screen, not.
+      large: !(ModalRoute.of(context)?.canPop ?? false),
+      glow: AheadTone.sage,
+      body: AheadEmptyState(
+        emoji: '🌿',
+        title: l10n.plannedTitle,
+        message: l10n.plannedMessage,
       ),
     );
   }

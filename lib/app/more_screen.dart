@@ -17,15 +17,17 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.screenMore)),
+    return AheadScaffold(
+      title: l10n.screenMore,
+      large: true,
+      glow: AheadTone.lilac,
       body: ListView(
-        padding: const EdgeInsetsDirectional.only(top: 8),
+        padding: EdgeInsetsDirectional.only(top: 4, bottom: context.scrollEnd),
         children: [
           AheadGroup(
             children: [
               AheadListTile(
-                leadingIcon: Icons.settings_outlined,
+                leadingIcon: AheadIcons.settings,
                 tone: AheadTone.powder,
                 title: l10n.screenSettings,
                 onTap: () => context.go(AppRoutes.settings),

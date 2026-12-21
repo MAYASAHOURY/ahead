@@ -28,15 +28,15 @@ class AheadSectionHeader extends StatelessWidget {
     final actionLabel = this.actionLabel;
     final emoji = this.emoji;
     final style = theme.textTheme.titleLarge?.copyWith(
-      fontSize: 20,
+      fontSize: 21,
       color: theme.colorScheme.onSurface,
     );
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
-        tokens.spaceMd + 4,
-        tokens.spaceMd,
+        tokens.spaceLg,
+        tokens.spaceLg - 4,
+        tokens.spaceSm + 4,
         tokens.spaceSm,
-        tokens.spaceXs,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -50,10 +50,33 @@ class AheadSectionHeader extends StatelessWidget {
           ),
           if (actionLabel != null)
             Flexible(
-              child: TextButton(onPressed: onAction, child: Text(actionLabel)),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: onAction,
+                  child: Text(actionLabel),
+                ),
+              ),
             ),
         ],
       ),
     );
   }
+}
+
+/// A heading together with its content: one block of a page.
+class AheadSection extends StatelessWidget {
+  const AheadSection({required this.title, required this.children, super.key});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      AheadSectionHeader(title: title),
+      ...children,
+    ],
+  );
 }
