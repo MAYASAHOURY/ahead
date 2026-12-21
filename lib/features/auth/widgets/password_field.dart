@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
+import 'package:ahead/core/widgets/widgets.dart';
 
 /// Password input, hidden by default, with a labelled show/hide button.
 /// The value is never logged or stored by this widget.
@@ -50,7 +51,7 @@ class _PasswordFieldState extends State<PasswordField> {
         helperMaxLines: 2,
         errorMaxLines: 3,
         suffixIcon: IconButton(
-          icon: Icon(_obscured ? Icons.visibility : Icons.visibility_off),
+          icon: Icon(_obscured ? AheadIcons.show : AheadIcons.hide, size: 22),
           tooltip: _obscured
               ? AppLocalizations.of(context).authShowPassword
               : AppLocalizations.of(context).authHidePassword,

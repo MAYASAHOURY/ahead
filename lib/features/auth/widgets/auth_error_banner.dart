@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/theme/app_tokens.dart';
+import 'package:ahead/core/widgets/widgets.dart';
 
 /// A form-level error (e.g. "האימייל או הסיסמה שגויים"), announced to screen
 /// readers as soon as it appears.
@@ -26,7 +27,7 @@ class AuthErrorBanner extends StatelessWidget {
           padding: EdgeInsetsDirectional.all(tokens.spaceMd),
           child: Row(
             children: [
-              Icon(Icons.error_outline, color: colors.onErrorContainer),
+              Icon(AheadIcons.error, color: colors.onErrorContainer),
               SizedBox(width: tokens.spaceSm),
               Expanded(
                 child: Text(

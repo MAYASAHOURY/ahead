@@ -86,50 +86,56 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = context.tokens;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
-      body: SafeArea(
-        child: ListView(
-          padding: EdgeInsetsDirectional.only(bottom: tokens.spaceLg),
-          children: [
-            AheadSectionHeader(title: l10n.settingsNotificationsHeader),
-            StreamBuilder<Snapshot<UserSettings>>(
-              stream: _settings,
-              builder: (context, snap) =>
-                  switch (snap.data ?? const Loading<UserSettings>()) {
-                    Loading() => const AheadLoadingState(),
-                    Ready(:final data) => _switches(context, _pending ?? data),
-                    Empty() || Failed() => AheadErrorState(
-                      onRetry: () => setState(
-                        () => _settings = widget.settings.watchSettings(),
-                      ),
-                    ),
-                  },
-            ),
-            AheadSectionHeader(title: l10n.settingsConnectionsHeader),
-            StreamBuilder<Snapshot<List<Connection>>>(
-              stream: _connections,
-              builder: (context, snap) {
-                final snapshot = snap.data;
-                final moodle = snapshot is Ready<List<Connection>>
-                    ? snapshot.data
-                          .where((c) => c.type == ConnectionType.moodle)
-                          .firstOrNull
-                    : null;
-                return _moodleRow(context, moodle);
-              },
-            ),
-            AheadSectionHeader(title: l10n.settingsAccountHeader),
-            SignOutTile(auth: widget.auth),
-            AheadListTile(
-              leadingIcon: Icons.delete_forever_outlined,
-              title: l10n.settingsDeleteAll,
-              subtitle: l10n.settingsDeleteAllSubtitle,
-              onTap: widget.onDeleteData,
-            ),
-          ],
-        ),
+    return AheadScaffold(
+      title: l10n.settingsTitle,
+      glow: AheadTone.sage,
+      body: ListView(
+        padding: EdgeInsetsDirectional.only(bottom: context.scrollEnd),
+        children: [
+          AheadSectionHeader(title: l10n.settingsNotificationsHeader),
+          StreamBuilder<Snapshot<UserSettings>>(
+            stream: _settings,
+            builder: (context, snap) => switch (snap.data ??
+                const Loading<UserSettings>()) {
+              Loading() => const AheadLoadingState(),
+              Ready(:final data) => _switches(context, _pending ?? data),
+              Empty() || Failed() => AheadErrorState(
+                onRetry: () =>
+                    setState(() => _settings = widget.settings.watchSettings()),
+              ),
+            },
+          ),
+          AheadSectionHeader(title: l10n.settingsConnectionsHeader),
+          StreamBuilder<Snapshot<List<Connection>>>(
+            stream: _connections,
+            builder: (context, snap) {
+              final snapshot = snap.data;
+              final moodle = snapshot is Ready<List<Connection>>
+                  ? snapshot.data
+                        .where((c) => c.type == ConnectionType.moodle)
+                        .firstOrNull
+                  : null;
+              return _moodleRow(context, moodle);
+            },
+          ),
+          AheadSection(
+            title: l10n.settingsAccountHeader,
+            children: [
+              AheadGroup(
+                children: [
+                  SignOutTile(auth: widget.auth),
+                  AheadListTile(
+                    leadingIcon: AheadIcons.delete,
+                    tone: AheadTone.blush,
+                    title: l10n.settingsDeleteAll,
+                    subtitle: l10n.settingsDeleteAllSubtitle,
+                    onTap: widget.onDeleteData,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -148,32 +154,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        tile(
-          l10n.settingsNotifyAssignments,
-          l10n.settingsNotifyAssignmentsHelp,
-          s.notifyAssignments,
-          s.copyWith(notifyAssignments: !s.notifyAssignments),
-        ),
-        tile(
-          l10n.settingsNotifySummaryReady,
-          l10n.settingsNotifySummaryReadyHelp,
-          s.notifySummaryReady,
-          s.copyWith(notifySummaryReady: !s.notifySummaryReady),
-        ),
-        tile(
-          l10n.settingsNotifyMoodleChanges,
-          l10n.settingsNotifyMoodleChangesHelp,
-          s.notifyMoodleChanges,
-          s.copyWith(notifyMoodleChanges: !s.notifyMoodleChanges),
+        AheadGroup(
+          dividerIndent: 16,
+          children: [
+            tile(
+              l10n.settingsNotifyAssignments,
+              l10n.settingsNotifyAssignmentsHelp,
+              s.notifyAssignments,
+              s.copyWith(notifyAssignments: !s.notifyAssignments),
+            ),
+            tile(
+              l10n.settingsNotifySummaryReady,
+              l10n.settingsNotifySummaryReadyHelp,
+              s.notifySummaryReady,
+              s.copyWith(notifySummaryReady: !s.notifySummaryReady),
+            ),
+            tile(
+              l10n.settingsNotifyMoodleChanges,
+              l10n.settingsNotifyMoodleChangesHelp,
+              s.notifyMoodleChanges,
+              s.copyWith(notifyMoodleChanges: !s.notifyMoodleChanges),
+            ),
+          ],
         ),
         Padding(
           padding: EdgeInsetsDirectional.symmetric(
-            horizontal: tokens.spaceMd,
-            vertical: tokens.spaceXs,
+            horizontal: tokens.spaceLg,
+            vertical: tokens.spaceSm + 4,
           ),
           child: Text(
             l10n.settingsNotificationsNote,
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(fontSize: 13, height: 1.4),
           ),
         ),
       ],
@@ -193,22 +206,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AheadListTile(
-          leadingIcon: connected ? Icons.link : Icons.link_off,
-          title: l10n.settingsMoodle,
-          subtitle: status,
+        AheadGroup(
+          children: [
+            AheadListTile(
+              leadingIcon: AheadIcons.link,
+              tone: connected ? AheadTone.powder : AheadTone.neutral,
+              title: l10n.settingsMoodle,
+              subtitle: status,
+            ),
+          ],
         ),
         Padding(
-          padding: EdgeInsetsDirectional.symmetric(horizontal: tokens.spaceMd),
+          padding: EdgeInsetsDirectional.fromSTEB(
+            tokens.spaceMd,
+            tokens.spaceSm,
+            tokens.spaceMd,
+            0,
+          ),
           child: connected
               ? AheadSecondaryButton(
                   label: l10n.settingsDisconnect,
-                  icon: Icons.link_off,
                   onPressed: _disconnecting ? null : _disconnectMoodle,
                 )
               : AheadSecondaryButton(
                   label: l10n.settingsConnectMoodle,
-                  icon: Icons.link,
+                  icon: AheadIcons.link,
                   onPressed: widget.onConnectMoodle,
                 ),
         ),

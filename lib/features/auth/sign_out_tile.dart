@@ -15,7 +15,7 @@ class SignOutTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AheadListTile(
-    leadingIcon: Icons.logout,
+    leadingIcon: AheadIcons.signOut,
     title: AppLocalizations.of(context).authSignOut,
     onTap: () => unawaited(auth.signOut()),
   );
