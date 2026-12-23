@@ -38,41 +38,103 @@ class ShellScaffold extends StatelessWidget {
       bottomNavigationBar: _GlassTabBar(
         selectedIndex: navigationShell.currentIndex,
         count: 5,
-        child: NavigationBar(
-          selectedIndex: navigationShell.currentIndex,
-          onDestinationSelected: (index) => navigationShell.goBranch(
-            index,
-            // Tapping the current tab again returns to its first screen.
-            initialLocation: index == navigationShell.currentIndex,
-          ),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(AheadIcons.home),
-              selectedIcon: const Icon(AheadIcons.homeFilled),
-              label: l10n.navHome,
-            ),
-            NavigationDestination(
-              icon: const Icon(AheadIcons.calendar),
-              label: l10n.navCalendar,
-            ),
-            NavigationDestination(
-              icon: const Icon(AheadIcons.courses),
-              selectedIcon: const Icon(AheadIcons.coursesFilled),
-              label: l10n.navCourses,
-            ),
-            NavigationDestination(
-              icon: const Icon(AheadIcons.assignments),
-              selectedIcon: const Icon(AheadIcons.assignmentsFilled),
-              label: l10n.navAssignments,
-            ),
-            NavigationDestination(
-              icon: const Icon(AheadIcons.more),
-              selectedIcon: const Icon(AheadIcons.moreFilled),
-              label: l10n.navMore,
-            ),
+        child: _FittedTabLabels(
+          labels: [
+            l10n.navHome,
+            l10n.navCalendar,
+            l10n.navCourses,
+            l10n.navAssignments,
+            l10n.navMore,
           ],
+          child: NavigationBar(
+            selectedIndex: navigationShell.currentIndex,
+            onDestinationSelected: (index) => navigationShell.goBranch(
+              index,
+              // Tapping the current tab again returns to its first screen.
+              initialLocation: index == navigationShell.currentIndex,
+            ),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(AheadIcons.home),
+                selectedIcon: const Icon(AheadIcons.homeFilled),
+                label: l10n.navHome,
+              ),
+              NavigationDestination(
+                icon: const Icon(AheadIcons.calendar),
+                label: l10n.navCalendar,
+              ),
+              NavigationDestination(
+                icon: const Icon(AheadIcons.courses),
+                selectedIcon: const Icon(AheadIcons.coursesFilled),
+                label: l10n.navCourses,
+              ),
+              NavigationDestination(
+                icon: const Icon(AheadIcons.assignments),
+                selectedIcon: const Icon(AheadIcons.assignmentsFilled),
+                label: l10n.navAssignments,
+              ),
+              NavigationDestination(
+                icon: const Icon(AheadIcons.more),
+                selectedIcon: const Icon(AheadIcons.moreFilled),
+                label: l10n.navMore,
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Keeps every tab label on one line: on a narrow screen, or with a long
+/// translation such as "Assignments", the labels get a smaller font (never
+/// below 9 px) instead of breaking inside a word.
+class _FittedTabLabels extends StatelessWidget {
+  const _FittedTabLabels({required this.labels, required this.child});
+
+  final List<String> labels;
+  final Widget child;
+
+  static const _minFontSize = 9.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = NavigationBarTheme.of(context);
+    final base = theme.labelTextStyle?.resolve(const {});
+    final fontSize = base?.fontSize;
+    if (base == null || fontSize == null) return child;
+    final tabWidth = _GlassTabBar.barWidth(context) / labels.length;
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    // The selected label can be styled differently, so measure it too.
+    final selected = theme.labelTextStyle?.resolve(const {
+      WidgetState.selected,
+    });
+    var widest = 0.0;
+    for (final style in [base, ?selected]) {
+      for (final label in labels) {
+        painter
+          ..text = TextSpan(text: label, style: style)
+          ..layout();
+        if (painter.width > widest) widest = painter.width;
+      }
+    }
+    painter.dispose();
+    // A little room so the label never touches its neighbour.
+    final room = tabWidth - 6;
+    if (widest <= room) return child;
+    final fitted = (fontSize * room / widest).clamp(_minFontSize, fontSize);
+    return NavigationBarTheme(
+      data: theme.copyWith(
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) =>
+              theme.labelTextStyle?.resolve(states)?.copyWith(fontSize: fitted),
+        ),
+      ),
+      child: child,
     );
   }
 }
@@ -93,6 +155,21 @@ class _GlassTabBar extends StatelessWidget {
   final Widget child;
 
   static const _inset = 5.0;
+
+  /// Side margin around the capsule: tighter on very narrow phones, so the
+  /// tab labels keep their room.
+  static double margin(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 360 ? 8 : 16;
+  static const _maxWidth = 440.0;
+
+  /// The width the tabs share inside the capsule.
+  static double barWidth(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final outer =
+        media.size.width -
+        media.padding.horizontal.clamp(2 * margin(context), double.infinity);
+    return outer.clamp(0, _maxWidth) - 2 * _inset;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -123,11 +200,16 @@ class _GlassTabBar extends StatelessWidget {
         ),
         SafeArea(
           top: false,
-          minimum: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          minimum: EdgeInsets.fromLTRB(
+            margin(context),
+            12,
+            margin(context),
+            12,
+          ),
           child: Center(
             heightFactor: 1,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
+              constraints: const BoxConstraints(maxWidth: _maxWidth),
               child: DecoratedBox(
                 decoration: ShapeDecoration(
                   shape: const StadiumBorder(),
