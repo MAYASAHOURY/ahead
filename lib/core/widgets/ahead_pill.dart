@@ -111,7 +111,14 @@ class _BalancedTextState extends State<_BalancedText> {
     final painter = TextPainter(
       text: TextSpan(
         text: widget.text,
-        style: DefaultTextStyle.of(context).style.merge(widget.style),
+        style: DefaultTextStyle.of(context).style
+            .merge(widget.style)
+            .merge(
+              // Text draws bold when the system's Bold Text is on.
+              MediaQuery.boldTextOf(context)
+                  ? const TextStyle(fontWeight: FontWeight.bold)
+                  : null,
+            ),
       ),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),

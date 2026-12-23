@@ -82,18 +82,16 @@ class _MyCoursesScreenState extends State<MyCoursesScreen> {
                 scale: 0.98,
                 child: AheadSurface(
                   tone: tones[i % tones.length],
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.symmetric(
-                      vertical: 14,
+                  // The card's padding is inside the row, so a tap anywhere
+                  // on the card opens the course.
+                  child: AheadListTile(
+                    leading: _Monogram(
+                      name: c.name,
+                      tone: tones[i % tones.length],
                     ),
-                    child: AheadListTile(
-                      leading: _Monogram(
-                        name: c.name,
-                        tone: tones[i % tones.length],
-                      ),
-                      title: c.name,
-                      onTap: () => widget.onOpenCourse(c.id),
-                    ),
+                    title: c.name,
+                    verticalPadding: 19,
+                    onTap: () => widget.onOpenCourse(c.id),
                   ),
                 ),
               ),

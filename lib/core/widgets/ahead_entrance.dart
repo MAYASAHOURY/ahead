@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 /// Sections glide up into place one after another when a screen's content
-/// first appears. Movement only (never hidden, so text is readable and
+/// first appears. A row that scrolls back into view later does not move
+/// again. Movement only (never hidden, so text is readable and
 /// reachable from the first frame) and off with reduced motion.
 class AheadEntrance extends StatefulWidget {
   const AheadEntrance({required this.child, this.order = 0, super.key});
@@ -45,7 +46,16 @@ class _AheadEntranceState extends State<AheadEntrance>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+    // Lazy lists rebuild rows that scroll back into view; those must not
+    // slide under the finger again, so only animate at the top of a list.
+    final scroll = context.findAncestorStateOfType<ScrollableState>();
+    final scrolled =
+        scroll != null &&
+        scroll.position.hasPixels &&
+        // Not known yet during a list's first layout: that is a first show.
+        scroll.position.hasContentDimensions &&
+        scroll.position.pixels > scroll.position.minScrollExtent;
+    if (scrolled || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       _controller.value = 1;
     } else {
       unawaited(_controller.forward());

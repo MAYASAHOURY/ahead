@@ -262,7 +262,17 @@ abstract final class AheadTheme {
         shadowColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         indicatorColor: Colors.transparent,
-        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+        // No ripple or press tint, but keyboard and switch-access focus
+        // (and a mouse hover on larger screens) must stay visible.
+        overlayColor: WidgetStateProperty.resolveWith((s) {
+          if (s.contains(WidgetState.focused)) {
+            return p.accent.withValues(alpha: 0.18);
+          }
+          if (s.contains(WidgetState.hovered)) {
+            return p.accent.withValues(alpha: 0.06);
+          }
+          return Colors.transparent;
+        }),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelPadding: EdgeInsets.zero,
         iconTheme: WidgetStateProperty.resolveWith(

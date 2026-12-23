@@ -14,6 +14,7 @@ class AheadListTile extends StatelessWidget {
     this.leading,
     this.onTap,
     this.tone = AheadTone.neutral,
+    this.verticalPadding,
     super.key,
   });
 
@@ -25,6 +26,10 @@ class AheadListTile extends StatelessWidget {
   final Widget? leading;
   final VoidCallback? onTap;
   final AheadTone tone;
+
+  /// Space above and below the row, inside its tap area. Defaults to the
+  /// standard row spacing.
+  final double? verticalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +45,7 @@ class AheadListTile extends StatelessWidget {
       // One-line rows are short, so their icon tile needs room of its own.
       contentPadding: EdgeInsetsDirectional.symmetric(
         horizontal: 16,
-        vertical: subtitle == null ? 5 : 0,
+        vertical: verticalPadding ?? (subtitle == null ? 5 : 0),
       ),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle),

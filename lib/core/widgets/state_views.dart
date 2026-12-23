@@ -268,63 +268,79 @@ class _StateLayout extends StatelessWidget {
     final theme = Theme.of(context);
     final message = this.message;
     final actionLabel = this.actionLabel;
-    return Center(
-      child: Padding(
-        // Keep clear of the floating tab bar.
-        padding: EdgeInsetsDirectional.fromSTEB(
-          tokens.spaceLg,
-          tokens.spaceLg,
-          tokens.spaceLg,
-          tokens.spaceLg + MediaQuery.paddingOf(context).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: AheadSurface(
-                tone: tone,
-                radius: tokens.radiusXl,
-                child: SizedBox.square(
-                  dimension: tokens.iconSizeLg + 52,
-                  child: Center(
-                    child: switch (emoji) {
-                      final emoji? => AheadEmoji(emoji, size: 46),
-                      null => Icon(
-                        icon,
-                        size: 40,
-                        color: context.palette.tone(tone).foreground,
-                      ),
-                    },
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(
+          child: AheadSurface(
+            tone: tone,
+            radius: tokens.radiusXl,
+            child: SizedBox.square(
+              dimension: tokens.iconSizeLg + 52,
+              child: Center(
+                child: switch (emoji) {
+                  final emoji? => AheadEmoji(emoji, size: 46),
+                  null => Icon(
+                    icon,
+                    size: 40,
+                    color: context.palette.tone(tone).foreground,
                   ),
-                ),
+                },
               ),
             ),
-            SizedBox(height: tokens.spaceLg + 4),
-            Semantics(
-              header: true,
-              child: Text(
-                title,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge?.copyWith(fontSize: 23),
-              ),
-            ),
-            if (message != null) ...[
-              SizedBox(height: tokens.spaceSm),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-            if (actionLabel != null && onAction != null) ...[
-              SizedBox(height: tokens.spaceLg),
-              AheadPrimaryButton(label: actionLabel, onPressed: onAction),
-            ],
-          ],
+          ),
         ),
-      ),
+        SizedBox(height: tokens.spaceLg + 4),
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge?.copyWith(fontSize: 23),
+          ),
+        ),
+        if (message != null) ...[
+          SizedBox(height: tokens.spaceSm),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+        if (actionLabel != null && onAction != null) ...[
+          SizedBox(height: tokens.spaceLg),
+          AheadPrimaryButton(label: actionLabel, onPressed: onAction),
+        ],
+      ],
+    );
+    EdgeInsetsGeometry padding(double bottom) => EdgeInsetsDirectional.fromSTEB(
+      tokens.spaceLg,
+      tokens.spaceLg,
+      tokens.spaceLg,
+      tokens.spaceLg + bottom,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Shown inside a list, which already keeps clear of the tab bar.
+        if (!constraints.hasBoundedHeight) {
+          return Center(
+            child: Padding(padding: padding(0), child: content),
+          );
+        }
+        // Shown as a whole screen: centred, scrollable when it doesn't fit
+        // (large text, small phones), and clear of the floating tab bar.
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Padding(padding: padding(bottomInset), child: content),
+            ),
+          ),
+        );
+      },
     );
   }
 }

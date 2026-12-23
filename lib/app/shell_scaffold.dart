@@ -17,9 +17,7 @@ class ShellScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      // Content scrolls under the glass tab bar.
-      extendBody: true,
+    return _ShellLayout(
       body: Builder(
         builder: (context) {
           // Tell the tabs' own scaffolds how tall the bar is, so their
@@ -35,7 +33,7 @@ class ShellScaffold extends StatelessWidget {
           );
         },
       ),
-      bottomNavigationBar: _GlassTabBar(
+      bar: _GlassTabBar(
         selectedIndex: navigationShell.currentIndex,
         count: 5,
         child: _FittedTabLabels(
@@ -84,6 +82,24 @@ class ShellScaffold extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Content scrolls under the glass tab bar, except while the keyboard is
+/// open: then the body stops at the keyboard, so a focused field scrolls into
+/// view above it instead of behind it. Only this small widget rebuilds while
+/// the keyboard moves; the bar and the tabs do not.
+class _ShellLayout extends StatelessWidget {
+  const _ShellLayout({required this.body, required this.bar});
+
+  final Widget body;
+  final Widget bar;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    extendBody: MediaQuery.viewInsetsOf(context).bottom == 0,
+    body: body,
+    bottomNavigationBar: bar,
+  );
 }
 
 /// Keeps every tab label on one line: on a narrow screen, or with a long
@@ -164,10 +180,11 @@ class _GlassTabBar extends StatelessWidget {
 
   /// The width the tabs share inside the capsule.
   static double barWidth(BuildContext context) {
-    final media = MediaQuery.of(context);
     final outer =
-        media.size.width -
-        media.padding.horizontal.clamp(2 * margin(context), double.infinity);
+        MediaQuery.sizeOf(context).width -
+        MediaQuery.paddingOf(
+          context,
+        ).horizontal.clamp(2 * margin(context), double.infinity);
     return outer.clamp(0, _maxWidth) - 2 * _inset;
   }
 
@@ -215,8 +232,10 @@ class _GlassTabBar extends StatelessWidget {
                   shape: const StadiumBorder(),
                   shadows: palette.shadow(AheadTone.neutral),
                 ),
-                child: ClipPath(
-                  clipper: const ShapeBorderClipper(shape: StadiumBorder()),
+                // A rounded-rectangle clip is cheaper than a path clip and
+                // gives the same capsule.
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
                     child: DecoratedBox(
