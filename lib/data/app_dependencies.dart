@@ -8,7 +8,10 @@ import 'package:ahead/domain/domain.dart';
 ///
 /// Owner: Maya (contract). Reviewed by Dina.
 class AppDependencies {
-  const AppDependencies({
+  /// The lecture-cycle repositories (contract v0.3) are optional so code that
+  /// builds the dependencies by hand keeps working; when left out, each gets
+  /// its own standalone fake.
+  AppDependencies({
     required this.auth,
     required this.connections,
     required this.courses,
@@ -16,7 +19,8 @@ class AppDependencies {
     required this.lectures,
     required this.assignments,
     required this.settings,
-  });
+    LectureModeRepository? lectureMode,
+  }) : lectureMode = lectureMode ?? FakeLectureModeRepository();
 
   /// **Demo mode** (Sprint 01): in-memory fakes with the fictional Noa
   /// scenario, wired to one shared store so every screen stays consistent
@@ -38,6 +42,11 @@ class AppDependencies {
     final assignments = FakeAssignmentsRepository(
       store: store,
       accountId: accountId,
+    );
+    final lectureMode = FakeLectureModeRepository(
+      store: store,
+      accountId: accountId,
+      demoAlwaysLive: true,
     );
     final lectures = FakeLecturesRepository(
       clock: clock,
@@ -63,8 +72,10 @@ class AppDependencies {
         connections: connections,
         assignments: assignments,
         lectures: lectures,
+        lectureMode: lectureMode,
         store: store,
       ),
+      lectureMode: lectureMode,
     );
   }
 
@@ -75,4 +86,7 @@ class AppDependencies {
   final LecturesRepository lectures;
   final AssignmentsRepository assignments;
   final SettingsRepository settings;
+
+  /// Lecture mode and "לא הבנתי" marks (S-8). Mock in demo mode.
+  final LectureModeRepository lectureMode;
 }

@@ -69,3 +69,13 @@ Additive only; nothing in v0 was renamed or removed.
 **Fakes:** `FakeCoursesRepository`, `FakeAssignmentsRepository`, `FakeSettingsRepository`. `FakeConnectionsRepository` and `FakeMyDayRepository` accept an optional shared `store:`, and My Day reads "submitted" marks through `submitted:`.
 
 **Demo-mode limits (must stay visible in the UI and README):** everything is in memory and resets on restart. "Delete all data" removes only this session's demo data; server deletion and the 24 h guarantee (NFR-6) come with the Firebase backend. There is no real authentication and no real Moodle.
+
+## Contract v0.3 (lecture cycle: Maya's `feature/maya-lecture-cycle-contracts`)
+
+Additive only. **Everything below runs on mock data in memory: no Firebase, no real Moodle, no LLM, no FCM.** Shared by Maya (logic) and Dina (UI); the exact signatures are frozen for the 27.12 session.
+
+New `DomainErrorKind`s: `invalidInput` (a slide outside the deck, an answer option that doesn't exist, retrying something that didn't fail) and `undoExpired` (undo after 10 s).
+
+| Addition | For | Notes |
+|---|---|---|
+| `LectureModeRepository`: `watchLiveLecture()`, `markConfusion(lectureId:, slide:)`, `undoMark(markId)`, `watchMarks(lectureId)` + `LiveLecture`, `TrackedMark`, `MarkReceipt`, `MarkSync`, `markUndoWindow` | S-8 (FR-8, FR-9, US-4, NFR-2, NFR-9) | No lecture now → `Empty`. Marking never fails with `network`: offline marks are `pending` and sent later. Same lecture + slide within 10 s → `duplicate: true`, no new mark. Undo after 10 s → `undoExpired`. Another user's mark → `notFound` |

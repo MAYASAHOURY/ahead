@@ -4,6 +4,7 @@ import 'package:ahead/domain/models/assignment.dart';
 import 'package:ahead/domain/models/course.dart';
 import 'package:ahead/domain/models/lecture.dart';
 import 'package:ahead/domain/models/lecture_summary.dart';
+import 'package:ahead/domain/models/practice.dart';
 
 /// Deterministic **fake** data for the PRD §8 "Noa" scenario and the US-2
 /// examples. Every date is relative to [now], so the scenario works on any
@@ -15,6 +16,8 @@ import 'package:ahead/domain/models/lecture_summary.dart';
 /// * tomorrow 10:00, Data Structures lecture 7 "עצים" (summary ready; trees
 ///   rely on recursion, as in the PRD scenario)
 /// * day +2 14:00, Operating Systems lecture 5 (no materials yet)
+/// * last week, Data Structures lecture 5: three "לא הבנתי" marks (slides 4,
+///   9 and 15) for the explanation and practice screens
 /// * assignments due in 3 days ("מטלה 2", deadline moved by 3 days), in 6 days
 ///   ("דוח מעבדה") and in 10 days ("פרויקט סופי")
 class NoaScenario {
@@ -216,6 +219,44 @@ class NoaScenario {
       ),
     ],
   };
+
+  // --- lecture mode (contract v0.3) -------------------------------------------
+  /// Slides in each lecture's deck (fake numbers for the slide picker).
+  static const Map<String, int> slideCounts = {
+    'lecture-ds-5': 24,
+    'lecture-os-3': 20,
+    'lecture-ds-6': 30,
+    'lecture-os-4': 26,
+    'lecture-ds-7': 28,
+    'lecture-os-5': 22,
+  };
+
+  /// Last week's "לא הבנתי" marks in Data Structures lecture 5, so the
+  /// explanation and practice screens have content before any new mark.
+  /// [accountId] owns them (each demo account gets its own copy).
+  List<ConfusionMark> pastMarks(String accountId) => [
+    ConfusionMark(
+      id: 'mark-ds-5-s4',
+      userId: accountId,
+      lectureId: dsLecture5.id,
+      slide: 4,
+      markedAt: at(-7, 10, 18),
+    ),
+    ConfusionMark(
+      id: 'mark-ds-5-s9',
+      userId: accountId,
+      lectureId: dsLecture5.id,
+      slide: 9,
+      markedAt: at(-7, 10, 41),
+    ),
+    ConfusionMark(
+      id: 'mark-ds-5-s15',
+      userId: accountId,
+      lectureId: dsLecture5.id,
+      slide: 15,
+      markedAt: at(-7, 11, 7),
+    ),
+  ];
 
   // --- assignments --------------------------------------------------------------
   Assignment get assignment2 => Assignment(

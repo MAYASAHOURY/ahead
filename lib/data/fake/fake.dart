@@ -8,6 +8,7 @@ export 'fake_assignments_repository.dart';
 export 'fake_auth_repository.dart';
 export 'fake_connections_repository.dart';
 export 'fake_courses_repository.dart';
+export 'fake_lecture_mode_repository.dart';
 export 'fake_lectures_repository.dart';
 export 'fake_my_day_repository.dart';
 export 'fake_settings_repository.dart';
