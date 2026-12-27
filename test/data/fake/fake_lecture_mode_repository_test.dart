@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../fakes/fakes.dart';
 import 'fake_test_utils.dart';
 
-/// Contract v0.3, lecture mode (S-8, FR-8, FR-9). The business rules (double
-/// tap, undo window, offline queue) get their own tests with the logic.
+/// Lecture mode (S-8, FR-8, FR-9): contract v0.3 and the business rules
+/// (double tap, undo window, offline queue).
 void main() {
   // Monday 15 Dec 2026, 10:20: Data Structures lecture 6 (10:00–11:30) is on.
   DateTime duringLecture() => DateTime(2026, 12, 15, 10, 20);
@@ -62,7 +62,9 @@ void main() {
       );
 
       final marks = await settled(repo.watchMarks('lecture-ds-6'));
-      expect((marks as Ready<List<TrackedMark>>).data.single, receipt.mark);
+      final listed = (marks as Ready<List<TrackedMark>>).data.single;
+      expect(listed.mark, receipt.mark.mark);
+      expect(listed.undoUntil, receipt.mark.undoUntil);
     });
 
     test('slide outside the deck → invalidInput', () async {
@@ -136,6 +138,116 @@ void main() {
       repo.clearAll();
       expect(repo.marksOf('lecture-ds-6'), isEmpty);
     });
+  });
+
+  group('FakeLectureModeRepository: rules (US-4, NFR-2, NFR-9)', () {
+    late DateTime now;
+    late FakeStore store;
+    late FakeLectureModeRepository repo;
+
+    setUp(() {
+      now = duringLecture();
+      store = FakeStore(clock: () => now);
+      repo = FakeLectureModeRepository(store: store);
+    });
+
+    tearDown(() => repo.dispose());
+
+    Future<MarkReceipt> mark(int slide) async =>
+        (await repo.markConfusion(lectureId: 'lecture-ds-6', slide: slide)
+                as Ok<MarkReceipt>)
+            .value;
+
+    test('double tap on the same slide within 10 s gives one mark', () async {
+      final first = await mark(12);
+      now = now.add(const Duration(seconds: 9));
+      final second = await mark(12);
+      expect(second.duplicate, isTrue);
+      expect(second.mark.mark.id, first.mark.mark.id);
+      expect(repo.marksOf('lecture-ds-6'), hasLength(1));
+    });
+
+    test('same slide after 10 s, or another slide, is a new mark', () async {
+      await mark(12);
+      expect((await mark(13)).duplicate, isFalse);
+      now = now.add(const Duration(seconds: 10));
+      expect((await mark(12)).duplicate, isFalse);
+      expect(repo.marksOf('lecture-ds-6'), hasLength(3));
+    });
+
+    test('undo works at 9.9 s and fails at 10 s (FR-9)', () async {
+      final a = await mark(4);
+      final b = await mark(5);
+      now = now.add(const Duration(milliseconds: 9900));
+      expect(await repo.undoMark(a.mark.mark.id), const Ok<void>(null));
+
+      now = duringLecture().add(const Duration(seconds: 10));
+      expect(
+        await repo.undoMark(b.mark.mark.id),
+        const Err<void>(DomainError(DomainErrorKind.undoExpired)),
+      );
+      expect(repo.marksOf('lecture-ds-6').single.slide, 5);
+    });
+
+    test('a mark is pending at once, then synced', () async {
+      final receipt = await mark(7);
+      expect(receipt.mark.sync, MarkSync.pending);
+      await flush();
+      final s = await settled(repo.watchMarks('lecture-ds-6'));
+      expect((s as Ready<List<TrackedMark>>).data.single.sync, MarkSync.synced);
+      expect(repo.sentInOrder, [receipt.mark.mark.id]);
+    });
+
+    test('offline: marks stay pending and are sent in order later', () async {
+      repo.offline = true;
+      final ids = [
+        for (final slide in [3, 8, 21]) (await mark(slide)).mark.mark.id,
+      ];
+      await flush();
+      expect(repo.sentInOrder, isEmpty);
+      final pending = await settled(repo.watchMarks('lecture-ds-6'));
+      expect(
+        (pending as Ready<List<TrackedMark>>).data.map((t) => t.sync).toSet(),
+        {MarkSync.pending},
+      );
+
+      repo.offline = false;
+      expect(repo.sentInOrder, ids);
+      final synced = await settled(repo.watchMarks('lecture-ds-6'));
+      expect(
+        (synced as Ready<List<TrackedMark>>).data.map((t) => t.sync).toSet(),
+        {MarkSync.synced},
+      );
+    });
+
+    test('a pending mark that is undone is never sent', () async {
+      repo.offline = true;
+      final kept = await mark(2);
+      final undone = await mark(9);
+      expect(await repo.undoMark(undone.mark.mark.id), const Ok<void>(null));
+      repo.offline = false;
+      expect(repo.sentInOrder, [kept.mark.mark.id]);
+    });
+
+    test(
+      'marking answers within 0.5 s even on a slow network (NFR-2)',
+      () async {
+        final slow = FakeStore(
+          clock: duringLecture,
+          latency: const Duration(seconds: 2),
+        );
+        final r = FakeLectureModeRepository(store: slow);
+        addTearDown(r.dispose);
+        final watch = Stopwatch()..start();
+        final result = await r.markConfusion(
+          lectureId: 'lecture-ds-6',
+          slide: 1,
+        );
+        watch.stop();
+        expect(result.isOk, isTrue);
+        expect(watch.elapsed, lessThan(const Duration(milliseconds: 500)));
+      },
+    );
   });
 
   test('delete all data clears lecture marks (US-7)', () async {

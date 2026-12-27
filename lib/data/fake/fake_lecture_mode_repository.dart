@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/data/fake/noa_scenario.dart';
 import 'package:ahead/data/fake/per_account.dart';
@@ -16,6 +20,16 @@ import 'package:ahead/domain/repositories/lecture_mode_repository.dart';
 /// happening now at any hour, so lecture mode can be shown whenever the demo
 /// runs. Without it (tests), only a lecture whose time window contains the
 /// clock is live.
+///
+/// Rules (US-4, NFR-2, NFR-9):
+/// * A mark is saved at once, without waiting for the network, as
+///   [MarkSync.pending]; the fake "sends" it after the store's latency.
+/// * While [offline], marks stay pending; going online sends them all, in
+///   the order they were made. No mark is ever dropped.
+/// * The same slide of the same lecture again within [markUndoWindow] returns
+///   the existing mark (`duplicate: true`).
+/// * Undo works until `undoUntil`; a pending mark that is undone is never
+///   sent.
 class FakeLectureModeRepository implements LectureModeRepository {
   FakeLectureModeRepository({
     DateTime Function()? clock,
@@ -102,6 +116,18 @@ class FakeLectureModeRepository implements LectureModeRepository {
       return const Err(DomainError(DomainErrorKind.invalidInput));
     }
     final now = _store.clock();
+    final marks = _marks.current;
+
+    // A double tap on the same slide gives one mark (US-4).
+    for (final t in marks.reversed) {
+      if (t.mark.lectureId == lectureId &&
+          t.mark.slide == slide &&
+          t.canUndoAt(now)) {
+        return Ok(MarkReceipt(mark: t, duplicate: true));
+      }
+    }
+
+    // Saved on the device first, sent afterwards (NFR-2, NFR-9).
     final tracked = TrackedMark(
       mark: ConfusionMark(
         id: 'mark-${_nextId++}',
@@ -110,11 +136,12 @@ class FakeLectureModeRepository implements LectureModeRepository {
         slide: slide,
         markedAt: now,
       ),
-      sync: MarkSync.synced,
+      sync: MarkSync.pending,
       undoUntil: now.add(markUndoWindow),
     );
-    _marks.current.add(tracked);
+    marks.add(tracked);
     _store.notify();
+    _scheduleSend();
     return Ok(MarkReceipt(mark: tracked, duplicate: false));
   }
 
@@ -123,9 +150,52 @@ class FakeLectureModeRepository implements LectureModeRepository {
     final marks = _marks.current;
     final index = marks.indexWhere((t) => t.mark.id == markId);
     if (index < 0) return const Err(DomainError(DomainErrorKind.notFound));
+    if (!marks[index].canUndoAt(_store.clock())) {
+      return const Err(DomainError(DomainErrorKind.undoExpired));
+    }
     marks.removeAt(index);
     _store.notify();
     return const Ok(null);
+  }
+
+  // --- the fake "backend" queue ----------------------------------------------
+
+  var _offline = false;
+  var _disposed = false;
+  final List<String> _sent = [];
+
+  /// Simulates having no connection. Marks keep working and stay pending;
+  /// setting it back to false sends every pending mark, oldest first.
+  bool get offline => _offline;
+  set offline(bool value) {
+    _offline = value;
+    if (!value) _sendPending();
+  }
+
+  /// Ids of the marks "sent" to the fake backend, in sending order.
+  @visibleForTesting
+  List<String> get sentInOrder => List.unmodifiable(_sent);
+
+  void _scheduleSend() {
+    if (_offline) return;
+    unawaited(_store.delay().then((_) => _sendPending()));
+  }
+
+  void _sendPending() {
+    if (_offline || _disposed) return;
+    final marks = _marks.current;
+    var changed = false;
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].sync != MarkSync.pending) continue;
+      _sent.add(marks[i].mark.id);
+      marks[i] = TrackedMark(
+        mark: marks[i].mark,
+        sync: MarkSync.synced,
+        undoUntil: marks[i].undoUntil,
+      );
+      changed = true;
+    }
+    if (changed) _store.notify();
   }
 
   @override
@@ -146,6 +216,7 @@ class FakeLectureModeRepository implements LectureModeRepository {
   }
 
   Future<void> dispose() async {
+    _disposed = true;
     if (_ownsStore) await _store.dispose();
   }
 }
