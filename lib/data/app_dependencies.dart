@@ -20,7 +20,11 @@ class AppDependencies {
     required this.assignments,
     required this.settings,
     LectureModeRepository? lectureMode,
-  }) : lectureMode = lectureMode ?? FakeLectureModeRepository();
+    PracticeRepository? practice,
+  }) : lectureMode = lectureMode ?? FakeLectureModeRepository(),
+       practice =
+           practice ??
+           FakePracticeRepository(lectureMode: FakeLectureModeRepository());
 
   /// **Demo mode** (Sprint 01): in-memory fakes with the fictional Noa
   /// scenario, wired to one shared store so every screen stays consistent
@@ -48,6 +52,11 @@ class AppDependencies {
       accountId: accountId,
       demoAlwaysLive: true,
     );
+    final practice = FakePracticeRepository(
+      lectureMode: lectureMode,
+      store: store,
+      accountId: accountId,
+    );
     final lectures = FakeLecturesRepository(
       clock: clock,
       latency: latency,
@@ -73,9 +82,11 @@ class AppDependencies {
         assignments: assignments,
         lectures: lectures,
         lectureMode: lectureMode,
+        practice: practice,
         store: store,
       ),
       lectureMode: lectureMode,
+      practice: practice,
     );
   }
 
@@ -89,4 +100,7 @@ class AppDependencies {
 
   /// Lecture mode and "לא הבנתי" marks (S-8). Mock in demo mode.
   final LectureModeRepository lectureMode;
+
+  /// Explanations and practice after a lecture (S-9). Mock in demo mode.
+  final PracticeRepository practice;
 }

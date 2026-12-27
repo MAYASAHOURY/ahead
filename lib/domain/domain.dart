@@ -26,4 +26,5 @@ export 'repositories/courses_repository.dart';
 export 'repositories/lecture_mode_repository.dart';
 export 'repositories/lectures_repository.dart';
 export 'repositories/my_day_repository.dart';
+export 'repositories/practice_repository.dart';
 export 'repositories/settings_repository.dart';

@@ -187,3 +187,70 @@ final class Answer {
   @override
   int get hashCode => Object.hash(id, questionId, chosen, isCorrect);
 }
+
+/// Lifecycle of the AI explanation for one mark (FR-10, US-5).
+enum ExplanationStatus {
+  /// Being prepared after the lecture (PRD: ready within 15 minutes).
+  preparing,
+
+  /// The explanation and its 3 practice questions are available.
+  ready,
+
+  /// Empty or invalid AI output (US-5 error): "לא הצלחנו להכין הסבר" +
+  /// retry + a link to the slide.
+  failed,
+}
+
+/// One mark and the state of its explanation, as the S-9 list shows it.
+final class ExplanationItem {
+  const ExplanationItem({
+    required this.mark,
+    required this.status,
+    this.explanation,
+  });
+
+  final ConfusionMark mark;
+  final ExplanationStatus status;
+
+  /// Non-null only when [status] is [ExplanationStatus.ready].
+  final Explanation? explanation;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ExplanationItem &&
+      other.mark == mark &&
+      other.status == status &&
+      other.explanation == explanation;
+
+  @override
+  int get hashCode => Object.hash(mark, status, explanation);
+
+  @override
+  String toString() => 'ExplanationItem(${mark.id}, ${status.name})';
+}
+
+/// Immediate feedback on one answer (FR-11). The first answer to a question
+/// is final; asking again returns the same feedback.
+final class AnswerFeedback {
+  const AnswerFeedback({required this.chosen, required this.correct});
+
+  /// The option the student chose.
+  final int chosen;
+
+  /// The correct option. Show it only after an answer was chosen.
+  final int correct;
+
+  bool get isCorrect => chosen == correct;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AnswerFeedback &&
+      other.chosen == chosen &&
+      other.correct == correct;
+
+  @override
+  int get hashCode => Object.hash(chosen, correct);
+
+  @override
+  String toString() => 'AnswerFeedback(chosen: $chosen, correct: $correct)';
+}
