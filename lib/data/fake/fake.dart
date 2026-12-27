@@ -11,6 +11,7 @@ export 'fake_courses_repository.dart';
 export 'fake_lecture_mode_repository.dart';
 export 'fake_lectures_repository.dart';
 export 'fake_my_day_repository.dart';
+export 'fake_notifications_repository.dart';
 export 'fake_practice_repository.dart';
 export 'fake_settings_repository.dart';
 export 'fake_store.dart';

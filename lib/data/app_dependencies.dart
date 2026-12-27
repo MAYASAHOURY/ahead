@@ -21,7 +21,9 @@ class AppDependencies {
     required this.settings,
     LectureModeRepository? lectureMode,
     PracticeRepository? practice,
+    NotificationsRepository? notifications,
   }) : lectureMode = lectureMode ?? FakeLectureModeRepository(),
+       notifications = notifications ?? FakeNotificationsRepository(),
        practice =
            practice ??
            FakePracticeRepository(lectureMode: FakeLectureModeRepository());
@@ -57,6 +59,11 @@ class AppDependencies {
       store: store,
       accountId: accountId,
     );
+    final notifications = FakeNotificationsRepository(
+      practice: practice,
+      store: store,
+      accountId: accountId,
+    );
     final lectures = FakeLecturesRepository(
       clock: clock,
       latency: latency,
@@ -83,10 +90,12 @@ class AppDependencies {
         lectures: lectures,
         lectureMode: lectureMode,
         practice: practice,
+        notifications: notifications,
         store: store,
       ),
       lectureMode: lectureMode,
       practice: practice,
+      notifications: notifications,
     );
   }
 
@@ -103,4 +112,7 @@ class AppDependencies {
 
   /// Explanations and practice after a lecture (S-9). Mock in demo mode.
   final PracticeRepository practice;
+
+  /// The in-app notifications center (S-6). Mock in demo mode: no FCM.
+  final NotificationsRepository notifications;
 }
