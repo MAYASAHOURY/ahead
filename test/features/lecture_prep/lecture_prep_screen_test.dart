@@ -124,10 +124,12 @@ Widget screen(
   String lectureId,
   LecturesRepository lectures, {
   CoursesRepository? courses,
+  VoidCallback? onOpenLectureMode,
 }) => LecturePrepScreen(
   lectureId: lectureId,
   lectures: lectures,
   courses: courses ?? StubCourses(),
+  onOpenLectureMode: onOpenLectureMode ?? () {},
   clock: clock,
 );
 
@@ -136,12 +138,25 @@ Future<void> pumpPrep(
   String lectureId,
   LecturesRepository lectures, {
   CoursesRepository? courses,
+  VoidCallback? onOpenLectureMode,
   bool settle = true,
 }) async {
   usePhoneView(tester);
-  await pumpScreenHe(tester, screen(lectureId, lectures, courses: courses));
+  await pumpScreenHe(
+    tester,
+    screen(
+      lectureId,
+      lectures,
+      courses: courses,
+      onOpenLectureMode: onOpenLectureMode,
+    ),
+  );
   if (settle) await tester.pumpAndSettle();
 }
+
+/// The "מצב הרצאה" button at the end of the summary (S-8, FR-8).
+Finder get lectureModeButton =>
+    find.widgetWithText(OutlinedButton, he.lecturePrepLectureMode);
 
 /// Summary part headings (FR-7).
 List<String> get partHeadings => [
@@ -200,17 +215,31 @@ void main() {
       expect(rateButton(Rating.up), findsOneWidget);
       expect(rateButton(Rating.down), findsOneWidget);
 
-      await tester.scrollUntilVisible(find.text(he.lecturePrepNextSprint), 200);
+      await tester.scrollUntilVisible(lectureModeButton, 200);
       expect(find.text(he.lecturePrepMaterialsHeader), findsOneWidget);
       expect(find.text('מצגת הרצאה 6'), findsOneWidget);
       expect(
         find.text(he.lecturePrepMaterialUpdated(ltrIsolate('13.12'))),
         findsOneWidget,
       );
-      final lectureMode = tester.widget<OutlinedButton>(
-        find.widgetWithText(OutlinedButton, he.lecturePrepLectureMode),
+      final lectureMode = tester.widget<OutlinedButton>(lectureModeButton);
+      expect(lectureMode.onPressed, isNotNull);
+    });
+
+    testWidgets('"מצב הרצאה" opens lecture mode (S-8), once per tap', (
+      tester,
+    ) async {
+      var opened = 0;
+      await pumpPrep(
+        tester,
+        ds6,
+        fakeLectures(),
+        onOpenLectureMode: () => opened++,
       );
-      expect(lectureMode.onPressed, isNull);
+      await tester.scrollUntilVisible(lectureModeButton, 200);
+      await tester.tap(lectureModeButton);
+      await tester.pumpAndSettle();
+      expect(opened, 1);
     });
 
     testWidgets('without imported courses the header leaves out the course', (
@@ -535,10 +564,7 @@ void main() {
         useTextScale(tester, 2);
         await pumpPrep(tester, id, fakeLectures());
         expect(tester.takeException(), isNull);
-        await tester.scrollUntilVisible(
-          find.text(he.lecturePrepNextSprint),
-          300,
-        );
+        await tester.scrollUntilVisible(lectureModeButton, 300);
         expect(tester.takeException(), isNull);
       });
     }

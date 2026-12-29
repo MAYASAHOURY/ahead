@@ -58,7 +58,11 @@ void main() {
 
   testWidgets('1 tap: "לכל המטלות" on My Day opens it too', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text(he.myDayAllAssignments));
+    // Below the fold on a small phone while a lecture is live: scroll first.
+    final link = find.text(he.myDayAllAssignments);
+    await tester.ensureVisible(link);
+    await tester.pumpAndSettle();
+    await tester.tap(link);
     await tester.pumpAndSettle();
     expect(find.byType(AssignmentsScreen), findsOneWidget);
   });

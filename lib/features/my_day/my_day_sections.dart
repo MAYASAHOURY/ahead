@@ -141,6 +141,35 @@ class NextLectureCard extends StatelessWidget {
   }
 }
 
+/// The lecture happening now (FR-8): one tap opens lecture mode (S-8,
+/// NFR-12). My Day shows it above the next lecture, only while a lecture is
+/// live.
+class LiveLectureEntry extends StatelessWidget {
+  const LiveLectureEntry({required this.live, required this.onTap, super.key});
+
+  final LiveLecture live;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AheadGroup(
+      children: [
+        AheadListTile(
+          leadingIcon: AheadIcons.lecture,
+          tone: AheadTone.sage,
+          title: l10n.myDayLectureModeTitle,
+          subtitle: l10n.myDayLectureModeNow(
+            live.courseName,
+            live.lecture.number,
+          ),
+          onTap: onTap,
+        ),
+      ],
+    );
+  }
+}
+
 /// A soft orb of light in the hero's far corner. Decorative.
 class _HeroLight extends StatelessWidget {
   const _HeroLight();

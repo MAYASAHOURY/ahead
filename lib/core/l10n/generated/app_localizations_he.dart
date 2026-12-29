@@ -559,6 +559,14 @@ class AppLocalizationsHe extends AppLocalizations {
       'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.';
 
   @override
+  String get myDayLectureModeTitle => 'מצב הרצאה';
+
+  @override
+  String myDayLectureModeNow(String course, int number) {
+    return 'עכשיו: $course, הרצאה $number';
+  }
+
+  @override
   String assignmentsDueOn(String date) {
     return 'עד $date';
   }
@@ -699,8 +707,134 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lecturePrepLectureMode => 'מצב הרצאה';
 
   @override
-  String get lecturePrepNextSprint => 'בספרינט הבא';
+  String get lecturePrepBackHome => 'חזרה ל\"היום שלי\"';
 
   @override
-  String get lecturePrepBackHome => 'חזרה ל\"היום שלי\"';
+  String get lectureModeLiveNow => 'מתקיימת עכשיו';
+
+  @override
+  String lectureModeLectureLine(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String get lectureModeSlideLabel => 'שקופית';
+
+  @override
+  String lectureModeSlideOf(int count) {
+    return 'מתוך $count';
+  }
+
+  @override
+  String lectureModeSlideValue(int slide, int count) {
+    return 'שקופית $slide מתוך $count';
+  }
+
+  @override
+  String get lectureModePreviousSlide => 'השקופית הקודמת';
+
+  @override
+  String get lectureModeNextSlide => 'השקופית הבאה';
+
+  @override
+  String get lectureModeMarkButton => 'לא הבנתי';
+
+  @override
+  String lectureModeMarkSemantics(int slide) {
+    return 'לא הבנתי. סימון של שקופית $slide';
+  }
+
+  @override
+  String lectureModeMarked(int slide) {
+    return 'שקופית $slide סומנה';
+  }
+
+  @override
+  String lectureModeUndoHint(int seconds) {
+    return 'אפשר לבטל בתוך $seconds שניות מהסימון';
+  }
+
+  @override
+  String get lectureModeUndo => 'ביטול';
+
+  @override
+  String lectureModeUndone(int slide) {
+    return 'הסימון של שקופית $slide בוטל';
+  }
+
+  @override
+  String lectureModeUndoExpired(int seconds) {
+    return 'עברו $seconds שניות, ולכן אי אפשר לבטל. הסימון נשאר.';
+  }
+
+  @override
+  String get lectureModeUndoGone => 'הסימון הזה כבר לא קיים.';
+
+  @override
+  String get lectureModeUndoFailed =>
+      'לא הצלחנו לבטל את הסימון. כדאי לנסות שוב';
+
+  @override
+  String get lectureModeDuplicate => 'כבר סימנת את השקופית הזו';
+
+  @override
+  String get lectureModeMarkFailed =>
+      'לא הצלחנו לשמור את הסימון. כדאי לנסות שוב';
+
+  @override
+  String get lectureModeInvalidSlide =>
+      'השקופית הזו לא קיימת בהרצאה. כדאי לבדוק את המספר';
+
+  @override
+  String get lectureModeEndedTitle => 'ההרצאה הסתיימה';
+
+  @override
+  String lectureModeEndedBody(String course, int number) {
+    return '$course · הרצאה $number. אפשר לעבור עכשיו להסברים ולתרגול.';
+  }
+
+  @override
+  String get lectureModeEndedNotSaved => 'ההרצאה הסתיימה, ולכן הסימון לא נשמר.';
+
+  @override
+  String get lectureModeGoToLiveLecture => 'להרצאה שמתקיימת עכשיו';
+
+  @override
+  String get lectureModeNoLectureTitle => 'אין הרצאה כרגע';
+
+  @override
+  String get lectureModeNoLectureBody =>
+      'מצב הרצאה נפתח בזמן הרצאה, לפי מערכת השעות. אפשר לחזור לכאן כשההרצאה מתחילה.';
+
+  @override
+  String get lectureModeOpenPractice => 'להסברים ולתרגול';
+
+  @override
+  String get lectureModeMarksHeader => 'הסימונים שלך';
+
+  @override
+  String lectureModeMarkTitle(int slide) {
+    return 'שקופית $slide';
+  }
+
+  @override
+  String lectureModeMarkDetails(String time, String status) {
+    return '$time · $status';
+  }
+
+  @override
+  String get lectureModeMarkPending => 'ממתין לשליחה';
+
+  @override
+  String get lectureModeMarkSynced => 'נשמר';
+
+  @override
+  String get lectureModeNoMarks => 'עוד לא סימנת שקופיות בהרצאה הזו.';
+
+  @override
+  String get lectureModeMarksFailed => 'לא הצלחנו לטעון את הסימונים.';
+
+  @override
+  String get lectureModeDemoBody =>
+      'בהדגמה יש הרצאה בכל שעה. הסימונים נשמרים רק במכשיר הזה עד סגירת האפליקציה, והשליחה לשרת מדומה.';
 }
