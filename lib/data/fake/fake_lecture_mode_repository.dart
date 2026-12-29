@@ -30,6 +30,8 @@ import 'package:ahead/domain/repositories/lecture_mode_repository.dart';
 ///   the existing mark (`duplicate: true`).
 /// * Undo works until `undoUntil`; a pending mark that is undone is never
 ///   sent.
+/// * [watchLiveLecture] emits again by itself when the live lecture's time
+///   ends, so an open screen sees `Empty` (or the demo's stand-in lecture).
 class FakeLectureModeRepository implements LectureModeRepository {
   FakeLectureModeRepository({
     DateTime Function()? clock,
@@ -68,15 +70,22 @@ class FakeLectureModeRepository implements LectureModeRepository {
   /// Lectures last 90 minutes when the calendar gives no end time.
   static const Duration _defaultLength = Duration(minutes: 90);
 
-  /// The lecture happening now, or null.
-  LiveLecture? get liveLecture {
-    final scenario = NoaScenario(_store.clock());
+  static DateTime _endOf(Lecture l) => l.end ?? l.start.add(_defaultLength);
+
+  /// The lecture whose time window contains the clock, or null.
+  Lecture? _scheduledNow(NoaScenario scenario) {
     final now = _store.clock();
     Lecture? live;
     for (final l in scenario.lectures) {
-      final end = l.end ?? l.start.add(_defaultLength);
-      if (!now.isBefore(l.start) && now.isBefore(end)) live = l;
+      if (!now.isBefore(l.start) && now.isBefore(_endOf(l))) live = l;
     }
+    return live;
+  }
+
+  /// The lecture happening now, or null.
+  LiveLecture? get liveLecture {
+    final scenario = NoaScenario(_store.clock());
+    var live = _scheduledNow(scenario);
     if (live == null && demoAlwaysLive) live = scenario.dsLecture6;
     if (live == null) return null;
     return LiveLecture(
@@ -97,11 +106,42 @@ class FakeLectureModeRepository implements LectureModeRepository {
   List<ConfusionMark> get allMarks => [for (final t in _marks.current) t.mark];
 
   @override
-  Stream<Snapshot<LiveLecture>> watchLiveLecture() => _store.watch(() {
-    final live = liveLecture;
-    final sync = SyncInfo(lastUpdated: _store.clock());
-    return live == null ? Empty(sync: sync) : Ready(live, sync: sync);
-  });
+  Stream<Snapshot<LiveLecture>> watchLiveLecture() {
+    // Wakes the watchers when the scheduled lecture ends. The timer lives only
+    // as long as this subscription, so a disposed screen leaves nothing behind.
+    Timer? atEnd;
+    final source = _store.watch<LiveLecture>(() {
+      atEnd?.cancel();
+      atEnd = null;
+      final scheduled = _scheduledNow(NoaScenario(_store.clock()));
+      if (scheduled != null) {
+        final wait = _endOf(scheduled).difference(_store.clock());
+        atEnd = Timer(wait.isNegative ? Duration.zero : wait, () {
+          if (!_disposed) _store.notify();
+        });
+      }
+      final live = liveLecture;
+      final sync = SyncInfo(lastUpdated: _store.clock());
+      return live == null ? Empty(sync: sync) : Ready(live, sync: sync);
+    });
+
+    StreamSubscription<Snapshot<LiveLecture>>? inner;
+    late final StreamController<Snapshot<LiveLecture>> out;
+    out = StreamController<Snapshot<LiveLecture>>(
+      onListen: () {
+        inner = source.listen(
+          out.add,
+          onError: out.addError,
+          onDone: out.close,
+        );
+      },
+      onCancel: () async {
+        atEnd?.cancel();
+        await inner?.cancel();
+      },
+    );
+    return out.stream;
+  }
 
   @override
   Future<Result<MarkReceipt>> markConfusion({

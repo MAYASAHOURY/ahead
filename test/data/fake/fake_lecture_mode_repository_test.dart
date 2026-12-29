@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ahead/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -293,5 +295,69 @@ void main() {
     );
     expect(tracked.canUndoAt(at.add(const Duration(seconds: 9))), isTrue);
     expect(tracked.canUndoAt(at.add(const Duration(seconds: 10))), isFalse);
+  });
+
+  group('FakeLectureModeRepository: the lecture ends while watching', () {
+    // These run on the widget-test clock, so the 70-minute wait costs no real
+    // time. Nothing is awaited after the cancel: a stream cancel completes
+    // outside the fake clock and the test would never continue.
+    testWidgets('Empty is emitted by itself when the live lecture ends', (
+      tester,
+    ) async {
+      var now = duringLecture();
+      final store = FakeStore(clock: () => now);
+      final repo = FakeLectureModeRepository(store: store);
+      final seen = <Snapshot<LiveLecture>>[];
+      final sub = repo.watchLiveLecture().listen(seen.add);
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(seen.last, isA<Ready<LiveLecture>>());
+
+      // Data Structures lecture 6 ends at 11:30.
+      now = DateTime(2026, 12, 15, 11, 30);
+      await tester.pump(const Duration(minutes: 70));
+      expect(seen.last, isA<Empty<LiveLecture>>());
+      expect(
+        await repo.markConfusion(lectureId: 'lecture-ds-6', slide: 3),
+        const Err<MarkReceipt>(DomainError(DomainErrorKind.notFound)),
+      );
+
+      unawaited(sub.cancel());
+    });
+
+    testWidgets('the demo falls back to its stand-in lecture at the end', (
+      tester,
+    ) async {
+      // Operating Systems lecture 4 runs 14:00-15:30 on the same day.
+      var now = DateTime(2026, 12, 15, 15, 20);
+      final store = FakeStore(clock: () => now);
+      final repo = FakeLectureModeRepository(
+        store: store,
+        demoAlwaysLive: true,
+      );
+      final seen = <String>[];
+      final sub = repo.watchLiveLecture().listen((s) {
+        if (s is Ready<LiveLecture>) seen.add(s.data.lecture.id);
+      });
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(seen, ['lecture-os-4']);
+
+      now = DateTime(2026, 12, 15, 15, 30);
+      await tester.pump(const Duration(minutes: 10));
+      expect(seen, ['lecture-os-4', 'lecture-ds-6']);
+
+      unawaited(sub.cancel());
+    });
+
+    testWidgets('cancelling the subscription leaves no timer behind', (
+      tester,
+    ) async {
+      final store = FakeStore(clock: duringLecture);
+      final repo = FakeLectureModeRepository(store: store);
+      final sub = repo.watchLiveLecture().listen((_) {});
+      await tester.pump(const Duration(milliseconds: 1));
+      // Cancelling stops the timer at once. The test binding fails this test
+      // if a timer is still pending when it ends.
+      unawaited(sub.cancel());
+    });
   });
 }
