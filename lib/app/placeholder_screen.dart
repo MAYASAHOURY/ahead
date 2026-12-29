@@ -21,8 +21,9 @@ class PlaceholderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(title), actions: actions),
+    return AheadScaffold(
+      title: title,
+      actions: actions,
       body: ListView(
         children: [
           AheadEmptyState(
