@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
+import 'package:ahead/core/theme/app_theme.dart';
 import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/domain/domain.dart';
@@ -110,50 +111,45 @@ class _LecturePrepScreenState extends State<LecturePrepScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final onBackHome = widget.onBackHome;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.screenSummary),
-        leading: onBackHome == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.home_outlined),
-                tooltip: l10n.lecturePrepBackHome,
-                onPressed: onBackHome,
-              ),
-      ),
-      body: SafeArea(
-        child: StreamBuilder<Snapshot<Lecture>>(
-          stream: _lecture,
-          builder: (context, lectureSnap) =>
-              switch (lectureSnap.data ?? const Loading<Lecture>()) {
-                Loading() => const AheadLoadingState(),
-                Empty() ||
-                Failed(
-                  error: DomainError(kind: DomainErrorKind.notFound),
-                ) => const _NotFound(),
-                Failed() => AheadErrorState(onRetry: _retry),
-                Ready(data: final lecture) =>
-                  StreamBuilder<Snapshot<LectureSummary>>(
-                    stream: _summary,
-                    builder: (context, summarySnap) =>
-                        switch (summarySnap.data ??
-                        const Loading<LectureSummary>()) {
-                          Loading() => const AheadLoadingState(),
-                          Empty() ||
-                          Failed(
-                            error: DomainError(kind: DomainErrorKind.notFound),
-                          ) => const _NotFound(),
-                          Failed() => AheadErrorState(onRetry: _retry),
-                          Ready(data: final summary, :final sync) => _content(
-                            context,
-                            lecture,
-                            summary,
-                            sync,
-                          ),
-                        },
+    return AheadScaffold(
+      title: l10n.screenSummary,
+      glow: AheadTone.lilac,
+      leading: onBackHome == null
+          ? null
+          : IconButton(
+              icon: const AheadBarIcon(icon: AheadIcons.home),
+              tooltip: l10n.lecturePrepBackHome,
+              onPressed: onBackHome,
+            ),
+      body: StreamBuilder<Snapshot<Lecture>>(
+        stream: _lecture,
+        builder: (context, lectureSnap) => switch (lectureSnap.data ??
+            const Loading<Lecture>()) {
+          Loading() => const AheadLoadingState(),
+          Empty() ||
+          Failed(
+            error: DomainError(kind: DomainErrorKind.notFound),
+          ) => const _NotFound(),
+          Failed() => AheadErrorState(onRetry: _retry),
+          Ready(data: final lecture) => StreamBuilder<Snapshot<LectureSummary>>(
+            stream: _summary,
+            builder: (context, summarySnap) =>
+                switch (summarySnap.data ?? const Loading<LectureSummary>()) {
+                  Loading() => const AheadLoadingState(),
+                  Empty() ||
+                  Failed(
+                    error: DomainError(kind: DomainErrorKind.notFound),
+                  ) => const _NotFound(),
+                  Failed() => AheadErrorState(onRetry: _retry),
+                  Ready(data: final summary, :final sync) => _content(
+                    context,
+                    lecture,
+                    summary,
+                    sync,
                   ),
-              },
-        ),
+                },
+          ),
+        },
       ),
     );
   }
@@ -167,7 +163,7 @@ class _LecturePrepScreenState extends State<LecturePrepScreen> {
     final tokens = context.tokens;
     final readable = summary.isReadable;
     return ListView(
-      padding: EdgeInsetsDirectional.only(bottom: tokens.spaceLg),
+      padding: EdgeInsetsDirectional.only(bottom: context.scrollEnd),
       children: [
         if (sync.isOffline) AheadOfflineBanner(lastUpdated: sync.lastUpdated),
         StreamBuilder<Snapshot<List<Course>>>(
@@ -186,7 +182,7 @@ class _LecturePrepScreenState extends State<LecturePrepScreen> {
         if (summary.status != SummaryStatus.noMaterials)
           Padding(
             padding: EdgeInsetsDirectional.symmetric(
-              horizontal: tokens.spaceMd,
+              horizontal: tokens.spaceLg,
               vertical: tokens.spaceXs,
             ),
             child: Align(
@@ -199,7 +195,7 @@ class _LecturePrepScreenState extends State<LecturePrepScreen> {
           ),
         if (summary.status == SummaryStatus.partial) const PartialSummaryNote(),
         if (readable)
-          SummaryParts(summary: summary)
+          AheadEntrance(child: SummaryParts(summary: summary))
         else
           SummaryStatusMessage(status: summary.status),
         if (readable)
@@ -230,7 +226,7 @@ class _NotFound extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AheadEmptyState(
-      icon: Icons.search_off_outlined,
+      icon: AheadIcons.notFound,
       title: l10n.lecturePrepNotFoundTitle,
       message: l10n.lecturePrepNotFoundBody,
     );
