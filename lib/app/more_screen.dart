@@ -17,17 +17,25 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.screenMore)),
+    return AheadScaffold(
+      title: l10n.screenMore,
+      large: true,
+      glow: AheadTone.lilac,
       body: ListView(
+        padding: EdgeInsetsDirectional.only(top: 4, bottom: context.scrollEnd),
         children: [
-          AheadListTile(
-            leadingIcon: Icons.settings_outlined,
-            title: l10n.screenSettings,
-            onTap: () => context.go(AppRoutes.settings),
+          AheadGroup(
+            children: [
+              AheadListTile(
+                leadingIcon: AheadIcons.settings,
+                tone: AheadTone.powder,
+                title: l10n.screenSettings,
+                onTap: () => context.go(AppRoutes.settings),
+              ),
+              // M1: after sign-out the auth gate shows S-1.
+              SignOutTile(auth: auth),
+            ],
           ),
-          // M1: after sign-out the auth gate shows S-1.
-          SignOutTile(auth: auth),
         ],
       ),
     );

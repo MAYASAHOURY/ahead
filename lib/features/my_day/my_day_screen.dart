@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
+import 'package:ahead/core/theme/app_theme.dart';
 import 'package:ahead/core/theme/app_tokens.dart';
 import 'package:ahead/core/widgets/widgets.dart';
 import 'package:ahead/domain/domain.dart';
@@ -69,27 +70,24 @@ class _MyDayScreenState extends State<MyDayScreen> {
         final unread = snapshot is Ready<MyDay>
             ? snapshot.data.newNotifications.length
             : 0;
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(AppLocalizations.of(context).screenMyDay),
-            actions: [_bell(context, unread)],
-          ),
-          body: SafeArea(
-            child: switch (snapshot) {
-              Loading() => const AheadLoadingState(),
-              Failed() => AheadErrorState(onRetry: _retry),
-              // Not sent by the contract (v0.2); handled so the switch is
-              // total and the screen is never blank.
-              Empty() => AheadEmptyState(
-                icon: Icons.event_available,
-                title: AppLocalizations.of(context).myDayNoLecturesToday,
-              ),
-              Ready(:final data, :final sync) => RefreshIndicator(
-                onRefresh: _refresh,
-                child: _content(context, data, sync),
-              ),
-            },
-          ),
+        return AheadScaffold(
+          title: AppLocalizations.of(context).screenMyDay,
+          large: true,
+          actions: [_bell(context, unread)],
+          body: switch (snapshot) {
+            Loading() => const AheadLoadingState(),
+            Failed() => AheadErrorState(onRetry: _retry),
+            // Not sent by the contract (v0.2); handled so the switch is
+            // total and the screen is never blank.
+            Empty() => AheadEmptyState(
+              emoji: '🌿',
+              title: AppLocalizations.of(context).myDayNoLecturesToday,
+            ),
+            Ready(:final data, :final sync) => RefreshIndicator(
+              onRefresh: _refresh,
+              child: _content(context, data, sync),
+            ),
+          },
         );
       },
     );
@@ -103,7 +101,8 @@ class _MyDayScreenState extends State<MyDayScreen> {
         child: Badge(
           isLabelVisible: unread > 0,
           label: Text('$unread'),
-          child: const Icon(Icons.notifications_outlined),
+          offset: const Offset(3, -3),
+          child: const AheadBarIcon(icon: AheadIcons.bell),
         ),
       ),
     );
@@ -116,52 +115,61 @@ class _MyDayScreenState extends State<MyDayScreen> {
     return ListView(
       // Pull-to-refresh must work even when the content is short.
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsetsDirectional.only(bottom: tokens.spaceLg),
+      padding: EdgeInsetsDirectional.only(bottom: context.scrollEnd),
       children: [
         if (sync.isOffline) AheadOfflineBanner(lastUpdated: sync.lastUpdated),
         if (!day.notificationsEnabled) const NotificationsOffBanner(),
         if (next != null) ...[
           AheadSectionHeader(title: l10n.myDayNextLectureHeader),
-          Padding(
-            padding: EdgeInsetsDirectional.symmetric(
-              horizontal: tokens.spaceMd,
-            ),
-            child: NextLectureCard(
-              card: next,
-              today: day.date,
-              onTap: () => widget.onOpenSummary(next.lecture),
+          AheadEntrance(
+            child: Padding(
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: tokens.spaceMd,
+              ),
+              child: NextLectureCard(
+                card: next,
+                today: day.date,
+                onTap: () => widget.onOpenSummary(next.lecture),
+              ),
             ),
           ),
         ],
         AheadSectionHeader(title: l10n.myDayTodayHeader),
-        if (day.todayLectures.isEmpty)
-          NoLecturesMessage(next: day.nextAssignment)
-        else
-          for (final card in day.todayLectures)
-            TodayLectureTile(
-              card: card,
-              onTap: () => widget.onOpenSummary(card.lecture),
-            ),
+        AheadEntrance(
+          order: 1,
+          child: day.todayLectures.isEmpty
+              ? NoLecturesMessage(next: day.nextAssignment)
+              : AheadGroup(
+                  dividerIndent: TodayLectureTile.textStart,
+                  children: [
+                    for (final card in day.todayLectures)
+                      TodayLectureTile(
+                        card: card,
+                        onTap: () => widget.onOpenSummary(card.lecture),
+                      ),
+                  ],
+                ),
+        ),
         AheadSectionHeader(
           title: l10n.myDayWeekHeader,
           actionLabel: l10n.myDayAllAssignments,
           onAction: widget.onOpenAssignments,
         ),
-        if (day.upcomingAssignments.isEmpty)
-          Padding(
-            padding: EdgeInsetsDirectional.symmetric(
-              horizontal: tokens.spaceMd,
-              vertical: tokens.spaceSm,
-            ),
-            child: Text(l10n.myDayNothingDueThisWeek),
-          )
-        else
-          for (final item in day.upcomingAssignments)
-            AssignmentTile(
-              item: item,
-              today: day.date,
-              onTap: widget.onOpenAssignments,
-            ),
+        AheadEntrance(
+          order: 2,
+          child: day.upcomingAssignments.isEmpty
+              ? const NothingDueMessage()
+              : AheadGroup(
+                  children: [
+                    for (final item in day.upcomingAssignments)
+                      AssignmentTile(
+                        item: item,
+                        today: day.date,
+                        onTap: widget.onOpenAssignments,
+                      ),
+                  ],
+                ),
+        ),
       ],
     );
   }
