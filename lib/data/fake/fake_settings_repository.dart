@@ -1,6 +1,9 @@
 import 'package:ahead/data/fake/fake_assignments_repository.dart';
 import 'package:ahead/data/fake/fake_auth_repository.dart';
 import 'package:ahead/data/fake/fake_connections_repository.dart';
+import 'package:ahead/data/fake/fake_lecture_mode_repository.dart';
+import 'package:ahead/data/fake/fake_notifications_repository.dart';
+import 'package:ahead/data/fake/fake_practice_repository.dart';
 import 'package:ahead/data/fake/fake_lectures_repository.dart';
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/domain/core/domain_error.dart';
@@ -21,6 +24,9 @@ class FakeSettingsRepository implements SettingsRepository {
     this.connections,
     this.assignments,
     this.lectures,
+    this.lectureMode,
+    this.practice,
+    this.notifications,
     this.offline = false,
     DateTime Function()? clock,
     Duration latency = Duration.zero,
@@ -32,6 +38,9 @@ class FakeSettingsRepository implements SettingsRepository {
   final FakeConnectionsRepository? connections;
   final FakeAssignmentsRepository? assignments;
   final FakeLecturesRepository? lectures;
+  final FakeLectureModeRepository? lectureMode;
+  final FakePracticeRepository? practice;
+  final FakeNotificationsRepository? notifications;
 
   /// Simulates no connection (US-7 error: deletion can't complete now).
   bool offline;
@@ -70,6 +79,9 @@ class FakeSettingsRepository implements SettingsRepository {
     connections?.clearAll();
     assignments?.clearAll();
     lectures?.clearAll();
+    lectureMode?.clearAll();
+    practice?.clearAll();
+    notifications?.clearAll();
     await auth.deleteCurrentAccount();
     _store.notify();
     return const Ok(null);

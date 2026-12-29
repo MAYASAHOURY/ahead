@@ -23,6 +23,13 @@ enum DomainErrorKind {
   /// An external service (Moodle, AI, calendar) is unavailable (NFR-10).
   serviceUnavailable,
 
+  /// The request itself is invalid: a slide outside the lecture, an answer
+  /// option that doesn't exist, or retrying something that didn't fail.
+  invalidInput,
+
+  /// "Undo" came after its window closed (FR-9: 10 seconds).
+  undoExpired,
+
   /// The user cancelled the flow (e.g. closed the Google sign-in sheet).
   cancelled,
 
