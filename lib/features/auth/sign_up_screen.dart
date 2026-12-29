@@ -77,7 +77,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
       children: [
         Text(
           AppLocalizations.of(context).authSignUpIntro,
-          style: Theme.of(context).textTheme.titleMedium,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
         const DemoModeNotice(),
         AutofillGroup(
@@ -146,7 +147,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
           label: _busy
               ? AppLocalizations.of(context).authSigningUp
               : AppLocalizations.of(context).authSignUpAction,
-          icon: Icons.person_add_alt_1,
           onPressed: _busy ? null : _submit,
         ),
         if (_busy) const LinearProgressIndicator(),

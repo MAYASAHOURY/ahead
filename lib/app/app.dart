@@ -70,6 +70,10 @@ class _AheadAppState extends State<AheadApp> {
       debugShowCheckedModeBanner: false,
       theme: AheadTheme.light(),
       darkTheme: AheadTheme.dark(),
+      // The redesigned screens have no dark palette yet, so phones set to
+      // dark mode would get light cards with light text. Stay light until a
+      // dark palette is designed.
+      themeMode: ThemeMode.light,
       locale: widget.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
