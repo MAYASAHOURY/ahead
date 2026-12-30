@@ -35,9 +35,10 @@ class LectureModeScreen extends StatefulWidget {
 
   final LectureModeRepository repository;
 
-  /// Opens explanations and practice (S-9). This is also how a lecture is
-  /// ended: "end lecture" is navigation only (contract v0.3, #49).
-  final VoidCallback onOpenPractice;
+  /// Opens explanations and practice (S-9) for the given lecture id. This is
+  /// also how a lecture is ended: "end lecture" is navigation only (contract
+  /// v0.3, #49).
+  final ValueChanged<String> onOpenPractice;
 
   /// Keeps the chosen slide between visits. Defaults to [SlideMemory.session].
   final SlideMemory? slideMemory;
@@ -397,7 +398,7 @@ class _LectureModeScreenState extends State<LectureModeScreen> {
             child: AheadSecondaryButton(
               key: const ValueKey('lecture-mode.open-practice'),
               label: l10n.lectureModeOpenPractice,
-              onPressed: widget.onOpenPractice,
+              onPressed: () => widget.onOpenPractice(lecture.lecture.id),
             ),
           ),
         ),
@@ -428,7 +429,7 @@ class _LectureModeScreenState extends State<LectureModeScreen> {
           child: AheadPrimaryButton(
             key: const ValueKey('lecture-mode.open-practice'),
             label: l10n.lectureModeOpenPractice,
-            onPressed: widget.onOpenPractice,
+            onPressed: () => widget.onOpenPractice(lecture.lecture.id),
           ),
         ),
         if (next != null)

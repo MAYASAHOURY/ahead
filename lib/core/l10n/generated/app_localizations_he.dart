@@ -837,4 +837,154 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get lectureModeDemoBody =>
       'בהדגמה יש הרצאה בכל שעה. הסימונים נשמרים רק במכשיר הזה עד סגירת האפליקציה, והשליחה לשרת מדומה.';
+
+  @override
+  String practiceHeaderLine(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String practiceMarkedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count שקופיות שסימנת',
+      one: 'שקופית אחת שסימנת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String practiceSlideTitle(int slide) {
+    return 'שקופית $slide';
+  }
+
+  @override
+  String practiceMarkedAt(String time) {
+    return 'סימנת ב-$time';
+  }
+
+  @override
+  String get practicePreparingTitle => 'ההסבר בהכנה';
+
+  @override
+  String get practicePreparingBody => 'ההסבר והשאלות יופיעו כאן כשיהיו מוכנים.';
+
+  @override
+  String get practiceFailedTitle => 'לא הצלחנו להכין הסבר';
+
+  @override
+  String practiceFailedBody(int slide) {
+    return 'אפשר לנסות שוב, או לחזור לשקופית $slide בחומרי ההרצאה.';
+  }
+
+  @override
+  String get practiceRetry => 'לנסות שוב';
+
+  @override
+  String get practiceOpenMaterials => 'לחומרי ההרצאה';
+
+  @override
+  String get practiceRetryFailed => 'לא הצלחנו לנסות שוב. כדאי לנסות בעוד רגע';
+
+  @override
+  String get practiceRetryGone => 'הסימון הזה כבר לא קיים.';
+
+  @override
+  String get practiceRetryUnavailable => 'אי אפשר להכין את ההסבר הזה שוב כרגע.';
+
+  @override
+  String get practiceDemoContent => 'תוכן הדגמה';
+
+  @override
+  String get practiceDemoContentSemantics =>
+      'תוכן הדגמה: הטקסט נכתב ביד ולא נוצר ב-AI';
+
+  @override
+  String get practiceRateQuestion => 'ההסבר עזר לך?';
+
+  @override
+  String get practiceRateUp => 'ההסבר עזר';
+
+  @override
+  String get practiceRateDown => 'ההסבר לא עזר';
+
+  @override
+  String get practiceRateFailed => 'לא הצלחנו לשמור את הדירוג. כדאי לנסות שוב';
+
+  @override
+  String get practiceQuestionsHeader => 'שאלות לתרגול';
+
+  @override
+  String practiceQuestionOf(int index, int total) {
+    return 'שאלה $index מתוך $total';
+  }
+
+  @override
+  String get practiceOptionLetters => 'אבגד';
+
+  @override
+  String practiceOptionSemantics(String letter, String text) {
+    return 'תשובה $letter: $text';
+  }
+
+  @override
+  String get practiceYourChoice => 'הבחירה שלך';
+
+  @override
+  String get practiceCorrectAnswer => 'התשובה הנכונה';
+
+  @override
+  String get practiceFeedbackCorrect => 'נכון!';
+
+  @override
+  String practiceFeedbackWrong(String letter, String answer) {
+    return 'לא נכון. התשובה הנכונה היא $letter: $answer';
+  }
+
+  @override
+  String get practiceAnsweredBefore =>
+      'כבר ענית על השאלה הזו, וזו התשובה שנשמרה.';
+
+  @override
+  String get practiceNextQuestion => 'לשאלה הבאה';
+
+  @override
+  String practiceScore(int correct, int total) {
+    return 'ענית נכון על $correct מתוך $total';
+  }
+
+  @override
+  String get practiceAnswerFailed =>
+      'לא הצלחנו לבדוק את התשובה. כדאי לנסות שוב';
+
+  @override
+  String get practiceAnswerGone => 'השאלה הזו כבר לא זמינה.';
+
+  @override
+  String get practiceQuestionsFailed => 'לא הצלחנו לטעון את השאלות.';
+
+  @override
+  String get practiceNoQuestions => 'להסבר הזה אין שאלות לתרגול.';
+
+  @override
+  String get practiceEmptyTitle => 'אין סימונים בהרצאה הזו';
+
+  @override
+  String get practiceEmptyBody =>
+      'הסברים ושאלות מופיעים כאן אחרי שמסמנים \"לא הבנתי\" בזמן ההרצאה. אפשר לחזור על החומר בעמוד הקורס.';
+
+  @override
+  String get practiceOpenCourse => 'לעמוד הקורס';
+
+  @override
+  String get practiceNotFoundTitle => 'ההרצאה לא נמצאה';
+
+  @override
+  String get practiceNotFoundBody =>
+      'אולי הקישור ישן, או שההרצאה לא שייכת לקורסים שלך.';
+
+  @override
+  String get practiceDemoBody =>
+      'בהדגמה ההסברים והשאלות נכתבו ביד ולא נוצרו ב-AI. התשובות והדירוגים נשמרים רק במכשיר הזה עד סגירת האפליקציה.';
 }

@@ -392,7 +392,7 @@ void main() {
       // What was marked is still listed.
       expect(find.text(he.lectureModeMarkTitle(12)), findsOneWidget);
       await tester.tap(find.byKey(practiceKey));
-      expect(stub.practiceOpened, 1);
+      expect(stub.practiceOpened, [ds6.lecture.id]);
     });
 
     testWidgets('the next lecture goes live: ended, and a way to it', (
@@ -403,6 +403,9 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(find.text(he.lectureModeEndedTitle), findsOneWidget);
+      // The explanations are those of the lecture that ended, not the next.
+      await tester.tap(find.byKey(practiceKey));
+      expect(stub.practiceOpened, [ds6.lecture.id]);
 
       await tester.tap(find.text(he.lectureModeGoToLiveLecture));
       await tester.pump();
@@ -445,7 +448,7 @@ void main() {
     final stub = await pumpLectureMode(tester);
     await tester.scrollUntilVisible(find.byKey(practiceKey), 200);
     await tester.tap(find.byKey(practiceKey));
-    expect(stub.practiceOpened, 1);
+    expect(stub.practiceOpened, [ds6.lecture.id]);
   });
 
   group('accessibility (NFR-8)', () {

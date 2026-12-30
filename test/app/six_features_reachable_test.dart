@@ -86,8 +86,8 @@ void main() {
     for (final (route, title) in [
       (AppRoutes.calendar, 'לוח שנה'),
       (AppRoutes.notifications, 'התראות'),
-      // S-8 lecture mode is real since F1 (test/features/lecture_mode).
-      (AppRoutes.practice, 'הסבר ותרגול'),
+      // S-8 lecture mode is real since F1 (test/features/lecture_mode), and
+      // S-9 practice since F2 (test/features/practice).
     ]) {
       testWidgets(route, (tester) async {
         usePhoneView(tester);
