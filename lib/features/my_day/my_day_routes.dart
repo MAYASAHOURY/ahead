@@ -22,6 +22,8 @@ List<GoRoute> myDayRoutes({List<RouteBase> routes = const []}) => [
       onOpenSummary: (lecture) =>
           unawaited(context.push<void>(AppRoutes.lectureSummary(lecture.id))),
       onOpenAssignments: () => context.go(AppRoutes.assignments),
+      // F3: S-6, with the unread count on the bell.
+      notifications: AppScope.of(context).notifications,
       onOpenNotifications: () => context.go(AppRoutes.notifications),
     ),
     routes: routes,
