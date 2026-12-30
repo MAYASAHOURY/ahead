@@ -4,9 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../fakes/fakes.dart';
 import 'fake_test_utils.dart';
 
-/// Contract v0.3, explanations and practice (S-9, FR-10, FR-11, FR-18). The
-/// preparing → ready lifecycle and the final-answer rule get their own tests
-/// with the logic.
+/// Explanations and practice (S-9, FR-10, FR-11, FR-18): contract v0.3 and
+/// the business rules (preparing → ready, retry, final answer, undo).
 void main() {
   DateTime duringLecture() => DateTime(2026, 12, 15, 10, 20);
 
@@ -99,7 +98,7 @@ void main() {
       expect(feedback.correct, q2.correct);
 
       expect(
-        await practice.answer(questionId: q.id, option: 4),
+        await practice.answer(questionId: s.data[2].id, option: 4),
         const Err<AnswerFeedback>(DomainError(DomainErrorKind.invalidInput)),
       );
       expect(
@@ -201,6 +200,138 @@ void main() {
         (await itemsOf('lecture-ds-5'))[1].status,
         ExplanationStatus.failed,
       );
+    });
+  });
+
+  group('FakePracticeRepository: rules (FR-10, FR-11, US-5)', () {
+    late DateTime now;
+    late FakeStore store;
+    late FakeLectureModeRepository lectureMode;
+    late FakePracticeRepository practice;
+
+    setUp(() {
+      now = duringLecture();
+      store = FakeStore(clock: () => now);
+      lectureMode = FakeLectureModeRepository(store: store);
+      practice = FakePracticeRepository(
+        lectureMode: lectureMode,
+        store: store,
+        preparationTime: const Duration(minutes: 10),
+      );
+    });
+
+    tearDown(() async {
+      await practice.dispose();
+      await lectureMode.dispose();
+      await store.dispose();
+    });
+
+    Future<ExplanationItem> itemOf(String markId) async {
+      final s = await settled(practice.watchExplanations('lecture-ds-6'));
+      return (s as Ready<List<ExplanationItem>>).data.firstWhere(
+        (i) => i.mark.id == markId,
+      );
+    }
+
+    Future<String> mark(int slide) async =>
+        ((await lectureMode.markConfusion(
+                      lectureId: 'lecture-ds-6',
+                      slide: slide,
+                    )
+                    as Ok<MarkReceipt>)
+                .value)
+            .mark
+            .mark
+            .id;
+
+    test('a new explanation is preparing, then ready (US-5)', () async {
+      final id = await mark(12);
+      expect((await itemOf(id)).status, ExplanationStatus.preparing);
+      expect((await itemOf(id)).explanation, isNull);
+      expect(practice.readyItems.where((i) => i.mark.id == id), isEmpty);
+
+      now = now.add(const Duration(minutes: 9, seconds: 59));
+      expect((await itemOf(id)).status, ExplanationStatus.preparing);
+
+      now = duringLecture().add(const Duration(minutes: 10));
+      final ready = await itemOf(id);
+      expect(ready.status, ExplanationStatus.ready);
+      expect(ready.explanation!.body, contains('שקופית 12'));
+      expect(practice.readyItems.map((i) => i.mark.id), contains(id));
+    });
+
+    test('practice is not available while preparing', () async {
+      final id = await mark(3);
+      expect(
+        await settled(
+          practice.watchPractice(FakePracticeRepository.explanationIdOf(id)),
+        ),
+        const Failed<List<PracticeQuestion>>(
+          DomainError(DomainErrorKind.notFound),
+        ),
+      );
+    });
+
+    test('retry prepares a failed explanation again', () async {
+      expect(
+        await practice.retryExplanation('mark-ds-5-s9'),
+        const Ok<void>(null),
+      );
+      Future<ExplanationStatus> status() async {
+        final s = await settled(practice.watchExplanations('lecture-ds-5'));
+        return (s as Ready<List<ExplanationItem>>).data
+            .firstWhere((i) => i.mark.id == 'mark-ds-5-s9')
+            .status;
+      }
+
+      expect(await status(), ExplanationStatus.preparing);
+      now = now.add(const Duration(minutes: 10));
+      expect(await status(), ExplanationStatus.ready);
+    });
+
+    test('the first answer is final; asking again returns it', () async {
+      final id = await mark(6);
+      now = now.add(const Duration(minutes: 10));
+      final s = await settled(
+        practice.watchPractice(FakePracticeRepository.explanationIdOf(id)),
+      );
+      final q = (s as Ready<List<PracticeQuestion>>).data.first;
+      final wrong = (q.correct + 1) % 4;
+
+      final first = await practice.answer(questionId: q.id, option: wrong);
+      final again = await practice.answer(questionId: q.id, option: q.correct);
+      final invalidAgain = await practice.answer(questionId: q.id, option: 9);
+      expect(first, Ok(AnswerFeedback(chosen: wrong, correct: q.correct)));
+      expect(again, first);
+      expect(invalidAgain, first);
+    });
+
+    test('undoing a mark removes its explanation and questions', () async {
+      final id = await mark(18);
+      now = now.add(const Duration(seconds: 5));
+      expect(await lectureMode.undoMark(id), const Ok<void>(null));
+      expect(
+        await settled(practice.watchExplanations('lecture-ds-6')),
+        isA<Empty<List<ExplanationItem>>>(),
+      );
+      expect(
+        await practice.answer(
+          questionId: FakePracticeRepository.questionIdOf(id, 1),
+          option: 0,
+        ),
+        const Err<AnswerFeedback>(DomainError(DomainErrorKind.notFound)),
+      );
+    });
+
+    test('the demo default prepares for five times the latency', () {
+      final slow = FakeStore(
+        clock: duringLecture,
+        latency: const Duration(milliseconds: 400),
+      );
+      addTearDown(slow.dispose);
+      final p = FakePracticeRepository(lectureMode: lectureMode, store: slow);
+      addTearDown(p.dispose);
+      expect(p.preparationTime, const Duration(seconds: 2));
     });
   });
 }
