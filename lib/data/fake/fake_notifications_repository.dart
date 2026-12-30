@@ -6,19 +6,35 @@ import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
 import 'package:ahead/domain/core/snapshot.dart';
 import 'package:ahead/domain/models/app_notification.dart';
+import 'package:ahead/domain/models/app_user.dart';
+import 'package:ahead/domain/models/assignment.dart';
 import 'package:ahead/domain/models/practice.dart';
 import 'package:ahead/domain/repositories/notifications_repository.dart';
 
 /// Fake [NotificationsRepository] (S-6). **Mock only:** notifications are
-/// built in memory from the Noa scenario and the demo explanations; there
-/// is no FCM and no system notification.
+/// worked out in memory from the Noa scenario, the student's marks and
+/// settings; there is no FCM and no system notification.
 ///
-/// Lists the scenario's notifications (a moved deadline, a ready summary)
-/// plus one "explanation ready" per lecture that has a ready explanation
-/// (US-5), read from [practice].
+/// Rules (FR-14, FR-15, FR-16, US-5):
+/// * `assignmentDue`: 48 hours and 3 hours before a due date, only for
+///   assignments not marked "submitted"; marking one submitted removes its
+///   reminders.
+/// * `moodleChange`: a moved deadline from (fake) Moodle.
+/// * `summaryReady`: a pre-lecture summary is ready.
+/// * `explanationReady`: one per lecture, once an explanation of one of its
+///   marks is ready. Always on: `UserSettings` has no switch for it yet.
+/// * A type switched off in [settings] is not listed and not counted.
+/// * Ids are fixed per type, target and threshold, so nothing is listed
+///   twice; read state is kept per account.
+///
+/// The detail line ([AppNotification.text]) is data only (assignment or
+/// course, lecture, dates); the UI builds the title from the type.
 class FakeNotificationsRepository implements NotificationsRepository {
   FakeNotificationsRepository({
     this.practice,
+    this.settings,
+    this.submitted,
+    this.assignments,
     DateTime Function()? clock,
     Duration latency = Duration.zero,
     FakeStore? store,
@@ -36,6 +52,18 @@ class FakeNotificationsRepository implements NotificationsRepository {
   }
 
   final FakePracticeRepository? practice;
+
+  /// The signed-in student's notification settings. Null: all on.
+  final UserSettings Function()? settings;
+
+  /// Whether an assignment is marked "submitted". Null: none is.
+  final bool Function(String assignmentId)? submitted;
+
+  /// The assignments to remind about. Null: the Noa scenario's. In the
+  /// scenario every due date is at least 3 days away, so the demo shows no
+  /// reminder; tests pass their own.
+  final List<Assignment> Function()? assignments;
+
   final FakeStore _store;
   final bool _ownsStore;
   final String? Function()? _accountId;
@@ -47,52 +75,121 @@ class FakeNotificationsRepository implements NotificationsRepository {
 
   static String explanationReadyIdOf(String lectureId) =>
       'notification-explanation-$lectureId';
+  static String dueIdOf(String assignmentId, int hoursBefore) =>
+      'notification-due-${hoursBefore}h-$assignmentId';
 
-  /// Every notification of the signed-in account, newest first.
+  /// Reminder thresholds before a due date (FR-14).
+  static const List<int> reminderHours = [48, 3];
+
+  AppNotification _make(
+    String id,
+    NotificationType type,
+    String text,
+    DateTime createdAt,
+    String targetId,
+  ) => AppNotification(
+    id: id,
+    userId: _owner,
+    type: type,
+    text: text,
+    read: _read.current.contains(id),
+    createdAt: createdAt,
+    targetId: targetId,
+  );
+
+  /// Every listed notification of the signed-in account, newest first.
   List<AppNotification> get _all {
     final scenario = NoaScenario(_store.clock());
-    final read = _read.current;
-    final list = <AppNotification>[
-      for (final n in scenario.notifications)
-        AppNotification(
-          id: n.id,
-          userId: _owner,
-          type: n.type,
-          text: n.text,
-          read: read.contains(n.id),
-          createdAt: n.createdAt,
-          targetId: n.targetId,
-        ),
-    ];
+    final now = _store.clock();
+    final on = settings?.call() ?? const UserSettings();
+    final list = <AppNotification>[];
 
-    // One "explanation ready" per lecture, dated by its latest ready mark.
-    final latestByLecture = <String, DateTime>{};
-    for (final item in practice?.readyItems ?? const <ExplanationItem>[]) {
-      final at = item.mark.markedAt;
-      final seen = latestByLecture[item.mark.lectureId];
-      if (seen == null || at.isAfter(seen)) {
-        latestByLecture[item.mark.lectureId] = at;
+    // Moodle changes and ready summaries come from the (fake) backend.
+    for (final n in scenario.notifications) {
+      switch (n.type) {
+        case NotificationType.moodleChange when on.notifyMoodleChanges:
+          final a = scenario.assignments.firstWhere((a) => a.id == n.targetId);
+          final before = scenario.assignment2PreviousDueAt;
+          list.add(
+            _make(
+              n.id,
+              n.type,
+              '${a.title} · ${NoaScenario.courseName(a.courseId)} · '
+              '${NoaScenario.ddMM(before)} ← ${NoaScenario.ddMM(a.dueAt)}',
+              n.createdAt,
+              a.id,
+            ),
+          );
+        case NotificationType.summaryReady when on.notifySummaryReady:
+          final l = scenario.lectures.firstWhere((l) => l.id == n.targetId);
+          list.add(
+            _make(
+              n.id,
+              n.type,
+              '${NoaScenario.courseName(l.courseId)} · הרצאה ${l.number}',
+              n.createdAt,
+              l.id,
+            ),
+          );
+        default:
+          break;
       }
     }
-    for (final entry in latestByLecture.entries) {
-      final lecture = scenario.lectures.firstWhere((l) => l.id == entry.key);
-      final id = explanationReadyIdOf(entry.key);
+
+    // Deadline reminders, 48 h and 3 h before (FR-14).
+    if (on.notifyAssignments) {
+      for (final a in assignments?.call() ?? scenario.assignments) {
+        if (!a.dueAt.isAfter(now) || (submitted?.call(a.id) ?? false)) {
+          continue;
+        }
+        for (final hours in reminderHours) {
+          final at = a.dueAt.subtract(Duration(hours: hours));
+          if (now.isBefore(at)) continue;
+          list.add(
+            _make(
+              dueIdOf(a.id, hours),
+              NotificationType.assignmentDue,
+              '${a.title} · ${NoaScenario.courseName(a.courseId)}',
+              at,
+              a.id,
+            ),
+          );
+        }
+      }
+    }
+
+    // One "explanation ready" per lecture, dated by its latest ready mark
+    // (US-5).
+    final readyAt = <String, DateTime>{};
+    for (final item in practice?.readyItems ?? const <ExplanationItem>[]) {
+      final at = item.mark.markedAt;
+      final seen = readyAt[item.mark.lectureId];
+      if (seen == null || at.isAfter(seen)) {
+        readyAt[item.mark.lectureId] = at;
+      }
+    }
+    for (final entry in readyAt.entries) {
+      final l = scenario.lectures.firstWhere((l) => l.id == entry.key);
       list.add(
-        AppNotification(
-          id: id,
-          userId: _owner,
-          type: NotificationType.explanationReady,
-          text:
-              '${NoaScenario.courseName(lecture.courseId)} · '
-              'הרצאה ${lecture.number}',
-          read: read.contains(id),
-          createdAt: entry.value,
-          targetId: entry.key,
+        _make(
+          explanationReadyIdOf(entry.key),
+          NotificationType.explanationReady,
+          '${NoaScenario.courseName(l.courseId)} · הרצאה ${l.number}',
+          entry.value,
+          entry.key,
         ),
       );
     }
+
     return list..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
+
+  /// The listed notifications that are unread, newest first. Used by the
+  /// fake My Day, so its bell and this list agree.
+  List<AppNotification> get unread => [
+    for (final n in _all)
+      if (!n.read) n,
+  ];
 
   @override
   Stream<Snapshot<List<AppNotification>>> watchNotifications() =>
@@ -110,7 +207,8 @@ class FakeNotificationsRepository implements NotificationsRepository {
           Ready(:final data) => data.where((n) => !n.read).length,
           _ => 0,
         },
-      );
+      )
+      .distinct();
 
   @override
   Future<Result<void>> markRead(String id) async {
