@@ -85,4 +85,6 @@ New `DomainErrorKind`s: `invalidInput` (a slide outside the deck, an answer opti
 
 **Widget keys** agreed for the shared flow test (`ValueKey<String>`): `my-day.open-lecture-mode`, `lecture-mode.mark-button`, `lecture-mode.slide-picker`, `lecture-mode.undo`, `lecture-mode.open-practice`, `practice.explanation.<markId>`, `practice.option.<questionId>.<index>`, `practice.retry`, `notifications.open`, `notifications.item.<id>`, `notifications.mark-all-read`, `notifications.badge`.
 
+Added in the review of #49 (29.12): `practice.rate.up`, `practice.rate.down`, `practice.next`, `lecture-mode.slide-prev`, `lecture-mode.slide-next`, `notifications.permission-banner`. "End lecture" on S-8 is navigation only and uses `lecture-mode.open-practice`; the contract has no "end" action.
+
 **Demo-mode limits:** lecture 6 of Data Structures counts as live at any hour in `demo()`; marks, explanations, answers and read state are in memory per demo account and reset on restart.
