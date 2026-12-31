@@ -1741,6 +1741,120 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'בהדגמה ההסברים והשאלות נכתבו ביד ולא נוצרו ב-AI. התשובות והדירוגים נשמרים רק במכשיר הזה עד סגירת האפליקציה.'**
   String get practiceDemoBody;
+
+  /// S-6 (F3): how many notifications are unread.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =0{אין התראות חדשות} =1{התראה חדשה אחת} other{{count} התראות חדשות}}'**
+  String notificationsUnreadCount(int count);
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In he, this message translates to:
+  /// **'לסמן הכול כנקרא'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsMarkReadFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לסמן את ההתראה כנקראה.'**
+  String get notificationsMarkReadFailed;
+
+  /// No description provided for @notificationsMarkAllFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לסמן הכול כנקרא. כדאי לנסות שוב'**
+  String get notificationsMarkAllFailed;
+
+  /// Title of an assignmentDue notification (FR-14).
+  ///
+  /// In he, this message translates to:
+  /// **'ההגשה מתקרבת'**
+  String get notificationsTitleAssignmentDue;
+
+  /// Title of a moodleChange notification (FR-16).
+  ///
+  /// In he, this message translates to:
+  /// **'עדכון במודל'**
+  String get notificationsTitleMoodleChange;
+
+  /// Title of a summaryReady notification (FR-6).
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום לפני ההרצאה מוכן'**
+  String get notificationsTitleSummaryReady;
+
+  /// Title of an explanationReady notification (US-5).
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר מוכן'**
+  String get notificationsTitleExplanationReady;
+
+  /// Read out before an unread notification.
+  ///
+  /// In he, this message translates to:
+  /// **'לא נקראה'**
+  String get notificationsUnread;
+
+  /// No description provided for @notificationsTimeNow.
+  ///
+  /// In he, this message translates to:
+  /// **'עכשיו'**
+  String get notificationsTimeNow;
+
+  /// No description provided for @notificationsTimeMinutes.
+  ///
+  /// In he, this message translates to:
+  /// **'{minutes, plural, =1{לפני דקה} other{לפני {minutes} דקות}}'**
+  String notificationsTimeMinutes(int minutes);
+
+  /// No description provided for @notificationsTimeHours.
+  ///
+  /// In he, this message translates to:
+  /// **'{hours, plural, =1{לפני שעה} =2{לפני שעתיים} other{לפני {hours} שעות}}'**
+  String notificationsTimeHours(int hours);
+
+  /// Time is HH:MM wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'אתמול, {time}'**
+  String notificationsTimeYesterday(String time);
+
+  /// No description provided for @notificationsTimeDays.
+  ///
+  /// In he, this message translates to:
+  /// **'{days, plural, =2{לפני יומיים} other{לפני {days} ימים}}'**
+  String notificationsTimeDays(int days);
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אין התראות'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In he, this message translates to:
+  /// **'כאן יופיעו תזכורות להגשות, עדכונים ממודל, וסיכומים והסברים כשהם מוכנים.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notificationsPermissionTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'התראות לטלפון עוד לא פעילות'**
+  String get notificationsPermissionTitle;
+
+  /// No description provided for @notificationsPermissionBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה ההתראות מופיעות רק כאן, בתוך האפליקציה. לא מבקשים הרשאה, ושום דבר לא נשלח לטלפון.'**
+  String get notificationsPermissionBody;
+
+  /// No description provided for @notificationsDemoBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה ההתראות נבנות מהנתונים הבדויים של נועה ומהסימונים שלך. מה שקראת נשמר רק במכשיר הזה עד סגירת האפליקציה.'**
+  String get notificationsDemoBody;
 }
 
 class _AppLocalizationsDelegate

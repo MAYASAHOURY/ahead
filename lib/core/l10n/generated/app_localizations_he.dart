@@ -987,4 +987,101 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get practiceDemoBody =>
       'בהדגמה ההסברים והשאלות נכתבו ביד ולא נוצרו ב-AI. התשובות והדירוגים נשמרים רק במכשיר הזה עד סגירת האפליקציה.';
+
+  @override
+  String notificationsUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count התראות חדשות',
+      one: 'התראה חדשה אחת',
+      zero: 'אין התראות חדשות',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsMarkAllRead => 'לסמן הכול כנקרא';
+
+  @override
+  String get notificationsMarkReadFailed => 'לא הצלחנו לסמן את ההתראה כנקראה.';
+
+  @override
+  String get notificationsMarkAllFailed =>
+      'לא הצלחנו לסמן הכול כנקרא. כדאי לנסות שוב';
+
+  @override
+  String get notificationsTitleAssignmentDue => 'ההגשה מתקרבת';
+
+  @override
+  String get notificationsTitleMoodleChange => 'עדכון במודל';
+
+  @override
+  String get notificationsTitleSummaryReady => 'הסיכום לפני ההרצאה מוכן';
+
+  @override
+  String get notificationsTitleExplanationReady => 'ההסבר מוכן';
+
+  @override
+  String get notificationsUnread => 'לא נקראה';
+
+  @override
+  String get notificationsTimeNow => 'עכשיו';
+
+  @override
+  String notificationsTimeMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'לפני $minutes דקות',
+      one: 'לפני דקה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'לפני $hours שעות',
+      two: 'לפני שעתיים',
+      one: 'לפני שעה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeYesterday(String time) {
+    return 'אתמול, $time';
+  }
+
+  @override
+  String notificationsTimeDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'לפני $days ימים',
+      two: 'לפני יומיים',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsEmptyTitle => 'אין התראות';
+
+  @override
+  String get notificationsEmptyBody =>
+      'כאן יופיעו תזכורות להגשות, עדכונים ממודל, וסיכומים והסברים כשהם מוכנים.';
+
+  @override
+  String get notificationsPermissionTitle => 'התראות לטלפון עוד לא פעילות';
+
+  @override
+  String get notificationsPermissionBody =>
+      'בהדגמה ההתראות מופיעות רק כאן, בתוך האפליקציה. לא מבקשים הרשאה, ושום דבר לא נשלח לטלפון.';
+
+  @override
+  String get notificationsDemoBody =>
+      'בהדגמה ההתראות נבנות מהנתונים הבדויים של נועה ומהסימונים שלך. מה שקראת נשמר רק במכשיר הזה עד סגירת האפליקציה.';
 }

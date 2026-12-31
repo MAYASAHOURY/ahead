@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:ahead/core/l10n/generated/app_localizations.dart';
@@ -18,6 +20,7 @@ class MyDayScreen extends StatefulWidget {
     required this.onOpenSummary,
     required this.onOpenAssignments,
     required this.onOpenNotifications,
+    this.notifications,
     this.lectureMode,
     this.onOpenLectureMode,
     super.key,
@@ -42,6 +45,11 @@ class MyDayScreen extends StatefulWidget {
   /// Opens the notifications screen (S-6).
   final VoidCallback onOpenNotifications;
 
+  /// The bell's badge counts unread notifications from here, so it updates
+  /// the moment one is read on S-6 or a new one arrives (FR-14). Null: the
+  /// count in [MyDay.newNotifications].
+  final NotificationsRepository? notifications;
+
   @override
   State<MyDayScreen> createState() => _MyDayScreenState();
 }
@@ -51,7 +59,18 @@ class _MyDayScreenState extends State<MyDayScreen> {
   late Stream<Snapshot<LiveLecture>>? _live = widget.lectureMode
       ?.watchLiveLecture();
 
+  /// Unread notifications, from [MyDayScreen.notifications]; null until the
+  /// first count arrives.
+  StreamSubscription<int>? _unreadCount;
+  int? _unread;
+
   void _retry() => setState(() => _stream = widget.repository.watchMyDay());
+
+  @override
+  void initState() {
+    super.initState();
+    _listenToUnread();
+  }
 
   @override
   void didUpdateWidget(MyDayScreen oldWidget) {
@@ -62,6 +81,23 @@ class _MyDayScreenState extends State<MyDayScreen> {
     if (!identical(oldWidget.lectureMode, widget.lectureMode)) {
       _live = widget.lectureMode?.watchLiveLecture();
     }
+    if (!identical(oldWidget.notifications, widget.notifications)) {
+      _listenToUnread();
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_unreadCount?.cancel());
+    super.dispose();
+  }
+
+  void _listenToUnread() {
+    unawaited(_unreadCount?.cancel());
+    _unread = null;
+    _unreadCount = widget.notifications?.watchUnreadCount().listen((count) {
+      if (mounted) setState(() => _unread = count);
+    });
   }
 
   Future<void> _refresh() async {
@@ -98,9 +134,11 @@ class _MyDayScreenState extends State<MyDayScreen> {
       stream: _stream,
       builder: (context, snap) {
         final snapshot = snap.data ?? const Loading<MyDay>();
-        final unread = snapshot is Ready<MyDay>
-            ? snapshot.data.newNotifications.length
-            : 0;
+        final unread =
+            _unread ??
+            (snapshot is Ready<MyDay>
+                ? snapshot.data.newNotifications.length
+                : 0);
         return AheadScaffold(
           title: AppLocalizations.of(context).screenMyDay,
           large: true,
@@ -124,17 +162,23 @@ class _MyDayScreenState extends State<MyDayScreen> {
     );
   }
 
+  /// The way to S-6. The tooltip says the count, so the badge itself is
+  /// hidden from screen readers; it is shown only while any is unread.
   Widget _bell(BuildContext context, int unread) {
+    const icon = AheadBarIcon(icon: AheadIcons.bell);
     return IconButton(
+      key: const ValueKey('notifications.open'),
       tooltip: AppLocalizations.of(context).myDayNotifications(unread),
       onPressed: widget.onOpenNotifications,
       icon: ExcludeSemantics(
-        child: Badge(
-          isLabelVisible: unread > 0,
-          label: Text('$unread'),
-          offset: const Offset(3, -3),
-          child: const AheadBarIcon(icon: AheadIcons.bell),
-        ),
+        child: unread > 0
+            ? Badge(
+                key: const ValueKey('notifications.badge'),
+                label: Text('$unread'),
+                offset: const Offset(3, -3),
+                child: icon,
+              )
+            : icon,
       ),
     );
   }
