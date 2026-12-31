@@ -21,6 +21,8 @@ List<GoRoute> lecturePrepRoutes({
         lectureId: state.pathParameters['lectureId']!,
         lectures: dependencies.lectures,
         courses: dependencies.courses,
+        // S-8 lives in My Day's branch: "back" from it returns to My Day.
+        onOpenLectureMode: () => context.go(AppRoutes.lectureMode),
         // Opened from a deep link: nothing to go back to, so offer My Day.
         onBackHome: context.canPop() ? null : () => context.go(AppRoutes.myDay),
       );

@@ -565,6 +565,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection, so nothing was refreshed. Showing saved data.';
 
   @override
+  String get myDayLectureModeTitle => 'Lecture mode';
+
+  @override
+  String myDayLectureModeNow(String course, int number) {
+    return 'Now: $course, Lecture $number';
+  }
+
+  @override
   String assignmentsDueOn(String date) {
     return 'Due $date';
   }
@@ -706,8 +714,136 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lecturePrepLectureMode => 'Lecture mode';
 
   @override
-  String get lecturePrepNextSprint => 'Next sprint';
+  String get lecturePrepBackHome => 'Back to My Day';
 
   @override
-  String get lecturePrepBackHome => 'Back to My Day';
+  String get lectureModeLiveNow => 'Happening now';
+
+  @override
+  String lectureModeLectureLine(int number, String topic) {
+    return 'Lecture $number · $topic';
+  }
+
+  @override
+  String get lectureModeSlideLabel => 'Slide';
+
+  @override
+  String lectureModeSlideOf(int count) {
+    return 'of $count';
+  }
+
+  @override
+  String lectureModeSlideValue(int slide, int count) {
+    return 'Slide $slide of $count';
+  }
+
+  @override
+  String get lectureModePreviousSlide => 'Previous slide';
+
+  @override
+  String get lectureModeNextSlide => 'Next slide';
+
+  @override
+  String get lectureModeMarkButton => 'I didn\'t get it';
+
+  @override
+  String lectureModeMarkSemantics(int slide) {
+    return 'I didn\'t get it. Mark slide $slide';
+  }
+
+  @override
+  String lectureModeMarked(int slide) {
+    return 'Slide $slide marked';
+  }
+
+  @override
+  String lectureModeUndoHint(int seconds) {
+    return 'You can undo within $seconds seconds of marking';
+  }
+
+  @override
+  String get lectureModeUndo => 'Undo';
+
+  @override
+  String lectureModeUndone(int slide) {
+    return 'Slide $slide unmarked';
+  }
+
+  @override
+  String lectureModeUndoExpired(int seconds) {
+    return 'More than $seconds seconds have passed, so it can\'t be undone. The mark stays.';
+  }
+
+  @override
+  String get lectureModeUndoGone => 'This mark no longer exists.';
+
+  @override
+  String get lectureModeUndoFailed =>
+      'Couldn\'t undo the mark. Please try again';
+
+  @override
+  String get lectureModeDuplicate => 'You already marked this slide';
+
+  @override
+  String get lectureModeMarkFailed =>
+      'Couldn\'t save the mark. Please try again';
+
+  @override
+  String get lectureModeInvalidSlide =>
+      'This slide isn\'t in the lecture. Check the number';
+
+  @override
+  String get lectureModeEndedTitle => 'The lecture has ended';
+
+  @override
+  String lectureModeEndedBody(String course, int number) {
+    return '$course · Lecture $number. You can go to explanations and practice now.';
+  }
+
+  @override
+  String get lectureModeEndedNotSaved =>
+      'The lecture has ended, so the mark wasn\'t saved.';
+
+  @override
+  String get lectureModeGoToLiveLecture => 'To the lecture happening now';
+
+  @override
+  String get lectureModeNoLectureTitle => 'No lecture right now';
+
+  @override
+  String get lectureModeNoLectureBody =>
+      'Lecture mode opens during a lecture, according to your timetable. Come back when the lecture starts.';
+
+  @override
+  String get lectureModeOpenPractice => 'Explanations and practice';
+
+  @override
+  String get lectureModeMarksHeader => 'Your marks';
+
+  @override
+  String lectureModeMarkTitle(int slide) {
+    return 'Slide $slide';
+  }
+
+  @override
+  String lectureModeMarkDetails(String time, String status) {
+    return '$time · $status';
+  }
+
+  @override
+  String get lectureModeMarkPending => 'Waiting to send';
+
+  @override
+  String get lectureModeMarkSynced => 'Saved';
+
+  @override
+  String get lectureModeNoMarks =>
+      'You haven\'t marked any slides in this lecture yet.';
+
+  @override
+  String get lectureModeMarksFailed => 'Couldn\'t load your marks.';
+
+  @override
+  String get lectureModeDemoBody =>
+      'The demo always has a lecture on. Marks are kept only on this device until the app closes, and sending them to a server is simulated.';
 }

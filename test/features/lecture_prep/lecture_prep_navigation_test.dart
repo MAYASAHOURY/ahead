@@ -6,6 +6,7 @@ import 'package:ahead/app/app.dart';
 import 'package:ahead/app/routes.dart';
 import 'package:ahead/data/app_dependencies.dart';
 import 'package:ahead/domain/domain.dart';
+import 'package:ahead/features/lecture_mode/lecture_mode_screen.dart';
 import 'package:ahead/features/lecture_prep/lecture_prep_screen.dart';
 import 'package:ahead/features/my_day/my_day_screen.dart';
 import 'package:ahead/features/my_day/my_day_sections.dart';
@@ -53,6 +54,36 @@ void main() {
     expect(find.byType(LecturePrepScreen), findsNothing);
     expect(find.byType(MyDayScreen), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('"מצב הרצאה" on the summary opens S-8; back → My Day', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.byType(NextLectureCard));
+    await tester.pumpAndSettle();
+    expect(shownPrep(tester).lectureId, 'lecture-ds-6');
+
+    final button = find.widgetWithText(
+      OutlinedButton,
+      he.lecturePrepLectureMode,
+    );
+    await tester.scrollUntilVisible(button, 200);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LecturePrepScreen), findsNothing);
+    expect(find.byType(LectureModeScreen), findsOneWidget);
+    expect(title(he.screenLectureMode), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('lecture-mode.mark-button')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(LectureModeScreen), findsNothing);
+    expect(find.byType(MyDayScreen), findsOneWidget);
   });
 
   testWidgets('1 tap: a "today" row opens that lecture (preparing)', (

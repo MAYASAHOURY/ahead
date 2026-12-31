@@ -15,6 +15,7 @@ import 'package:ahead/features/assignments/assignments_routes.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
 import 'package:ahead/features/courses/courses_routes.dart';
+import 'package:ahead/features/lecture_mode/lecture_mode_routes.dart';
 import 'package:ahead/features/lecture_prep/lecture_prep_routes.dart';
 import 'package:ahead/features/my_day/my_day_routes.dart';
 import 'package:ahead/features/settings/settings_routes.dart';
@@ -29,9 +30,9 @@ const String kSampleCourseId = 'sample';
 /// With [dependencies] all six Sprint 01 features are real: M1 sign-in and
 /// sign-up ([authRoutes], with [authRedirect] keeping signed-out users on
 /// S-1), D1 My Day, M2 courses ([coursesRoutes]), D2 assignments, D3 the
-/// lecture summary and M3 settings ([settingsRoutes]). Calendar (S-3),
-/// notifications (S-6), lecture mode (S-8) and practice (S-9) are not in the
-/// demo: they show [PlannedScreen].
+/// lecture summary and M3 settings ([settingsRoutes]), and so is F1 lecture
+/// mode (S-8, [lectureModeRoute]). Calendar (S-3), notifications (S-6) and
+/// practice (S-9) are not in the demo yet: they show [PlannedScreen].
 /// [authChanges] re-runs the redirect on sign-in/sign-out; the caller owns
 /// and disposes it. Without dependencies (shell tests) there is no gate and
 /// S-1 is a placeholder.
@@ -74,7 +75,12 @@ GoRouter createAppRouter({
             routes: dependencies != null
                 // D1: the real My Day; its repository comes from AppScope.
                 // S-7 is D3's root route (above), not a child here.
-                ? myDayRoutes(routes: _myDayChildren(withSummary: false))
+                ? myDayRoutes(
+                    routes: _myDayChildren(
+                      withSummary: false,
+                      withLectureMode: true,
+                    ),
+                  )
                 : [
                     GoRoute(
                       path: AppRoutes.myDay,
@@ -152,11 +158,15 @@ GoRouter createAppRouter({
   );
 }
 
-/// Screens opened from My Day (S-6…S-9), one tap each. S-6, S-8 and S-9 are
-/// planned for the next sprint ([PlannedScreen]). The S-7 placeholder is
-/// only for the bare shell ([withSummary]); with dependencies S-7 is D3's
-/// `/summary/:lectureId`.
-List<RouteBase> _myDayChildren({required bool withSummary}) => [
+/// Screens opened from My Day (S-6…S-9), one tap each. S-6 and S-9 are
+/// planned ([PlannedScreen]). The S-7 placeholder is only for the bare shell
+/// ([withSummary]); with dependencies S-7 is D3's `/summary/:lectureId`.
+/// [withLectureMode] gives F1's real S-8, which needs the repositories; the
+/// bare shell keeps the planned screen.
+List<RouteBase> _myDayChildren({
+  required bool withSummary,
+  bool withLectureMode = false,
+}) => [
   GoRoute(
     path: _child(AppRoutes.notifications),
     builder: (context, state) =>
@@ -168,11 +178,14 @@ List<RouteBase> _myDayChildren({required bool withSummary}) => [
       builder: (context, state) =>
           _Placeholder(title: (l10n) => l10n.screenSummary),
     ),
-  GoRoute(
-    path: _child(AppRoutes.lectureMode),
-    builder: (context, state) =>
-        _Planned(title: (l10n) => l10n.screenLectureMode),
-  ),
+  if (withLectureMode)
+    lectureModeRoute()
+  else
+    GoRoute(
+      path: _child(AppRoutes.lectureMode),
+      builder: (context, state) =>
+          _Planned(title: (l10n) => l10n.screenLectureMode),
+    ),
   GoRoute(
     path: _child(AppRoutes.practice),
     builder: (context, state) => _Planned(title: (l10n) => l10n.screenPractice),
