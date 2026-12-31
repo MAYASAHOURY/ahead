@@ -415,6 +415,47 @@ void main() {
       expect(find.byKey(markKey), findsOneWidget);
     });
 
+    testWidgets('the same lecture is live again: marking comes back', (
+      tester,
+    ) async {
+      // Ready(ds6) → Empty → Ready(ds6).
+      final stub = await pumpLectureMode(tester, marks: earlierMarks);
+      stub.pushLive(Empty(sync: sync));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(he.lectureModeEndedTitle), findsOneWidget);
+
+      stub.pushLive(Ready(ds6, sync: sync));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(he.lectureModeEndedTitle), findsNothing);
+      expect(find.byKey(markKey), findsOneWidget);
+      // Its marks are still listed, and a tap marks again.
+      expect(find.text(he.lectureModeMarkTitle(12)), findsOneWidget);
+      await tapMark(tester);
+      expect(stub.markCalls, hasLength(1));
+    });
+
+    testWidgets('the next lecture, then the same one again: no stale way', (
+      tester,
+    ) async {
+      // Ready(ds6) → Ready(os4) → Ready(ds6): the way to lecture 4 goes.
+      final stub = await pumpLectureMode(tester);
+      stub.pushLive(Ready(os4, sync: sync));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(he.lectureModeGoToLiveLecture), findsOneWidget);
+
+      stub.pushLive(Ready(ds6, sync: sync));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(he.lectureModeEndedTitle), findsNothing);
+      expect(find.text(he.lectureModeGoToLiveLecture), findsNothing);
+      expect(find.text('מבני נתונים'), findsOneWidget);
+      expect(find.text(he.lectureModeSlideOf(30)), findsOneWidget);
+      expect(find.byKey(markKey), findsOneWidget);
+    });
+
     testWidgets('a mark answered "not found": ended, and not saved', (
       tester,
     ) async {

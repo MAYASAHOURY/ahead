@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ahead/data/fake/fake_lecture_mode_repository.dart';
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/data/fake/noa_practice_content.dart';
@@ -20,8 +22,11 @@ class _PracticeState {
   /// Explanation id → rating (FR-18).
   final Map<String, Rating> ratings = {};
 
-  /// Question id → chosen option.
+  /// Question id → chosen option. The first answer is final (FR-11).
   final Map<String, int> answers = {};
+
+  /// Mark id → when its explanation was asked for again after failing.
+  final Map<String, DateTime> retriedAt = {};
 }
 
 /// Fake [PracticeRepository] (S-9, FR-10, FR-11). **Mock only:** the
@@ -30,7 +35,16 @@ class _PracticeState {
 ///
 /// It reads the marks of [lectureMode], so every "לא הבנתי" mark gets an
 /// explanation. Last week's demo marks show all three states: slide 4 ready,
-/// slide 9 failed, slide 15 preparing.
+/// slide 9 failed, slide 15 still preparing (the AI is "unavailable").
+///
+/// Rules (FR-10, FR-11, US-5):
+/// * A new mark's explanation is [ExplanationStatus.preparing] for
+///   [preparationTime] after the mark, then ready. The PRD allows up to 15
+///   minutes; the demo takes a few seconds.
+/// * Retrying a failed explanation starts preparing it again.
+/// * The first answer to a question is final; answering again returns the
+///   same feedback.
+/// * Undoing a mark removes its explanation, questions and answers.
 class FakePracticeRepository implements PracticeRepository {
   FakePracticeRepository({
     required this.lectureMode,
@@ -38,14 +52,40 @@ class FakePracticeRepository implements PracticeRepository {
     Duration latency = Duration.zero,
     FakeStore? store,
     String? Function()? accountId,
+    Duration? preparationTime,
   }) : _ownsStore = store == null,
        _store = store ?? FakeStore(clock: clock, latency: latency),
-       _state = PerAccount(_PracticeState.new, accountId: accountId);
+       _state = PerAccount(_PracticeState.new, accountId: accountId),
+       _preparationTime = preparationTime;
 
   final FakeLectureModeRepository lectureMode;
   final FakeStore _store;
   final bool _ownsStore;
   final PerAccount<_PracticeState> _state;
+  final Duration? _preparationTime;
+
+  /// How long a new or retried explanation is being prepared. Defaults to
+  /// five times the store's latency: about 2 seconds in the demo, none in
+  /// tests that don't ask for it.
+  Duration get preparationTime => _preparationTime ?? _store.latency * 5;
+
+  Timer? _wake;
+  DateTime? _wakeAt;
+  var _disposed = false;
+
+  /// Re-reads the watchers when the next explanation becomes ready.
+  void _wakeUpAt(DateTime at) {
+    if (_disposed) return;
+    if (_wakeAt != null && !at.isBefore(_wakeAt!)) return;
+    _wake?.cancel();
+    _wakeAt = at;
+    final wait = at.difference(_store.clock());
+    _wake = Timer(wait.isNegative ? Duration.zero : wait, () {
+      _wake = null;
+      _wakeAt = null;
+      if (!_disposed) _store.notify();
+    });
+  }
 
   static String explanationIdOf(String markId) => 'explanation-$markId';
   static String questionIdOf(String markId, int index) =>
@@ -58,6 +98,12 @@ class FakePracticeRepository implements PracticeRepository {
       return ExplanationStatus.failed;
     }
     if (state.preparing.contains(mark.id)) return ExplanationStatus.preparing;
+    final started = state.retriedAt[mark.id] ?? mark.markedAt;
+    final readyAt = started.add(preparationTime);
+    if (_store.clock().isBefore(readyAt)) {
+      _wakeUpAt(readyAt);
+      return ExplanationStatus.preparing;
+    }
     return ExplanationStatus.ready;
   }
 
@@ -142,7 +188,9 @@ class FakePracticeRepository implements PracticeRepository {
         NoaPracticeContent.forLecture(mark.lectureId) == null) {
       return const Err(DomainError(DomainErrorKind.invalidInput));
     }
-    _state.current.failed.remove(markId);
+    final state = _state.current;
+    state.failed.remove(markId);
+    state.retriedAt[markId] = _store.clock();
     _store.notify();
     return const Ok(null);
   }
@@ -190,10 +238,15 @@ class FakePracticeRepository implements PracticeRepository {
     if (question == null) {
       return const Err(DomainError(DomainErrorKind.notFound));
     }
+    final answers = _state.current.answers;
+    final earlier = answers[questionId];
+    if (earlier != null) {
+      return Ok(AnswerFeedback(chosen: earlier, correct: question.correct));
+    }
     if (option < 0 || option >= question.options.length) {
       return const Err(DomainError(DomainErrorKind.invalidInput));
     }
-    _state.current.answers[questionId] = option;
+    answers[questionId] = option;
     _store.notify();
     return Ok(AnswerFeedback(chosen: option, correct: question.correct));
   }
@@ -206,6 +259,8 @@ class FakePracticeRepository implements PracticeRepository {
   }
 
   Future<void> dispose() async {
+    _disposed = true;
+    _wake?.cancel();
     if (_ownsStore) await _store.dispose();
   }
 }

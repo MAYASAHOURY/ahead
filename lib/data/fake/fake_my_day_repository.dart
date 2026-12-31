@@ -4,6 +4,7 @@ import 'package:ahead/data/fake/noa_scenario.dart';
 import 'package:ahead/domain/core/domain_error.dart';
 import 'package:ahead/domain/core/result.dart';
 import 'package:ahead/domain/core/snapshot.dart';
+import 'package:ahead/domain/models/app_notification.dart';
 import 'package:ahead/domain/models/assignment.dart';
 import 'package:ahead/domain/models/lecture.dart';
 import 'package:ahead/domain/models/lecture_summary.dart';
@@ -35,6 +36,7 @@ class FakeMyDayRepository implements MyDayRepository {
     this.notificationsEnabled = true,
     FakeStore? store,
     this.submitted,
+    this.unreadNotifications,
   }) : _mode = mode,
        _ownsStore = store == null,
        _store = store ?? FakeStore(clock: clock, latency: latency) {
@@ -48,6 +50,11 @@ class FakeMyDayRepository implements MyDayRepository {
   /// Reads the student's "submitted" marks (e.g. from
   /// `FakeAssignmentsRepository.isSubmitted`). Null: nothing is submitted.
   final bool Function(String assignmentId)? submitted;
+
+  /// The unread notifications to count on My Day (e.g. from
+  /// `FakeNotificationsRepository.unread`), so the bell and the
+  /// notifications center agree. Null: the scenario's unread notifications.
+  final List<AppNotification> Function()? unreadNotifications;
   late DateTime _lastSynced;
 
   /// Simulates the OS notification permission (US-6 "התראות כבויות" banner).
@@ -154,8 +161,10 @@ class FakeMyDayRepository implements MyDayRepository {
             .where((a) => a.dueAt.isAfter(now) && !item(a).submitted)
             .toList()
           ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
-    final unread = s.notifications.where((n) => !n.read).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final unread =
+        (unreadNotifications?.call() ??
+              s.notifications.where((n) => !n.read).toList())
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     return MyDay(
       date: today,
