@@ -140,8 +140,13 @@ class _LectureModeScreenState extends State<LectureModeScreen> {
         if (current == null) {
           _start(data);
         } else if (data.lecture.id == current.lecture.id) {
+          // The same lecture is live (again, after Empty or another
+          // lecture): marking comes back, with its slide and its marks, and
+          // a way to another lecture no longer applies.
           _lecture = data;
           _slide = _slide.clamp(1, data.slideCount);
+          _ended = false;
+          _nextLecture = null;
         } else {
           _ended = true;
           _nextLecture = data;
