@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
 import 'package:ahead/data/fake/fake_store.dart';
 import 'package:ahead/data/fake/noa_scenario.dart';
 import 'package:ahead/data/fake/per_account.dart';
@@ -16,6 +20,18 @@ import 'package:ahead/domain/repositories/lecture_mode_repository.dart';
 /// happening now at any hour, so lecture mode can be shown whenever the demo
 /// runs. Without it (tests), only a lecture whose time window contains the
 /// clock is live.
+///
+/// Rules (US-4, NFR-2, NFR-9):
+/// * A mark is saved at once, without waiting for the network, as
+///   [MarkSync.pending]; the fake "sends" it after the store's latency.
+/// * While [offline], marks stay pending; going online sends them all, in
+///   the order they were made. No mark is ever dropped.
+/// * The same slide of the same lecture again within [markUndoWindow] returns
+///   the existing mark (`duplicate: true`).
+/// * Undo works until `undoUntil`; a pending mark that is undone is never
+///   sent.
+/// * [watchLiveLecture] emits again by itself when the live lecture's time
+///   ends, so an open screen sees `Empty` (or the demo's stand-in lecture).
 class FakeLectureModeRepository implements LectureModeRepository {
   FakeLectureModeRepository({
     DateTime Function()? clock,
@@ -54,15 +70,22 @@ class FakeLectureModeRepository implements LectureModeRepository {
   /// Lectures last 90 minutes when the calendar gives no end time.
   static const Duration _defaultLength = Duration(minutes: 90);
 
-  /// The lecture happening now, or null.
-  LiveLecture? get liveLecture {
-    final scenario = NoaScenario(_store.clock());
+  static DateTime _endOf(Lecture l) => l.end ?? l.start.add(_defaultLength);
+
+  /// The lecture whose time window contains the clock, or null.
+  Lecture? _scheduledNow(NoaScenario scenario) {
     final now = _store.clock();
     Lecture? live;
     for (final l in scenario.lectures) {
-      final end = l.end ?? l.start.add(_defaultLength);
-      if (!now.isBefore(l.start) && now.isBefore(end)) live = l;
+      if (!now.isBefore(l.start) && now.isBefore(_endOf(l))) live = l;
     }
+    return live;
+  }
+
+  /// The lecture happening now, or null.
+  LiveLecture? get liveLecture {
+    final scenario = NoaScenario(_store.clock());
+    var live = _scheduledNow(scenario);
     if (live == null && demoAlwaysLive) live = scenario.dsLecture6;
     if (live == null) return null;
     return LiveLecture(
@@ -83,11 +106,42 @@ class FakeLectureModeRepository implements LectureModeRepository {
   List<ConfusionMark> get allMarks => [for (final t in _marks.current) t.mark];
 
   @override
-  Stream<Snapshot<LiveLecture>> watchLiveLecture() => _store.watch(() {
-    final live = liveLecture;
-    final sync = SyncInfo(lastUpdated: _store.clock());
-    return live == null ? Empty(sync: sync) : Ready(live, sync: sync);
-  });
+  Stream<Snapshot<LiveLecture>> watchLiveLecture() {
+    // Wakes the watchers when the scheduled lecture ends. The timer lives only
+    // as long as this subscription, so a disposed screen leaves nothing behind.
+    Timer? atEnd;
+    final source = _store.watch<LiveLecture>(() {
+      atEnd?.cancel();
+      atEnd = null;
+      final scheduled = _scheduledNow(NoaScenario(_store.clock()));
+      if (scheduled != null) {
+        final wait = _endOf(scheduled).difference(_store.clock());
+        atEnd = Timer(wait.isNegative ? Duration.zero : wait, () {
+          if (!_disposed) _store.notify();
+        });
+      }
+      final live = liveLecture;
+      final sync = SyncInfo(lastUpdated: _store.clock());
+      return live == null ? Empty(sync: sync) : Ready(live, sync: sync);
+    });
+
+    StreamSubscription<Snapshot<LiveLecture>>? inner;
+    late final StreamController<Snapshot<LiveLecture>> out;
+    out = StreamController<Snapshot<LiveLecture>>(
+      onListen: () {
+        inner = source.listen(
+          out.add,
+          onError: out.addError,
+          onDone: out.close,
+        );
+      },
+      onCancel: () async {
+        atEnd?.cancel();
+        await inner?.cancel();
+      },
+    );
+    return out.stream;
+  }
 
   @override
   Future<Result<MarkReceipt>> markConfusion({
@@ -102,6 +156,18 @@ class FakeLectureModeRepository implements LectureModeRepository {
       return const Err(DomainError(DomainErrorKind.invalidInput));
     }
     final now = _store.clock();
+    final marks = _marks.current;
+
+    // A double tap on the same slide gives one mark (US-4).
+    for (final t in marks.reversed) {
+      if (t.mark.lectureId == lectureId &&
+          t.mark.slide == slide &&
+          t.canUndoAt(now)) {
+        return Ok(MarkReceipt(mark: t, duplicate: true));
+      }
+    }
+
+    // Saved on the device first, sent afterwards (NFR-2, NFR-9).
     final tracked = TrackedMark(
       mark: ConfusionMark(
         id: 'mark-${_nextId++}',
@@ -110,11 +176,12 @@ class FakeLectureModeRepository implements LectureModeRepository {
         slide: slide,
         markedAt: now,
       ),
-      sync: MarkSync.synced,
+      sync: MarkSync.pending,
       undoUntil: now.add(markUndoWindow),
     );
-    _marks.current.add(tracked);
+    marks.add(tracked);
     _store.notify();
+    _scheduleSend();
     return Ok(MarkReceipt(mark: tracked, duplicate: false));
   }
 
@@ -123,9 +190,52 @@ class FakeLectureModeRepository implements LectureModeRepository {
     final marks = _marks.current;
     final index = marks.indexWhere((t) => t.mark.id == markId);
     if (index < 0) return const Err(DomainError(DomainErrorKind.notFound));
+    if (!marks[index].canUndoAt(_store.clock())) {
+      return const Err(DomainError(DomainErrorKind.undoExpired));
+    }
     marks.removeAt(index);
     _store.notify();
     return const Ok(null);
+  }
+
+  // --- the fake "backend" queue ----------------------------------------------
+
+  var _offline = false;
+  var _disposed = false;
+  final List<String> _sent = [];
+
+  /// Simulates having no connection. Marks keep working and stay pending;
+  /// setting it back to false sends every pending mark, oldest first.
+  bool get offline => _offline;
+  set offline(bool value) {
+    _offline = value;
+    if (!value) _sendPending();
+  }
+
+  /// Ids of the marks "sent" to the fake backend, in sending order.
+  @visibleForTesting
+  List<String> get sentInOrder => List.unmodifiable(_sent);
+
+  void _scheduleSend() {
+    if (_offline) return;
+    unawaited(_store.delay().then((_) => _sendPending()));
+  }
+
+  void _sendPending() {
+    if (_offline || _disposed) return;
+    final marks = _marks.current;
+    var changed = false;
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].sync != MarkSync.pending) continue;
+      _sent.add(marks[i].mark.id);
+      marks[i] = TrackedMark(
+        mark: marks[i].mark,
+        sync: MarkSync.synced,
+        undoUntil: marks[i].undoUntil,
+      );
+      changed = true;
+    }
+    if (changed) _store.notify();
   }
 
   @override
@@ -146,6 +256,7 @@ class FakeLectureModeRepository implements LectureModeRepository {
   }
 
   Future<void> dispose() async {
+    _disposed = true;
     if (_ownsStore) await _store.dispose();
   }
 }

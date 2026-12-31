@@ -61,6 +61,8 @@ class AppDependencies {
     );
     final notifications = FakeNotificationsRepository(
       practice: practice,
+      settings: () => auth.currentUser?.settings ?? const UserSettings(),
+      submitted: assignments.isSubmitted,
       store: store,
       accountId: accountId,
     );
@@ -80,6 +82,7 @@ class AppDependencies {
       myDay: FakeMyDayRepository(
         store: store,
         submitted: assignments.isSubmitted,
+        unreadNotifications: () => notifications.unread,
       ),
       lectures: lectures,
       assignments: assignments,
