@@ -15,6 +15,7 @@ GoRoute lectureModeRoute() => GoRoute(
   builder: (context, state) => LectureModeScreen(
     repository: AppScope.of(context).lectureMode,
     // S-9 opens above lecture mode, so "back" returns to the lecture.
-    onOpenPractice: () => unawaited(context.push<void>(AppRoutes.practice)),
+    onOpenPractice: (lectureId) =>
+        unawaited(context.push<void>(AppRoutes.practiceFor(lectureId))),
   ),
 );

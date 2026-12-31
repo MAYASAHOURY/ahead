@@ -1501,6 +1501,246 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'בהדגמה יש הרצאה בכל שעה. הסימונים נשמרים רק במכשיר הזה עד סגירת האפליקציה, והשליחה לשרת מדומה.'**
   String get lectureModeDemoBody;
+
+  /// S-9 header (F2): the lecture of the explanations.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String practiceHeaderLine(int number, String topic);
+
+  /// No description provided for @practiceMarkedCount.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =1{שקופית אחת שסימנת} other{{count} שקופיות שסימנת}}'**
+  String practiceMarkedCount(int count);
+
+  /// No description provided for @practiceSlideTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'שקופית {slide}'**
+  String practiceSlideTitle(int slide);
+
+  /// Time is HH:MM wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'סימנת ב-{time}'**
+  String practiceMarkedAt(String time);
+
+  /// No description provided for @practicePreparingTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר בהכנה'**
+  String get practicePreparingTitle;
+
+  /// No description provided for @practicePreparingBody.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר והשאלות יופיעו כאן כשיהיו מוכנים.'**
+  String get practicePreparingBody;
+
+  /// No description provided for @practiceFailedTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו להכין הסבר'**
+  String get practiceFailedTitle;
+
+  /// No description provided for @practiceFailedBody.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לנסות שוב, או לחזור לשקופית {slide} בחומרי ההרצאה.'**
+  String practiceFailedBody(int slide);
+
+  /// No description provided for @practiceRetry.
+  ///
+  /// In he, this message translates to:
+  /// **'לנסות שוב'**
+  String get practiceRetry;
+
+  /// No description provided for @practiceOpenMaterials.
+  ///
+  /// In he, this message translates to:
+  /// **'לחומרי ההרצאה'**
+  String get practiceOpenMaterials;
+
+  /// No description provided for @practiceRetryFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לנסות שוב. כדאי לנסות בעוד רגע'**
+  String get practiceRetryFailed;
+
+  /// No description provided for @practiceRetryGone.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימון הזה כבר לא קיים.'**
+  String get practiceRetryGone;
+
+  /// No description provided for @practiceRetryUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'אי אפשר להכין את ההסבר הזה שוב כרגע.'**
+  String get practiceRetryUnavailable;
+
+  /// No description provided for @practiceDemoContent.
+  ///
+  /// In he, this message translates to:
+  /// **'תוכן הדגמה'**
+  String get practiceDemoContent;
+
+  /// No description provided for @practiceDemoContentSemantics.
+  ///
+  /// In he, this message translates to:
+  /// **'תוכן הדגמה: הטקסט נכתב ביד ולא נוצר ב-AI'**
+  String get practiceDemoContentSemantics;
+
+  /// No description provided for @practiceRateQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר עזר לך?'**
+  String get practiceRateQuestion;
+
+  /// No description provided for @practiceRateUp.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר עזר'**
+  String get practiceRateUp;
+
+  /// No description provided for @practiceRateDown.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר לא עזר'**
+  String get practiceRateDown;
+
+  /// No description provided for @practiceRateFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לשמור את הדירוג. כדאי לנסות שוב'**
+  String get practiceRateFailed;
+
+  /// No description provided for @practiceQuestionsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'שאלות לתרגול'**
+  String get practiceQuestionsHeader;
+
+  /// No description provided for @practiceQuestionOf.
+  ///
+  /// In he, this message translates to:
+  /// **'שאלה {index} מתוך {total}'**
+  String practiceQuestionOf(int index, int total);
+
+  /// One letter per answer option, in order (4 options, FR-11).
+  ///
+  /// In he, this message translates to:
+  /// **'אבגד'**
+  String get practiceOptionLetters;
+
+  /// No description provided for @practiceOptionSemantics.
+  ///
+  /// In he, this message translates to:
+  /// **'תשובה {letter}: {text}'**
+  String practiceOptionSemantics(String letter, String text);
+
+  /// No description provided for @practiceYourChoice.
+  ///
+  /// In he, this message translates to:
+  /// **'הבחירה שלך'**
+  String get practiceYourChoice;
+
+  /// No description provided for @practiceCorrectAnswer.
+  ///
+  /// In he, this message translates to:
+  /// **'התשובה הנכונה'**
+  String get practiceCorrectAnswer;
+
+  /// No description provided for @practiceFeedbackCorrect.
+  ///
+  /// In he, this message translates to:
+  /// **'נכון!'**
+  String get practiceFeedbackCorrect;
+
+  /// No description provided for @practiceFeedbackWrong.
+  ///
+  /// In he, this message translates to:
+  /// **'לא נכון. התשובה הנכונה היא {letter}: {answer}'**
+  String practiceFeedbackWrong(String letter, String answer);
+
+  /// No description provided for @practiceAnsweredBefore.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר ענית על השאלה הזו, וזו התשובה שנשמרה.'**
+  String get practiceAnsweredBefore;
+
+  /// No description provided for @practiceNextQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'לשאלה הבאה'**
+  String get practiceNextQuestion;
+
+  /// No description provided for @practiceScore.
+  ///
+  /// In he, this message translates to:
+  /// **'ענית נכון על {correct} מתוך {total}'**
+  String practiceScore(int correct, int total);
+
+  /// No description provided for @practiceAnswerFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לבדוק את התשובה. כדאי לנסות שוב'**
+  String get practiceAnswerFailed;
+
+  /// No description provided for @practiceAnswerGone.
+  ///
+  /// In he, this message translates to:
+  /// **'השאלה הזו כבר לא זמינה.'**
+  String get practiceAnswerGone;
+
+  /// No description provided for @practiceQuestionsFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לטעון את השאלות.'**
+  String get practiceQuestionsFailed;
+
+  /// No description provided for @practiceNoQuestions.
+  ///
+  /// In he, this message translates to:
+  /// **'להסבר הזה אין שאלות לתרגול.'**
+  String get practiceNoQuestions;
+
+  /// No description provided for @practiceEmptyTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אין סימונים בהרצאה הזו'**
+  String get practiceEmptyTitle;
+
+  /// No description provided for @practiceEmptyBody.
+  ///
+  /// In he, this message translates to:
+  /// **'הסברים ושאלות מופיעים כאן אחרי שמסמנים \"לא הבנתי\" בזמן ההרצאה. אפשר לחזור על החומר בעמוד הקורס.'**
+  String get practiceEmptyBody;
+
+  /// No description provided for @practiceOpenCourse.
+  ///
+  /// In he, this message translates to:
+  /// **'לעמוד הקורס'**
+  String get practiceOpenCourse;
+
+  /// No description provided for @practiceNotFoundTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'ההרצאה לא נמצאה'**
+  String get practiceNotFoundTitle;
+
+  /// No description provided for @practiceNotFoundBody.
+  ///
+  /// In he, this message translates to:
+  /// **'אולי הקישור ישן, או שההרצאה לא שייכת לקורסים שלך.'**
+  String get practiceNotFoundBody;
+
+  /// No description provided for @practiceDemoBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה ההסברים והשאלות נכתבו ביד ולא נוצרו ב-AI. התשובות והדירוגים נשמרים רק במכשיר הזה עד סגירת האפליקציה.'**
+  String get practiceDemoBody;
 }
 
 class _AppLocalizationsDelegate

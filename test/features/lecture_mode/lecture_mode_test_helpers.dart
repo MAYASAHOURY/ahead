@@ -96,7 +96,9 @@ class StubLectureMode implements LectureModeRepository {
   var marksWatches = 0;
   final markCalls = <int>[];
   final undoCalls = <String>[];
-  var practiceOpened = 0;
+
+  /// The lecture ids S-9 was opened for.
+  final practiceOpened = <String>[];
 
   /// Marks of the lecture that exist now, oldest first.
   List<TrackedMark> get marks => List.unmodifiable(_marks);
@@ -257,7 +259,7 @@ Future<StubLectureMode> pumpLectureMode(
       ],
       home: LectureModeScreen(
         repository: stub,
-        onOpenPractice: () => stub.practiceOpened++,
+        onOpenPractice: stub.practiceOpened.add,
         slideMemory: memory ?? SlideMemory(),
         clock: tester.binding.clock.now,
       ),

@@ -23,8 +23,13 @@ abstract final class AppRoutes {
   /// S-8 Lecture mode (1 tap from My Day).
   static const lectureMode = '/lecture-mode';
 
-  /// S-9 Explanation & practice (1 tap from My Day).
+  /// S-9 Explanation & practice. Without a lecture id this is only the
+  /// placeholder of the bare shell (no dependencies).
   static const practice = '/practice';
+
+  /// S-9 for [lectureId] (F2): explanations and practice for the student's
+  /// marks in that lecture. Opened with `push` from lecture mode (S-8).
+  static String practiceFor(String lectureId) => '$practice/$lectureId';
 
   /// S-3 Calendar tab.
   static const calendar = '/calendar';
