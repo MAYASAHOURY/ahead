@@ -5,7 +5,6 @@ import 'package:ahead/app/app.dart';
 import 'package:ahead/app/routes.dart';
 import 'package:ahead/data/app_dependencies.dart';
 import 'package:ahead/data/fake/fake.dart';
-import 'package:ahead/domain/domain.dart';
 import 'package:ahead/features/assignments/assignments_screen.dart';
 import 'package:ahead/features/lecture_mode/lecture_mode_screen.dart';
 import 'package:ahead/features/lecture_prep/lecture_prep_screen.dart';
@@ -14,46 +13,42 @@ import 'package:ahead/features/notifications/notifications_screen.dart';
 import 'package:ahead/features/practice/practice_screen.dart';
 
 import '../../helpers/pump_he.dart';
+import '../auth/auth_test_helpers.dart' show testEmail, testPassword;
 import 'notifications_test_helpers.dart' show he, tile, dotOf, markAllKey;
 
-var _accounts = 0;
-
-/// The demo app, signed in, on the device clock. Each call is a new account,
-/// so what was read starts empty in every test. Noa's demo has two unread
-/// notifications: the moved deadline of "מטלה 2" and "ההסבר מוכן" for last
-/// week's lecture 5 (its summary's notification is already read).
-AppDependencies signedInDemo() {
-  final demo = AppDependencies.demo(latency: Duration.zero);
-  return AppDependencies(
-    auth: FakeAuthRepository(
-      signedInAs: AppUser(
-        id: 'u-notifications-nav-${_accounts++}',
-        email: 'noa@example.com',
-        name: 'נועה',
-      ),
-    ),
-    connections: demo.connections,
-    courses: demo.courses,
-    myDay: demo.myDay,
-    lectures: demo.lectures,
-    assignments: demo.assignments,
-    settings: demo.settings,
-    lectureMode: demo.lectureMode,
-    practice: demo.practice,
-    notifications: demo.notifications,
-  );
-}
-
+/// The demo app on the device clock, with a new account signed up through
+/// its own sign-in, as in the app: every repository, settings (S-10)
+/// included, belongs to that account, and what was read starts empty in
+/// every test. Noa's demo has two unread notifications: the moved deadline
+/// of "מטלה 2" and "ההסבר מוכן" for last week's lecture 5 (its summary's
+/// notification is already read).
 Future<void> pumpApp(
   WidgetTester tester, {
   String initialLocation = AppRoutes.myDay,
 }) async {
   usePhoneView(tester);
+  final demo = AppDependencies.demo(latency: Duration.zero);
+  // The fake's delay is a real timer, outside the test's fake clock.
+  await tester.runAsync(
+    () => demo.auth.signUpWithEmail(
+      name: 'נועה',
+      email: testEmail,
+      password: testPassword,
+    ),
+  );
+  expect(demo.auth.currentUser, isNotNull);
   await tester.pumpWidget(
-    AheadApp(dependencies: signedInDemo(), initialLocation: initialLocation),
+    AheadApp(dependencies: demo, initialLocation: initialLocation),
   );
   await tester.pumpAndSettle();
 }
+
+Finder tab(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+
+/// The switch row titled [title] on the settings screen (S-10).
+Finder switchRow(String title) =>
+    find.ancestor(of: find.text(title), matching: find.byType(SwitchListTile));
 
 const openKey = ValueKey('notifications.open');
 const badgeKey = ValueKey('notifications.badge');
@@ -148,6 +143,48 @@ void main() {
     await back(tester);
     expect(find.byKey(badgeKey), findsNothing);
     expect(find.byTooltip(he.myDayNotifications(0)), findsOneWidget);
+  });
+
+  testWidgets('a type switched off in settings is not shown or counted', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    expect(badgeShows(2), findsOneWidget);
+
+    // "עוד" → settings: Moodle changes and summaries off (FR-15).
+    await tapAndSettle(tester, tab(he.navMore));
+    await tapAndSettle(tester, find.text(he.screenSettings));
+    await tapAndSettle(tester, switchRow(he.settingsNotifyMoodleChanges));
+    await tapAndSettle(tester, switchRow(he.settingsNotifySummaryReady));
+    expect(
+      tester
+          .widget<SwitchListTile>(switchRow(he.settingsNotifyMoodleChanges))
+          .value,
+      isFalse,
+    );
+
+    // Home: the moved deadline isn't counted, and S-6 shows neither it nor
+    // the summary. "ההסבר מוכן" has no switch, so it stays.
+    await tapAndSettle(tester, tab(he.navHome));
+    expect(badgeShows(1), findsOneWidget);
+    await tester.tap(find.byKey(openKey));
+    await tester.pumpAndSettle();
+    expect(tile('notification-deadline-moved'), findsNothing);
+    expect(tile('notification-summary-ready'), findsNothing);
+    expect(tile(explanationReady('lecture-ds-5')), findsOneWidget);
+    expect(find.text(he.notificationsUnreadCount(1)), findsOneWidget);
+
+    // Moodle changes on again: the moved deadline is back, still unread.
+    await back(tester);
+    await tapAndSettle(tester, tab(he.navMore));
+    await tapAndSettle(tester, switchRow(he.settingsNotifyMoodleChanges));
+    await tapAndSettle(tester, tab(he.navHome));
+    expect(badgeShows(2), findsOneWidget);
+    await tester.tap(find.byKey(openKey));
+    await tester.pumpAndSettle();
+    expect(tile('notification-deadline-moved'), findsOneWidget);
+    expect(dotOf('notification-deadline-moved'), findsOneWidget);
+    expect(tile('notification-summary-ready'), findsNothing);
   });
 
   testWidgets('a mark in lecture mode → "ההסבר מוכן" → lecture 6', (
