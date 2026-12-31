@@ -565,6 +565,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection, so nothing was refreshed. Showing saved data.';
 
   @override
+  String get myDayLectureModeTitle => 'Lecture mode';
+
+  @override
+  String myDayLectureModeNow(String course, int number) {
+    return 'Now: $course, Lecture $number';
+  }
+
+  @override
   String assignmentsDueOn(String date) {
     return 'Due $date';
   }
@@ -706,8 +714,386 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lecturePrepLectureMode => 'Lecture mode';
 
   @override
-  String get lecturePrepNextSprint => 'Next sprint';
+  String get lecturePrepBackHome => 'Back to My Day';
 
   @override
-  String get lecturePrepBackHome => 'Back to My Day';
+  String get lectureModeLiveNow => 'Happening now';
+
+  @override
+  String lectureModeLectureLine(int number, String topic) {
+    return 'Lecture $number · $topic';
+  }
+
+  @override
+  String get lectureModeSlideLabel => 'Slide';
+
+  @override
+  String lectureModeSlideOf(int count) {
+    return 'of $count';
+  }
+
+  @override
+  String lectureModeSlideValue(int slide, int count) {
+    return 'Slide $slide of $count';
+  }
+
+  @override
+  String get lectureModePreviousSlide => 'Previous slide';
+
+  @override
+  String get lectureModeNextSlide => 'Next slide';
+
+  @override
+  String get lectureModeMarkButton => 'I didn\'t get it';
+
+  @override
+  String lectureModeMarkSemantics(int slide) {
+    return 'I didn\'t get it. Mark slide $slide';
+  }
+
+  @override
+  String lectureModeMarked(int slide) {
+    return 'Slide $slide marked';
+  }
+
+  @override
+  String lectureModeUndoHint(int seconds) {
+    return 'You can undo within $seconds seconds of marking';
+  }
+
+  @override
+  String get lectureModeUndo => 'Undo';
+
+  @override
+  String lectureModeUndone(int slide) {
+    return 'Slide $slide unmarked';
+  }
+
+  @override
+  String lectureModeUndoExpired(int seconds) {
+    return 'More than $seconds seconds have passed, so it can\'t be undone. The mark stays.';
+  }
+
+  @override
+  String get lectureModeUndoGone => 'This mark no longer exists.';
+
+  @override
+  String get lectureModeUndoFailed =>
+      'Couldn\'t undo the mark. Please try again';
+
+  @override
+  String get lectureModeDuplicate => 'You already marked this slide';
+
+  @override
+  String get lectureModeMarkFailed =>
+      'Couldn\'t save the mark. Please try again';
+
+  @override
+  String get lectureModeInvalidSlide =>
+      'This slide isn\'t in the lecture. Check the number';
+
+  @override
+  String get lectureModeEndedTitle => 'The lecture has ended';
+
+  @override
+  String lectureModeEndedBody(String course, int number) {
+    return '$course · Lecture $number. You can go to explanations and practice now.';
+  }
+
+  @override
+  String get lectureModeEndedNotSaved =>
+      'The lecture has ended, so the mark wasn\'t saved.';
+
+  @override
+  String get lectureModeGoToLiveLecture => 'To the lecture happening now';
+
+  @override
+  String get lectureModeNoLectureTitle => 'No lecture right now';
+
+  @override
+  String get lectureModeNoLectureBody =>
+      'Lecture mode opens during a lecture, according to your timetable. Come back when the lecture starts.';
+
+  @override
+  String get lectureModeOpenPractice => 'Explanations and practice';
+
+  @override
+  String get lectureModeMarksHeader => 'Your marks';
+
+  @override
+  String lectureModeMarkTitle(int slide) {
+    return 'Slide $slide';
+  }
+
+  @override
+  String lectureModeMarkDetails(String time, String status) {
+    return '$time · $status';
+  }
+
+  @override
+  String get lectureModeMarkPending => 'Waiting to send';
+
+  @override
+  String get lectureModeMarkSynced => 'Saved';
+
+  @override
+  String get lectureModeNoMarks =>
+      'You haven\'t marked any slides in this lecture yet.';
+
+  @override
+  String get lectureModeMarksFailed => 'Couldn\'t load your marks.';
+
+  @override
+  String get lectureModeDemoBody =>
+      'The demo always has a lecture on. Marks are kept only on this device until the app closes, and sending them to a server is simulated.';
+
+  @override
+  String practiceHeaderLine(int number, String topic) {
+    return 'Lecture $number · $topic';
+  }
+
+  @override
+  String practiceMarkedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slides you marked',
+      one: '1 slide you marked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String practiceSlideTitle(int slide) {
+    return 'Slide $slide';
+  }
+
+  @override
+  String practiceMarkedAt(String time) {
+    return 'Marked at $time';
+  }
+
+  @override
+  String get practicePreparingTitle => 'Explanation in preparation';
+
+  @override
+  String get practicePreparingBody =>
+      'The explanation and questions will appear here when they\'re ready.';
+
+  @override
+  String get practiceFailedTitle => 'We couldn\'t prepare an explanation';
+
+  @override
+  String practiceFailedBody(int slide) {
+    return 'You can try again, or go back to slide $slide in the lecture materials.';
+  }
+
+  @override
+  String get practiceRetry => 'Try again';
+
+  @override
+  String get practiceOpenMaterials => 'Lecture materials';
+
+  @override
+  String get practiceRetryFailed =>
+      'We couldn\'t try again. Try again in a moment';
+
+  @override
+  String get practiceRetryGone => 'This mark no longer exists.';
+
+  @override
+  String get practiceRetryUnavailable =>
+      'This explanation can\'t be prepared again right now.';
+
+  @override
+  String get practiceDemoContent => 'Demo content';
+
+  @override
+  String get practiceDemoContentSemantics =>
+      'Demo content: the text was written by hand, not generated by AI';
+
+  @override
+  String get practiceRateQuestion => 'Did the explanation help?';
+
+  @override
+  String get practiceRateUp => 'The explanation helped';
+
+  @override
+  String get practiceRateDown => 'The explanation didn\'t help';
+
+  @override
+  String get practiceRateFailed => 'We couldn\'t save the rating. Try again';
+
+  @override
+  String get practiceQuestionsHeader => 'Practice questions';
+
+  @override
+  String practiceQuestionOf(int index, int total) {
+    return 'Question $index of $total';
+  }
+
+  @override
+  String get practiceOptionLetters => 'ABCD';
+
+  @override
+  String practiceOptionSemantics(String letter, String text) {
+    return 'Answer $letter: $text';
+  }
+
+  @override
+  String get practiceYourChoice => 'Your choice';
+
+  @override
+  String get practiceCorrectAnswer => 'Correct answer';
+
+  @override
+  String get practiceFeedbackCorrect => 'Correct!';
+
+  @override
+  String practiceFeedbackWrong(String letter, String answer) {
+    return 'Not correct. The correct answer is $letter: $answer';
+  }
+
+  @override
+  String get practiceAnsweredBefore =>
+      'You already answered this question; this is the saved answer.';
+
+  @override
+  String get practiceNextQuestion => 'Next question';
+
+  @override
+  String practiceScore(int correct, int total) {
+    return 'You got $correct of $total right';
+  }
+
+  @override
+  String get practiceAnswerFailed => 'We couldn\'t check the answer. Try again';
+
+  @override
+  String get practiceAnswerGone => 'This question is no longer available.';
+
+  @override
+  String get practiceQuestionsFailed => 'We couldn\'t load the questions.';
+
+  @override
+  String get practiceNoQuestions =>
+      'This explanation has no practice questions.';
+
+  @override
+  String get practiceEmptyTitle => 'No marks in this lecture';
+
+  @override
+  String get practiceEmptyBody =>
+      'Explanations and questions appear here after you tap \"I didn\'t get it\" during the lecture. You can review the material on the course page.';
+
+  @override
+  String get practiceOpenCourse => 'Course page';
+
+  @override
+  String get practiceNotFoundTitle => 'Lecture not found';
+
+  @override
+  String get practiceNotFoundBody =>
+      'The link may be old, or the lecture isn\'t in your courses.';
+
+  @override
+  String get practiceDemoBody =>
+      'In the demo, explanations and questions were written by hand, not generated by AI. Answers and ratings are kept only on this device until the app closes.';
+
+  @override
+  String notificationsUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new notifications',
+      one: '1 new notification',
+      zero: 'No new notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsMarkReadFailed =>
+      'We couldn\'t mark the notification as read.';
+
+  @override
+  String get notificationsMarkAllFailed =>
+      'We couldn\'t mark everything as read. Try again';
+
+  @override
+  String get notificationsTitleAssignmentDue => 'Deadline coming up';
+
+  @override
+  String get notificationsTitleMoodleChange => 'Update in Moodle';
+
+  @override
+  String get notificationsTitleSummaryReady => 'Pre-lecture summary ready';
+
+  @override
+  String get notificationsTitleExplanationReady => 'Explanation ready';
+
+  @override
+  String get notificationsUnread => 'Unread';
+
+  @override
+  String get notificationsTimeNow => 'Just now';
+
+  @override
+  String notificationsTimeMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeYesterday(String time) {
+    return 'Yesterday, $time';
+  }
+
+  @override
+  String notificationsTimeDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications';
+
+  @override
+  String get notificationsEmptyBody =>
+      'Deadline reminders, Moodle updates, and summaries and explanations when they\'re ready will appear here.';
+
+  @override
+  String get notificationsPermissionTitle =>
+      'Phone notifications aren\'t on yet';
+
+  @override
+  String get notificationsPermissionBody =>
+      'In the demo, notifications appear only here, inside the app. No permission is requested, and nothing is sent to your phone.';
+
+  @override
+  String get notificationsDemoBody =>
+      'In the demo, notifications come from Noa\'s made-up data and your marks. What you\'ve read is remembered only on this device until the app closes.';
 }

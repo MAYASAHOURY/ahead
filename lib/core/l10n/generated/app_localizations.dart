@@ -1058,6 +1058,18 @@ abstract class AppLocalizations {
   /// **'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.'**
   String get myDayRefreshFailed;
 
+  /// My Day's entry to S-8, shown only while a lecture is happening (FR-8, NFR-12).
+  ///
+  /// In he, this message translates to:
+  /// **'מצב הרצאה'**
+  String get myDayLectureModeTitle;
+
+  /// No description provided for @myDayLectureModeNow.
+  ///
+  /// In he, this message translates to:
+  /// **'עכשיו: {course}, הרצאה {number}'**
+  String myDayLectureModeNow(String course, int number);
+
   /// D2 Assignments (Dina, PRD D2). All assignments* keys belong to lib/features/assignments.
   ///
   /// In he, this message translates to:
@@ -1280,17 +1292,569 @@ abstract class AppLocalizations {
   /// **'מצב הרצאה'**
   String get lecturePrepLectureMode;
 
-  /// No description provided for @lecturePrepNextSprint.
-  ///
-  /// In he, this message translates to:
-  /// **'בספרינט הבא'**
-  String get lecturePrepNextSprint;
-
   /// No description provided for @lecturePrepBackHome.
   ///
   /// In he, this message translates to:
   /// **'חזרה ל\"היום שלי\"'**
   String get lecturePrepBackHome;
+
+  /// F1 lecture mode (Dina, S-8). All lectureMode* keys belong to lib/features/lecture_mode.
+  ///
+  /// In he, this message translates to:
+  /// **'מתקיימת עכשיו'**
+  String get lectureModeLiveNow;
+
+  /// No description provided for @lectureModeLectureLine.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String lectureModeLectureLine(int number, String topic);
+
+  /// No description provided for @lectureModeSlideLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'שקופית'**
+  String get lectureModeSlideLabel;
+
+  /// No description provided for @lectureModeSlideOf.
+  ///
+  /// In he, this message translates to:
+  /// **'מתוך {count}'**
+  String lectureModeSlideOf(int count);
+
+  /// Screen-reader value of the slide picker.
+  ///
+  /// In he, this message translates to:
+  /// **'שקופית {slide} מתוך {count}'**
+  String lectureModeSlideValue(int slide, int count);
+
+  /// No description provided for @lectureModePreviousSlide.
+  ///
+  /// In he, this message translates to:
+  /// **'השקופית הקודמת'**
+  String get lectureModePreviousSlide;
+
+  /// No description provided for @lectureModeNextSlide.
+  ///
+  /// In he, this message translates to:
+  /// **'השקופית הבאה'**
+  String get lectureModeNextSlide;
+
+  /// No description provided for @lectureModeMarkButton.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הבנתי'**
+  String get lectureModeMarkButton;
+
+  /// Screen-reader label of the big button.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הבנתי. סימון של שקופית {slide}'**
+  String lectureModeMarkSemantics(int slide);
+
+  /// No description provided for @lectureModeMarked.
+  ///
+  /// In he, this message translates to:
+  /// **'שקופית {slide} סומנה'**
+  String lectureModeMarked(int slide);
+
+  /// Read by screen readers with the undo snackbar (FR-9).
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לבטל בתוך {seconds} שניות מהסימון'**
+  String lectureModeUndoHint(int seconds);
+
+  /// No description provided for @lectureModeUndo.
+  ///
+  /// In he, this message translates to:
+  /// **'ביטול'**
+  String get lectureModeUndo;
+
+  /// No description provided for @lectureModeUndone.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימון של שקופית {slide} בוטל'**
+  String lectureModeUndone(int slide);
+
+  /// No description provided for @lectureModeUndoExpired.
+  ///
+  /// In he, this message translates to:
+  /// **'עברו {seconds} שניות, ולכן אי אפשר לבטל. הסימון נשאר.'**
+  String lectureModeUndoExpired(int seconds);
+
+  /// No description provided for @lectureModeUndoGone.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימון הזה כבר לא קיים.'**
+  String get lectureModeUndoGone;
+
+  /// No description provided for @lectureModeUndoFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לבטל את הסימון. כדאי לנסות שוב'**
+  String get lectureModeUndoFailed;
+
+  /// No description provided for @lectureModeDuplicate.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר סימנת את השקופית הזו'**
+  String get lectureModeDuplicate;
+
+  /// No description provided for @lectureModeMarkFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לשמור את הסימון. כדאי לנסות שוב'**
+  String get lectureModeMarkFailed;
+
+  /// No description provided for @lectureModeInvalidSlide.
+  ///
+  /// In he, this message translates to:
+  /// **'השקופית הזו לא קיימת בהרצאה. כדאי לבדוק את המספר'**
+  String get lectureModeInvalidSlide;
+
+  /// No description provided for @lectureModeEndedTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'ההרצאה הסתיימה'**
+  String get lectureModeEndedTitle;
+
+  /// No description provided for @lectureModeEndedBody.
+  ///
+  /// In he, this message translates to:
+  /// **'{course} · הרצאה {number}. אפשר לעבור עכשיו להסברים ולתרגול.'**
+  String lectureModeEndedBody(String course, int number);
+
+  /// No description provided for @lectureModeEndedNotSaved.
+  ///
+  /// In he, this message translates to:
+  /// **'ההרצאה הסתיימה, ולכן הסימון לא נשמר.'**
+  String get lectureModeEndedNotSaved;
+
+  /// No description provided for @lectureModeGoToLiveLecture.
+  ///
+  /// In he, this message translates to:
+  /// **'להרצאה שמתקיימת עכשיו'**
+  String get lectureModeGoToLiveLecture;
+
+  /// No description provided for @lectureModeNoLectureTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אין הרצאה כרגע'**
+  String get lectureModeNoLectureTitle;
+
+  /// No description provided for @lectureModeNoLectureBody.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב הרצאה נפתח בזמן הרצאה, לפי מערכת השעות. אפשר לחזור לכאן כשההרצאה מתחילה.'**
+  String get lectureModeNoLectureBody;
+
+  /// No description provided for @lectureModeOpenPractice.
+  ///
+  /// In he, this message translates to:
+  /// **'להסברים ולתרגול'**
+  String get lectureModeOpenPractice;
+
+  /// No description provided for @lectureModeMarksHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימונים שלך'**
+  String get lectureModeMarksHeader;
+
+  /// No description provided for @lectureModeMarkTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'שקופית {slide}'**
+  String lectureModeMarkTitle(int slide);
+
+  /// time is HH:MM, 24-hour, wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'{time} · {status}'**
+  String lectureModeMarkDetails(String time, String status);
+
+  /// No description provided for @lectureModeMarkPending.
+  ///
+  /// In he, this message translates to:
+  /// **'ממתין לשליחה'**
+  String get lectureModeMarkPending;
+
+  /// No description provided for @lectureModeMarkSynced.
+  ///
+  /// In he, this message translates to:
+  /// **'נשמר'**
+  String get lectureModeMarkSynced;
+
+  /// No description provided for @lectureModeNoMarks.
+  ///
+  /// In he, this message translates to:
+  /// **'עוד לא סימנת שקופיות בהרצאה הזו.'**
+  String get lectureModeNoMarks;
+
+  /// No description provided for @lectureModeMarksFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לטעון את הסימונים.'**
+  String get lectureModeMarksFailed;
+
+  /// No description provided for @lectureModeDemoBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה יש הרצאה בכל שעה. הסימונים נשמרים רק במכשיר הזה עד סגירת האפליקציה, והשליחה לשרת מדומה.'**
+  String get lectureModeDemoBody;
+
+  /// S-9 header (F2): the lecture of the explanations.
+  ///
+  /// In he, this message translates to:
+  /// **'הרצאה {number} · {topic}'**
+  String practiceHeaderLine(int number, String topic);
+
+  /// No description provided for @practiceMarkedCount.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =1{שקופית אחת שסימנת} other{{count} שקופיות שסימנת}}'**
+  String practiceMarkedCount(int count);
+
+  /// No description provided for @practiceSlideTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'שקופית {slide}'**
+  String practiceSlideTitle(int slide);
+
+  /// Time is HH:MM wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'סימנת ב-{time}'**
+  String practiceMarkedAt(String time);
+
+  /// No description provided for @practicePreparingTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר בהכנה'**
+  String get practicePreparingTitle;
+
+  /// No description provided for @practicePreparingBody.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר והשאלות יופיעו כאן כשיהיו מוכנים.'**
+  String get practicePreparingBody;
+
+  /// No description provided for @practiceFailedTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו להכין הסבר'**
+  String get practiceFailedTitle;
+
+  /// No description provided for @practiceFailedBody.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לנסות שוב, או לחזור לשקופית {slide} בחומרי ההרצאה.'**
+  String practiceFailedBody(int slide);
+
+  /// No description provided for @practiceRetry.
+  ///
+  /// In he, this message translates to:
+  /// **'לנסות שוב'**
+  String get practiceRetry;
+
+  /// No description provided for @practiceOpenMaterials.
+  ///
+  /// In he, this message translates to:
+  /// **'לחומרי ההרצאה'**
+  String get practiceOpenMaterials;
+
+  /// No description provided for @practiceRetryFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לנסות שוב. כדאי לנסות בעוד רגע'**
+  String get practiceRetryFailed;
+
+  /// No description provided for @practiceRetryGone.
+  ///
+  /// In he, this message translates to:
+  /// **'הסימון הזה כבר לא קיים.'**
+  String get practiceRetryGone;
+
+  /// No description provided for @practiceRetryUnavailable.
+  ///
+  /// In he, this message translates to:
+  /// **'אי אפשר להכין את ההסבר הזה שוב כרגע.'**
+  String get practiceRetryUnavailable;
+
+  /// No description provided for @practiceDemoContent.
+  ///
+  /// In he, this message translates to:
+  /// **'תוכן הדגמה'**
+  String get practiceDemoContent;
+
+  /// No description provided for @practiceDemoContentSemantics.
+  ///
+  /// In he, this message translates to:
+  /// **'תוכן הדגמה: הטקסט נכתב ביד ולא נוצר ב-AI'**
+  String get practiceDemoContentSemantics;
+
+  /// No description provided for @practiceRateQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר עזר לך?'**
+  String get practiceRateQuestion;
+
+  /// No description provided for @practiceRateUp.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר עזר'**
+  String get practiceRateUp;
+
+  /// No description provided for @practiceRateDown.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר לא עזר'**
+  String get practiceRateDown;
+
+  /// No description provided for @practiceRateFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לשמור את הדירוג. כדאי לנסות שוב'**
+  String get practiceRateFailed;
+
+  /// No description provided for @practiceQuestionsHeader.
+  ///
+  /// In he, this message translates to:
+  /// **'שאלות לתרגול'**
+  String get practiceQuestionsHeader;
+
+  /// No description provided for @practiceQuestionOf.
+  ///
+  /// In he, this message translates to:
+  /// **'שאלה {index} מתוך {total}'**
+  String practiceQuestionOf(int index, int total);
+
+  /// One letter per answer option, in order (4 options, FR-11).
+  ///
+  /// In he, this message translates to:
+  /// **'אבגד'**
+  String get practiceOptionLetters;
+
+  /// No description provided for @practiceOptionSemantics.
+  ///
+  /// In he, this message translates to:
+  /// **'תשובה {letter}: {text}'**
+  String practiceOptionSemantics(String letter, String text);
+
+  /// No description provided for @practiceYourChoice.
+  ///
+  /// In he, this message translates to:
+  /// **'הבחירה שלך'**
+  String get practiceYourChoice;
+
+  /// No description provided for @practiceCorrectAnswer.
+  ///
+  /// In he, this message translates to:
+  /// **'התשובה הנכונה'**
+  String get practiceCorrectAnswer;
+
+  /// No description provided for @practiceFeedbackCorrect.
+  ///
+  /// In he, this message translates to:
+  /// **'נכון!'**
+  String get practiceFeedbackCorrect;
+
+  /// No description provided for @practiceFeedbackWrong.
+  ///
+  /// In he, this message translates to:
+  /// **'לא נכון. התשובה הנכונה היא {letter}: {answer}'**
+  String practiceFeedbackWrong(String letter, String answer);
+
+  /// No description provided for @practiceAnsweredBefore.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר ענית על השאלה הזו, וזו התשובה שנשמרה.'**
+  String get practiceAnsweredBefore;
+
+  /// No description provided for @practiceNextQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'לשאלה הבאה'**
+  String get practiceNextQuestion;
+
+  /// No description provided for @practiceScore.
+  ///
+  /// In he, this message translates to:
+  /// **'ענית נכון על {correct} מתוך {total}'**
+  String practiceScore(int correct, int total);
+
+  /// No description provided for @practiceAnswerFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לבדוק את התשובה. כדאי לנסות שוב'**
+  String get practiceAnswerFailed;
+
+  /// No description provided for @practiceAnswerGone.
+  ///
+  /// In he, this message translates to:
+  /// **'השאלה הזו כבר לא זמינה.'**
+  String get practiceAnswerGone;
+
+  /// No description provided for @practiceQuestionsFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לטעון את השאלות.'**
+  String get practiceQuestionsFailed;
+
+  /// No description provided for @practiceNoQuestions.
+  ///
+  /// In he, this message translates to:
+  /// **'להסבר הזה אין שאלות לתרגול.'**
+  String get practiceNoQuestions;
+
+  /// No description provided for @practiceEmptyTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אין סימונים בהרצאה הזו'**
+  String get practiceEmptyTitle;
+
+  /// No description provided for @practiceEmptyBody.
+  ///
+  /// In he, this message translates to:
+  /// **'הסברים ושאלות מופיעים כאן אחרי שמסמנים \"לא הבנתי\" בזמן ההרצאה. אפשר לחזור על החומר בעמוד הקורס.'**
+  String get practiceEmptyBody;
+
+  /// No description provided for @practiceOpenCourse.
+  ///
+  /// In he, this message translates to:
+  /// **'לעמוד הקורס'**
+  String get practiceOpenCourse;
+
+  /// No description provided for @practiceNotFoundTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'ההרצאה לא נמצאה'**
+  String get practiceNotFoundTitle;
+
+  /// No description provided for @practiceNotFoundBody.
+  ///
+  /// In he, this message translates to:
+  /// **'אולי הקישור ישן, או שההרצאה לא שייכת לקורסים שלך.'**
+  String get practiceNotFoundBody;
+
+  /// No description provided for @practiceDemoBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה ההסברים והשאלות נכתבו ביד ולא נוצרו ב-AI. התשובות והדירוגים נשמרים רק במכשיר הזה עד סגירת האפליקציה.'**
+  String get practiceDemoBody;
+
+  /// S-6 (F3): how many notifications are unread.
+  ///
+  /// In he, this message translates to:
+  /// **'{count, plural, =0{אין התראות חדשות} =1{התראה חדשה אחת} other{{count} התראות חדשות}}'**
+  String notificationsUnreadCount(int count);
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In he, this message translates to:
+  /// **'לסמן הכול כנקרא'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsMarkReadFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לסמן את ההתראה כנקראה.'**
+  String get notificationsMarkReadFailed;
+
+  /// No description provided for @notificationsMarkAllFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא הצלחנו לסמן הכול כנקרא. כדאי לנסות שוב'**
+  String get notificationsMarkAllFailed;
+
+  /// Title of an assignmentDue notification (FR-14).
+  ///
+  /// In he, this message translates to:
+  /// **'ההגשה מתקרבת'**
+  String get notificationsTitleAssignmentDue;
+
+  /// Title of a moodleChange notification (FR-16).
+  ///
+  /// In he, this message translates to:
+  /// **'עדכון במודל'**
+  String get notificationsTitleMoodleChange;
+
+  /// Title of a summaryReady notification (FR-6).
+  ///
+  /// In he, this message translates to:
+  /// **'הסיכום לפני ההרצאה מוכן'**
+  String get notificationsTitleSummaryReady;
+
+  /// Title of an explanationReady notification (US-5).
+  ///
+  /// In he, this message translates to:
+  /// **'ההסבר מוכן'**
+  String get notificationsTitleExplanationReady;
+
+  /// Read out before an unread notification.
+  ///
+  /// In he, this message translates to:
+  /// **'לא נקראה'**
+  String get notificationsUnread;
+
+  /// No description provided for @notificationsTimeNow.
+  ///
+  /// In he, this message translates to:
+  /// **'עכשיו'**
+  String get notificationsTimeNow;
+
+  /// No description provided for @notificationsTimeMinutes.
+  ///
+  /// In he, this message translates to:
+  /// **'{minutes, plural, =1{לפני דקה} other{לפני {minutes} דקות}}'**
+  String notificationsTimeMinutes(int minutes);
+
+  /// No description provided for @notificationsTimeHours.
+  ///
+  /// In he, this message translates to:
+  /// **'{hours, plural, =1{לפני שעה} =2{לפני שעתיים} other{לפני {hours} שעות}}'**
+  String notificationsTimeHours(int hours);
+
+  /// Time is HH:MM wrapped in bidi isolates.
+  ///
+  /// In he, this message translates to:
+  /// **'אתמול, {time}'**
+  String notificationsTimeYesterday(String time);
+
+  /// No description provided for @notificationsTimeDays.
+  ///
+  /// In he, this message translates to:
+  /// **'{days, plural, =2{לפני יומיים} other{לפני {days} ימים}}'**
+  String notificationsTimeDays(int days);
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'אין התראות'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In he, this message translates to:
+  /// **'כאן יופיעו תזכורות להגשות, עדכונים ממודל, וסיכומים והסברים כשהם מוכנים.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notificationsPermissionTitle.
+  ///
+  /// In he, this message translates to:
+  /// **'התראות לטלפון עוד לא פעילות'**
+  String get notificationsPermissionTitle;
+
+  /// No description provided for @notificationsPermissionBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה ההתראות מופיעות רק כאן, בתוך האפליקציה. לא מבקשים הרשאה, ושום דבר לא נשלח לטלפון.'**
+  String get notificationsPermissionBody;
+
+  /// No description provided for @notificationsDemoBody.
+  ///
+  /// In he, this message translates to:
+  /// **'בהדגמה ההתראות נבנות מהנתונים הבדויים של נועה ומהסימונים שלך. מה שקראת נשמר רק במכשיר הזה עד סגירת האפליקציה.'**
+  String get notificationsDemoBody;
 }
 
 class _AppLocalizationsDelegate

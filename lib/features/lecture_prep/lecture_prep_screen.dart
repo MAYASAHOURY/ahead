@@ -11,13 +11,14 @@ import 'package:ahead/features/lecture_prep/lecture_prep_sections.dart';
 ///
 /// The lecture's header, then the three-part summary or an honest status
 /// message (never an invented summary), the 👍/👎 rating, the original
-/// materials and the (disabled) lecture-mode button. In Sprint 01 every
+/// materials and the button to lecture mode (S-8). In Sprint 01 every
 /// summary is hand-written demo text and labelled as a sample, not as AI.
 class LecturePrepScreen extends StatefulWidget {
   const LecturePrepScreen({
     required this.lectureId,
     required this.lectures,
     required this.courses,
+    required this.onOpenLectureMode,
     this.clock,
     this.onBackHome,
     super.key,
@@ -28,6 +29,9 @@ class LecturePrepScreen extends StatefulWidget {
 
   /// For the course name in the header (`watchMyCourses`).
   final CoursesRepository courses;
+
+  /// "מצב הרצאה": opens S-8.
+  final VoidCallback onOpenLectureMode;
 
   /// "Now", for "היום" / "מחר". Defaults to [DateTime.now].
   final DateTime Function()? clock;
@@ -211,7 +215,7 @@ class _LecturePrepScreenState extends State<LecturePrepScreen> {
             _ => const SizedBox.shrink(),
           },
         ),
-        const LectureModeTeaser(),
+        LectureModeButton(onPressed: widget.onOpenLectureMode),
       ],
     );
   }

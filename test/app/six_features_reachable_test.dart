@@ -85,9 +85,9 @@ void main() {
   group('screens outside the Sprint 01 demo say "planned for next sprint"', () {
     for (final (route, title) in [
       (AppRoutes.calendar, 'לוח שנה'),
-      (AppRoutes.notifications, 'התראות'),
-      (AppRoutes.lectureMode, 'מצב הרצאה'),
-      (AppRoutes.practice, 'הסבר ותרגול'),
+      // S-8 lecture mode is real since F1 (test/features/lecture_mode), S-9
+      // practice since F2 (test/features/practice) and S-6 notifications
+      // since F3 (test/features/notifications).
     ]) {
       testWidgets(route, (tester) async {
         usePhoneView(tester);

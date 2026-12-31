@@ -442,6 +442,89 @@ void main() {
     });
   });
 
+  group('Lecture-mode entry (S-8, FR-8, NFR-12), Hebrew RTL', () {
+    final live = LiveLecture(
+      lecture: noa.dsLecture6,
+      courseName: 'מבני נתונים',
+      slideCount: 30,
+    );
+    const entryKey = ValueKey('my-day.open-lecture-mode');
+
+    Future<List<String>> pumpWithLive(
+      WidgetTester tester,
+      Snapshot<LiveLecture> snapshot,
+    ) async {
+      usePhoneView(tester);
+      final opened = <String>[];
+      await pumpScreenHe(
+        tester,
+        MyDayScreen(
+          repository: fakeMyDay(),
+          onOpenSummary: (_) {},
+          onOpenAssignments: () {},
+          onOpenNotifications: () {},
+          lectureMode: _LiveOnly(snapshot),
+          onOpenLectureMode: () => opened.add('lecture-mode'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return opened;
+    }
+
+    testWidgets('a live lecture: the entry comes first; 1 tap opens it', (
+      tester,
+    ) async {
+      final opened = await pumpWithLive(
+        tester,
+        Ready(live, sync: SyncInfo(lastUpdated: kNow)),
+      );
+      expect(find.byKey(entryKey), findsOneWidget);
+      expect(find.text(he.myDayLectureModeTitle), findsOneWidget);
+      expect(
+        find.text(he.myDayLectureModeNow('מבני נתונים', 6)),
+        findsOneWidget,
+      );
+      // Above the next lecture.
+      expect(
+        tester.getTopLeft(find.byKey(entryKey)).dy,
+        lessThan(tester.getTopLeft(find.byType(NextLectureCard)).dy),
+      );
+      await tester.tap(find.byKey(entryKey));
+      expect(opened, ['lecture-mode']);
+    });
+
+    for (final snapshot in <Snapshot<LiveLecture>>[
+      Empty(sync: SyncInfo(lastUpdated: kNow)),
+      const Loading(),
+      const Failed(DomainError(DomainErrorKind.network)),
+    ]) {
+      testWidgets('no entry while there is no live lecture: $snapshot', (
+        tester,
+      ) async {
+        await pumpWithLive(tester, snapshot);
+        expect(find.byKey(entryKey), findsNothing);
+        expect(find.byType(NextLectureCard), findsOneWidget);
+      });
+    }
+
+    testWidgets('the entry meets the NFR-8 guidelines, also at 200% text', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpWithLive(
+        tester,
+        Ready(live, sync: SyncInfo(lastUpdated: kNow)),
+      );
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      useTextScale(tester, 2);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      semantics.dispose();
+    });
+  });
+
   test('dates and times: dd.MM, 24-hour, isolated LTR', () {
     expect(formatShortDate(DateTime(2027, 1, 5)), '05.01');
     expect(formatTime24(DateTime(2026, 12, 14, 9, 5)), '09:05');
@@ -462,4 +545,29 @@ void main() {
     expect(he.myDaySubmitted, 'הוגשה');
     expect(he.myDayNoLecturesToday, 'אין היום הרצאות');
   });
+}
+
+/// Only the live lecture, for My Day's lecture-mode entry; the rest of
+/// lecture mode is tested in test/features/lecture_mode.
+class _LiveOnly implements LectureModeRepository {
+  _LiveOnly(this.snapshot);
+
+  final Snapshot<LiveLecture> snapshot;
+
+  @override
+  Stream<Snapshot<LiveLecture>> watchLiveLecture() => Stream.value(snapshot);
+
+  @override
+  Stream<Snapshot<List<TrackedMark>>> watchMarks(String lectureId) =>
+      const Stream.empty();
+
+  @override
+  Future<Result<MarkReceipt>> markConfusion({
+    required String lectureId,
+    required int slide,
+  }) async => const Err(DomainError(DomainErrorKind.notFound));
+
+  @override
+  Future<Result<void>> undoMark(String markId) async =>
+      const Err(DomainError(DomainErrorKind.notFound));
 }

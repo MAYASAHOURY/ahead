@@ -559,6 +559,14 @@ class AppLocalizationsHe extends AppLocalizations {
       'אין חיבור, ולכן הנתונים לא רועננו. מוצגים הנתונים השמורים.';
 
   @override
+  String get myDayLectureModeTitle => 'מצב הרצאה';
+
+  @override
+  String myDayLectureModeNow(String course, int number) {
+    return 'עכשיו: $course, הרצאה $number';
+  }
+
+  @override
   String assignmentsDueOn(String date) {
     return 'עד $date';
   }
@@ -699,8 +707,381 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lecturePrepLectureMode => 'מצב הרצאה';
 
   @override
-  String get lecturePrepNextSprint => 'בספרינט הבא';
+  String get lecturePrepBackHome => 'חזרה ל\"היום שלי\"';
 
   @override
-  String get lecturePrepBackHome => 'חזרה ל\"היום שלי\"';
+  String get lectureModeLiveNow => 'מתקיימת עכשיו';
+
+  @override
+  String lectureModeLectureLine(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String get lectureModeSlideLabel => 'שקופית';
+
+  @override
+  String lectureModeSlideOf(int count) {
+    return 'מתוך $count';
+  }
+
+  @override
+  String lectureModeSlideValue(int slide, int count) {
+    return 'שקופית $slide מתוך $count';
+  }
+
+  @override
+  String get lectureModePreviousSlide => 'השקופית הקודמת';
+
+  @override
+  String get lectureModeNextSlide => 'השקופית הבאה';
+
+  @override
+  String get lectureModeMarkButton => 'לא הבנתי';
+
+  @override
+  String lectureModeMarkSemantics(int slide) {
+    return 'לא הבנתי. סימון של שקופית $slide';
+  }
+
+  @override
+  String lectureModeMarked(int slide) {
+    return 'שקופית $slide סומנה';
+  }
+
+  @override
+  String lectureModeUndoHint(int seconds) {
+    return 'אפשר לבטל בתוך $seconds שניות מהסימון';
+  }
+
+  @override
+  String get lectureModeUndo => 'ביטול';
+
+  @override
+  String lectureModeUndone(int slide) {
+    return 'הסימון של שקופית $slide בוטל';
+  }
+
+  @override
+  String lectureModeUndoExpired(int seconds) {
+    return 'עברו $seconds שניות, ולכן אי אפשר לבטל. הסימון נשאר.';
+  }
+
+  @override
+  String get lectureModeUndoGone => 'הסימון הזה כבר לא קיים.';
+
+  @override
+  String get lectureModeUndoFailed =>
+      'לא הצלחנו לבטל את הסימון. כדאי לנסות שוב';
+
+  @override
+  String get lectureModeDuplicate => 'כבר סימנת את השקופית הזו';
+
+  @override
+  String get lectureModeMarkFailed =>
+      'לא הצלחנו לשמור את הסימון. כדאי לנסות שוב';
+
+  @override
+  String get lectureModeInvalidSlide =>
+      'השקופית הזו לא קיימת בהרצאה. כדאי לבדוק את המספר';
+
+  @override
+  String get lectureModeEndedTitle => 'ההרצאה הסתיימה';
+
+  @override
+  String lectureModeEndedBody(String course, int number) {
+    return '$course · הרצאה $number. אפשר לעבור עכשיו להסברים ולתרגול.';
+  }
+
+  @override
+  String get lectureModeEndedNotSaved => 'ההרצאה הסתיימה, ולכן הסימון לא נשמר.';
+
+  @override
+  String get lectureModeGoToLiveLecture => 'להרצאה שמתקיימת עכשיו';
+
+  @override
+  String get lectureModeNoLectureTitle => 'אין הרצאה כרגע';
+
+  @override
+  String get lectureModeNoLectureBody =>
+      'מצב הרצאה נפתח בזמן הרצאה, לפי מערכת השעות. אפשר לחזור לכאן כשההרצאה מתחילה.';
+
+  @override
+  String get lectureModeOpenPractice => 'להסברים ולתרגול';
+
+  @override
+  String get lectureModeMarksHeader => 'הסימונים שלך';
+
+  @override
+  String lectureModeMarkTitle(int slide) {
+    return 'שקופית $slide';
+  }
+
+  @override
+  String lectureModeMarkDetails(String time, String status) {
+    return '$time · $status';
+  }
+
+  @override
+  String get lectureModeMarkPending => 'ממתין לשליחה';
+
+  @override
+  String get lectureModeMarkSynced => 'נשמר';
+
+  @override
+  String get lectureModeNoMarks => 'עוד לא סימנת שקופיות בהרצאה הזו.';
+
+  @override
+  String get lectureModeMarksFailed => 'לא הצלחנו לטעון את הסימונים.';
+
+  @override
+  String get lectureModeDemoBody =>
+      'בהדגמה יש הרצאה בכל שעה. הסימונים נשמרים רק במכשיר הזה עד סגירת האפליקציה, והשליחה לשרת מדומה.';
+
+  @override
+  String practiceHeaderLine(int number, String topic) {
+    return 'הרצאה $number · $topic';
+  }
+
+  @override
+  String practiceMarkedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count שקופיות שסימנת',
+      one: 'שקופית אחת שסימנת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String practiceSlideTitle(int slide) {
+    return 'שקופית $slide';
+  }
+
+  @override
+  String practiceMarkedAt(String time) {
+    return 'סימנת ב-$time';
+  }
+
+  @override
+  String get practicePreparingTitle => 'ההסבר בהכנה';
+
+  @override
+  String get practicePreparingBody => 'ההסבר והשאלות יופיעו כאן כשיהיו מוכנים.';
+
+  @override
+  String get practiceFailedTitle => 'לא הצלחנו להכין הסבר';
+
+  @override
+  String practiceFailedBody(int slide) {
+    return 'אפשר לנסות שוב, או לחזור לשקופית $slide בחומרי ההרצאה.';
+  }
+
+  @override
+  String get practiceRetry => 'לנסות שוב';
+
+  @override
+  String get practiceOpenMaterials => 'לחומרי ההרצאה';
+
+  @override
+  String get practiceRetryFailed => 'לא הצלחנו לנסות שוב. כדאי לנסות בעוד רגע';
+
+  @override
+  String get practiceRetryGone => 'הסימון הזה כבר לא קיים.';
+
+  @override
+  String get practiceRetryUnavailable => 'אי אפשר להכין את ההסבר הזה שוב כרגע.';
+
+  @override
+  String get practiceDemoContent => 'תוכן הדגמה';
+
+  @override
+  String get practiceDemoContentSemantics =>
+      'תוכן הדגמה: הטקסט נכתב ביד ולא נוצר ב-AI';
+
+  @override
+  String get practiceRateQuestion => 'ההסבר עזר לך?';
+
+  @override
+  String get practiceRateUp => 'ההסבר עזר';
+
+  @override
+  String get practiceRateDown => 'ההסבר לא עזר';
+
+  @override
+  String get practiceRateFailed => 'לא הצלחנו לשמור את הדירוג. כדאי לנסות שוב';
+
+  @override
+  String get practiceQuestionsHeader => 'שאלות לתרגול';
+
+  @override
+  String practiceQuestionOf(int index, int total) {
+    return 'שאלה $index מתוך $total';
+  }
+
+  @override
+  String get practiceOptionLetters => 'אבגד';
+
+  @override
+  String practiceOptionSemantics(String letter, String text) {
+    return 'תשובה $letter: $text';
+  }
+
+  @override
+  String get practiceYourChoice => 'הבחירה שלך';
+
+  @override
+  String get practiceCorrectAnswer => 'התשובה הנכונה';
+
+  @override
+  String get practiceFeedbackCorrect => 'נכון!';
+
+  @override
+  String practiceFeedbackWrong(String letter, String answer) {
+    return 'לא נכון. התשובה הנכונה היא $letter: $answer';
+  }
+
+  @override
+  String get practiceAnsweredBefore =>
+      'כבר ענית על השאלה הזו, וזו התשובה שנשמרה.';
+
+  @override
+  String get practiceNextQuestion => 'לשאלה הבאה';
+
+  @override
+  String practiceScore(int correct, int total) {
+    return 'ענית נכון על $correct מתוך $total';
+  }
+
+  @override
+  String get practiceAnswerFailed =>
+      'לא הצלחנו לבדוק את התשובה. כדאי לנסות שוב';
+
+  @override
+  String get practiceAnswerGone => 'השאלה הזו כבר לא זמינה.';
+
+  @override
+  String get practiceQuestionsFailed => 'לא הצלחנו לטעון את השאלות.';
+
+  @override
+  String get practiceNoQuestions => 'להסבר הזה אין שאלות לתרגול.';
+
+  @override
+  String get practiceEmptyTitle => 'אין סימונים בהרצאה הזו';
+
+  @override
+  String get practiceEmptyBody =>
+      'הסברים ושאלות מופיעים כאן אחרי שמסמנים \"לא הבנתי\" בזמן ההרצאה. אפשר לחזור על החומר בעמוד הקורס.';
+
+  @override
+  String get practiceOpenCourse => 'לעמוד הקורס';
+
+  @override
+  String get practiceNotFoundTitle => 'ההרצאה לא נמצאה';
+
+  @override
+  String get practiceNotFoundBody =>
+      'אולי הקישור ישן, או שההרצאה לא שייכת לקורסים שלך.';
+
+  @override
+  String get practiceDemoBody =>
+      'בהדגמה ההסברים והשאלות נכתבו ביד ולא נוצרו ב-AI. התשובות והדירוגים נשמרים רק במכשיר הזה עד סגירת האפליקציה.';
+
+  @override
+  String notificationsUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count התראות חדשות',
+      one: 'התראה חדשה אחת',
+      zero: 'אין התראות חדשות',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsMarkAllRead => 'לסמן הכול כנקרא';
+
+  @override
+  String get notificationsMarkReadFailed => 'לא הצלחנו לסמן את ההתראה כנקראה.';
+
+  @override
+  String get notificationsMarkAllFailed =>
+      'לא הצלחנו לסמן הכול כנקרא. כדאי לנסות שוב';
+
+  @override
+  String get notificationsTitleAssignmentDue => 'ההגשה מתקרבת';
+
+  @override
+  String get notificationsTitleMoodleChange => 'עדכון במודל';
+
+  @override
+  String get notificationsTitleSummaryReady => 'הסיכום לפני ההרצאה מוכן';
+
+  @override
+  String get notificationsTitleExplanationReady => 'ההסבר מוכן';
+
+  @override
+  String get notificationsUnread => 'לא נקראה';
+
+  @override
+  String get notificationsTimeNow => 'עכשיו';
+
+  @override
+  String notificationsTimeMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'לפני $minutes דקות',
+      one: 'לפני דקה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'לפני $hours שעות',
+      two: 'לפני שעתיים',
+      one: 'לפני שעה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeYesterday(String time) {
+    return 'אתמול, $time';
+  }
+
+  @override
+  String notificationsTimeDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'לפני $days ימים',
+      two: 'לפני יומיים',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsEmptyTitle => 'אין התראות';
+
+  @override
+  String get notificationsEmptyBody =>
+      'כאן יופיעו תזכורות להגשות, עדכונים ממודל, וסיכומים והסברים כשהם מוכנים.';
+
+  @override
+  String get notificationsPermissionTitle => 'התראות לטלפון עוד לא פעילות';
+
+  @override
+  String get notificationsPermissionBody =>
+      'בהדגמה ההתראות מופיעות רק כאן, בתוך האפליקציה. לא מבקשים הרשאה, ושום דבר לא נשלח לטלפון.';
+
+  @override
+  String get notificationsDemoBody =>
+      'בהדגמה ההתראות נבנות מהנתונים הבדויים של נועה ומהסימונים שלך. מה שקראת נשמר רק במכשיר הזה עד סגירת האפליקציה.';
 }

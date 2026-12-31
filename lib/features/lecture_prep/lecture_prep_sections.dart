@@ -487,15 +487,16 @@ class MaterialsList extends StatelessWidget {
   }
 }
 
-/// "מצב הרצאה" (S-8) is shown but disabled until next sprint.
-class LectureModeTeaser extends StatelessWidget {
-  const LectureModeTeaser({super.key});
+/// "מצב הרצאה": opens S-8 (FR-8). S-8 shows the lecture that is happening
+/// now, or "אין הרצאה כרגע" when there is none.
+class LectureModeButton extends StatelessWidget {
+  const LectureModeButton({required this.onPressed, super.key});
+
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final tokens = context.tokens;
-    final theme = Theme.of(context);
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
         tokens.spaceMd,
@@ -503,25 +504,10 @@ class LectureModeTeaser extends StatelessWidget {
         tokens.spaceMd,
         0,
       ),
-      child: MergeSemantics(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AheadSecondaryButton(
-              label: l10n.lecturePrepLectureMode,
-              icon: AheadIcons.lecture,
-              onPressed: null,
-            ),
-            SizedBox(height: tokens.spaceXs),
-            Text(
-              l10n.lecturePrepNextSprint,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
+      child: AheadSecondaryButton(
+        label: AppLocalizations.of(context).lecturePrepLectureMode,
+        icon: AheadIcons.lecture,
+        onPressed: onPressed,
       ),
     );
   }

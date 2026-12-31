@@ -15,8 +15,11 @@ import 'package:ahead/features/assignments/assignments_routes.dart';
 import 'package:ahead/features/auth/auth_gate.dart';
 import 'package:ahead/features/auth/auth_routes.dart';
 import 'package:ahead/features/courses/courses_routes.dart';
+import 'package:ahead/features/lecture_mode/lecture_mode_routes.dart';
 import 'package:ahead/features/lecture_prep/lecture_prep_routes.dart';
 import 'package:ahead/features/my_day/my_day_routes.dart';
+import 'package:ahead/features/notifications/notifications_routes.dart';
+import 'package:ahead/features/practice/practice_routes.dart';
 import 'package:ahead/features/settings/settings_routes.dart';
 
 /// Id of the placeholder course until course data arrives (Maya's contract).
@@ -29,9 +32,10 @@ const String kSampleCourseId = 'sample';
 /// With [dependencies] all six Sprint 01 features are real: M1 sign-in and
 /// sign-up ([authRoutes], with [authRedirect] keeping signed-out users on
 /// S-1), D1 My Day, M2 courses ([coursesRoutes]), D2 assignments, D3 the
-/// lecture summary and M3 settings ([settingsRoutes]). Calendar (S-3),
-/// notifications (S-6), lecture mode (S-8) and practice (S-9) are not in the
-/// demo: they show [PlannedScreen].
+/// lecture summary and M3 settings ([settingsRoutes]), and so are F1 lecture
+/// mode (S-8, [lectureModeRoute]), F2 explanations and practice (S-9,
+/// [practiceRoute]) and F3 notifications (S-6, [notificationsRoute]). The
+/// calendar (S-3) is not in the demo yet: it shows [PlannedScreen].
 /// [authChanges] re-runs the redirect on sign-in/sign-out; the caller owns
 /// and disposes it. Without dependencies (shell tests) there is no gate and
 /// S-1 is a placeholder.
@@ -74,7 +78,14 @@ GoRouter createAppRouter({
             routes: dependencies != null
                 // D1: the real My Day; its repository comes from AppScope.
                 // S-7 is D3's root route (above), not a child here.
-                ? myDayRoutes(routes: _myDayChildren(withSummary: false))
+                ? myDayRoutes(
+                    routes: _myDayChildren(
+                      withSummary: false,
+                      withNotifications: true,
+                      withLectureMode: true,
+                      withPractice: true,
+                    ),
+                  )
                 : [
                     GoRoute(
                       path: AppRoutes.myDay,
@@ -152,31 +163,49 @@ GoRouter createAppRouter({
   );
 }
 
-/// Screens opened from My Day (S-6…S-9), one tap each. S-6, S-8 and S-9 are
-/// planned for the next sprint ([PlannedScreen]). The S-7 placeholder is
-/// only for the bare shell ([withSummary]); with dependencies S-7 is D3's
-/// `/summary/:lectureId`.
-List<RouteBase> _myDayChildren({required bool withSummary}) => [
-  GoRoute(
-    path: _child(AppRoutes.notifications),
-    builder: (context, state) =>
-        _Planned(title: (l10n) => l10n.screenNotifications),
-  ),
+/// Screens opened from My Day (S-6…S-9), one tap each. The S-7 placeholder
+/// is only for the bare shell ([withSummary]); with dependencies S-7 is D3's
+/// `/summary/:lectureId`. [withNotifications], [withLectureMode] and
+/// [withPractice] give F3's real S-6, F1's real S-8 and F2's real S-9
+/// (`/practice/:lectureId`, opened from S-8 and S-6), which need the
+/// repositories; the bare shell keeps their planned screens
+/// ([PlannedScreen]).
+List<RouteBase> _myDayChildren({
+  required bool withSummary,
+  bool withNotifications = false,
+  bool withLectureMode = false,
+  bool withPractice = false,
+}) => [
+  if (withNotifications)
+    notificationsRoute()
+  else
+    GoRoute(
+      path: _child(AppRoutes.notifications),
+      builder: (context, state) =>
+          _Planned(title: (l10n) => l10n.screenNotifications),
+    ),
   if (withSummary)
     GoRoute(
       path: _child(AppRoutes.summary),
       builder: (context, state) =>
           _Placeholder(title: (l10n) => l10n.screenSummary),
     ),
-  GoRoute(
-    path: _child(AppRoutes.lectureMode),
-    builder: (context, state) =>
-        _Planned(title: (l10n) => l10n.screenLectureMode),
-  ),
-  GoRoute(
-    path: _child(AppRoutes.practice),
-    builder: (context, state) => _Planned(title: (l10n) => l10n.screenPractice),
-  ),
+  if (withLectureMode)
+    lectureModeRoute()
+  else
+    GoRoute(
+      path: _child(AppRoutes.lectureMode),
+      builder: (context, state) =>
+          _Planned(title: (l10n) => l10n.screenLectureMode),
+    ),
+  if (withPractice)
+    practiceRoute()
+  else
+    GoRoute(
+      path: _child(AppRoutes.practice),
+      builder: (context, state) =>
+          _Planned(title: (l10n) => l10n.screenPractice),
+    ),
 ];
 
 /// Turns an absolute child path ('/notifications') into the relative segment

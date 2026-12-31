@@ -11,7 +11,9 @@ import 'package:ahead/features/my_day/my_day_sections.dart';
 import '../../helpers/pump_he.dart';
 import 'my_day_screen_test.dart' show clock, he;
 
-/// The integrated app on demo data, already signed in as Noa.
+/// The integrated app on demo data, already signed in as Noa. Lecture mode
+/// is the demo's, where a lecture is always live, so My Day always shows the
+/// lecture-mode entry whatever the time of day.
 AppDependencies signedInDemo() {
   final demo = AppDependencies.demo(clock: clock, latency: Duration.zero);
   return AppDependencies(
@@ -28,6 +30,9 @@ AppDependencies signedInDemo() {
     lectures: demo.lectures,
     assignments: demo.assignments,
     settings: demo.settings,
+    lectureMode: demo.lectureMode,
+    practice: demo.practice,
+    notifications: demo.notifications,
   );
 }
 
@@ -66,9 +71,29 @@ void main() {
     expect(find.byType(MyDayScreen), findsOneWidget);
   });
 
+  testWidgets('1 tap: lecture mode (S-8) during a lecture, back → My Day', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final entry = find.byKey(const ValueKey('my-day.open-lecture-mode'));
+    expect(entry, findsOneWidget);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    expect(title(he.screenLectureMode), findsOneWidget);
+    expect(find.text('מבני נתונים'), findsWidgets);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(MyDayScreen), findsOneWidget);
+  });
+
   testWidgets('1 tap: "לכל המטלות" → assignments (D2)', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text(he.myDayAllAssignments));
+    // Below the fold on a small phone while a lecture is live: scroll first.
+    final link = find.text(he.myDayAllAssignments);
+    await tester.ensureVisible(link);
+    await tester.pumpAndSettle();
+    await tester.tap(link);
     await tester.pumpAndSettle();
     expect(title(he.screenAssignments), findsOneWidget);
   });
